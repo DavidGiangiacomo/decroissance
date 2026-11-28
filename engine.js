@@ -65,6 +65,8 @@
       penurieAcc: 0,        // fraction de personne en cours de pénurie
       penurieDepuis: 0,     // penurieX au début de la pénurie en cours
       relanceUntil: -1,
+      relanceGainK: 0,      // pendant une relance : la Capacité et le temps de chantier qu'elle a apportés en plus (#9)
+      relanceGainT: 0,
       relances: 0,
       relancesAuto: 0,
       autoRelanceAt: -1e9,
@@ -875,6 +877,7 @@
     // Une relance du joueur lancée peu après la fin de la précédente s'enchaîne : c'est ne pas relâcher le bouton.
     if (!auto) s.chaine = s.t - s.chaineFin <= D.CROISSANCE.delai ? s.chaine + 1 : 1;
     s.relanceUntil = s.t + D.RELANCE.dur;
+    s.relanceGainK = 0; s.relanceGainT = 0;
     if (!auto) s.chaineFin = s.relanceUntil;
     if (auto) { s.relancesAuto++; s.autoRelanceAt = s.t; log(s, 'Le Conseil a relancé la croissance sans vous.', 'casse'); }
     else { s.relances++; log(s, 'Relance.', 'relance'); }
@@ -902,6 +905,30 @@
       trace(s, 'reembauche', { n: reembauche });
     }
     return { type: 'relance', auto: !!auto, reembauche, plancher: s.plancher, remontee };
+  }
+
+  // À la fin d'une relance, ce qu'elle a apporté : la Capacité en plus, et le temps de chantier gagné (#9).
+  function finirRelance(s) {
+    const K = Math.round(s.relanceGainK), T = Math.round(s.relanceGainT), conseil = s.t - s.autoRelanceAt <= D.RELANCE.dur + 0.5;
+    const morceaux = [K >= 1 ? `+${fmt(K)} de Capacité` : '', T >= 1 ? `${fmtDur(T)} de chantier en plus` : ''].filter(Boolean);
+    log(s, `Fin de la relance${conseil ? ' du Conseil' : ''}${morceaux.length ? ` : ${morceaux.join(', et ')}` : ''}.`, 'relance');
+    trace(s, 'relance-fin', { K, chantiers: T });
+    s.relanceGainK = 0; s.relanceGainT = 0;
+  }
+  const peutRelancer = (s) => !relanceActive(s) && s.issue !== 'clore' && s.croissanceDepuis < 0;
+  // Combien de temps avant d'avoir `k` de Capacité : sans relance, et avec une relance lancée maintenant (#9).
+  // Compté au débit du moment ; l'Empreinte qui bouge d'ici là le change un peu.
+  function attenteCapacite(s, k) {
+    const manque = k - s.K;
+    if (manque <= 0) return { sans: 0, avec: null };
+    const base = s.croissanceDepuis >= 0 || capaciteFinie(s) ? 0 : D.K0 * Math.pow(s.E / D.E0, D.KEXP) * kMulDecisions(s);
+    if (!(base > 0) || k > D.KCAP) return { sans: Infinity, avec: null };
+    const avecRelance = (reste) => {
+      const r = base * D.RELANCE.kMul, pendant = Math.max(0, Math.min(reste, D.RELANCE.dur));
+      return r * pendant >= manque ? manque / r : pendant + (manque - r * pendant) / base;
+    };
+    if (relanceActive(s)) return { sans: avecRelance(s.relanceUntil - s.t), avec: null };
+    return { sans: manque / base, avec: peutRelancer(s) ? avecRelance(D.RELANCE.dur) : null };
   }
 
   const TITRES_ACTES = { 1: "L'inventaire", 2: 'Le réseau', 3: 'Les gens', 4: 'Le legs', 5: 'Rendre' };
@@ -1181,6 +1208,7 @@
   }
   function activerAchatAuto(s, oui) {
     if (!enCroissance(s) || s.paliers < C.auto) return false;
+    if (s.achatAuto !== !!oui) trace(s, 'achat-auto', { oui: !!oui });   // le rapport dit quand le joueur l'a laissé faire
     s.achatAuto = !!oui;
     return true;
   }
@@ -1239,9 +1267,12 @@
     const rel = relanceActive(s);
     // Quand tout est rendu, ce qu'une relance a ajouté ne peut plus être retiré : à sa fin, le plancher monte jusqu'à l'Empreinte.
     if (relAvant && !rel && toutRendu(s) && s.E > s.plancher) monterPlancher(s);
+    if (relAvant && !rel) finirRelance(s);
     const g = gEff(s);
     if (g !== 0) s.E *= Math.exp((g / 100 / 60) * dt);
+    const kAvant = s.K;
     gagnerK(s, kRate(s) * dt);
+    if (rel) s.relanceGainK += (s.K - kAvant) * (1 - 1 / D.RELANCE.kMul);   // la part que la relance a ajoutée
 
     const speed = rel ? D.RELANCE.speedMul : 1;
     for (const d of D.sites) {   // une garde qui attendait prend la première place de formation libre
@@ -1256,6 +1287,7 @@
         if (d.garde && st.attentePlace) continue;
         // Les sols et la formation des gardiens vont à leur rythme : la relance ne les accélère pas.
         st.progress += (dt * (d.sol || d.garde ? 1 : speed)) / dureeChantier(d, st);
+        if (rel && !d.sol && !d.garde) s.relanceGainT += dt * (speed - 1);   // le temps de chantier gagné
         if (st.progress >= 1) ev.push(...close(s, d.id));
       } else if (st.state === 'eteint' && st.regen < 1 && !st.pollue && d.regen > 0) {
         st.regen = Math.min(1, st.regen + dt * vitesseTerre(s) / d.regen);
@@ -1697,6 +1729,8 @@
       case 'palier': return `Palier n° ${e.n} : la Capacité reçue double`;
       case 'fige': return `L'écran se fige : Empreinte ${fmtE(e.E)}`;
       case 'decision': case 'sans-decision': case 'retour-baton': case 'scandale': case 'avance': return texteDecision(e);
+      case 'achat-auto': return e.oui ? 'Achat automatique : activé' : 'Achat automatique : arrêté';
+      case 'relance-fin': return `Fin de la relance : +${fmt(e.K)} de Capacité, ${fmtDur(e.chantiers)} de chantier en plus`;
       default: return e.type;
     }
   }
@@ -1768,7 +1802,9 @@
     if (r.issue === 'clore') lignes.push(`- Issue : Clore, à ${quand(r.clore)}`, `- Inventaire : ${texteEpilogue(s)}`);
     if (r.bascule !== null) {
       lignes.push(`- Bascule dans la croissance : ${quand(r.bascule)}`);
-      lignes.push(`- Chiffres gagnés : ${r.chiffresGagnes}, paliers : ${r.paliers}, niveaux achetés : ${fmt(r.niveauxAchetes)}`);
+      const auto = s.chrono.find(e => e.type === 'achat-auto' && e.oui);
+      lignes.push(`- Chiffres gagnés : ${r.chiffresGagnes}, paliers : ${r.paliers}, niveaux achetés : ${fmt(r.niveauxAchetes)}` +
+        `${auto ? `, achat automatique dès ${fmtDur(auto.t - r.bascule)} après la bascule` : ', sans achat automatique'}`);
       lignes.push(`- Issue : Croissance, écran figé à ${quand(r.fige)}`);
     }
     if (r.issue === 'poursuivre') lignes.push(`- Issue : Poursuivre, à ${quand(r.poursuivre)} ; ${r.pas} pas faits sous le plancher`);
@@ -1821,7 +1857,7 @@
     reconvertirTout, formerEnContinu, casseParCause, texteCasse,
     prixCoupure, prixLancement, risqueConseil, lancablesSansDelestage, DEFINITION_CASSE,
     BRANCHES, CHOIX, decision, decide, brancheOuverte, branchesOuvertes, decider, effetsDecision, risqueDecision, texteDecision,
-    kMulDecisions, deriveCo, usureCo, vitesseTerre, scandaleEnAttente, mainsDecision, perteMains, gagnerK,
+    kMulDecisions, deriveCo, usureCo, vitesseTerre, scandaleEnAttente, mainsDecision, perteMains, gagnerK, attenteCapacite, peutRelancer,
     existe, capaciteFinie, aGarder, placesOccupees, gardeEnAttente, gardesEnFormation, fmtPlancher,
     enCroissance, peutBasculer, basculer, GENERATEURS, niveauDe, tierOuvert, coutNiveau, peutAcheter, acheter, acheterTout, activerAchatAuto,
     gCroissance, kCroissance, chiffresGagnes, fmtE,

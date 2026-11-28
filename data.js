@@ -8,7 +8,7 @@
     E0: 1_000_000_000,   // Empreinte de départ
     K0: 6,              // Capacité/s à E = E0
     KEXP: 0.6,           // K/s = K0 × (E/E0)^KEXP
-    KCAP: 900,           // stock de Capacité maximal
+    KCAP: 1150,          // stock de Capacité maximal : de quoi payer l'aciérie, le plus cher des chantiers (#9)
     PLANCHER0: 2.4,         // plancher irréductible : un seul chiffre (issue #4), doublé à chaque relance
     TICK: 0.1,           // 10 Hz
     OFFLINE_CAP: 12 * 3600,
@@ -188,22 +188,22 @@
       // ---- Acte II : le réseau. prod / cons en MW ; categorie fixe la place dans l'ordre de délestage. ----
       { id: 'thermique', acte: 2, nom: "Centrale thermique d'Orvenne", region: 'Orvenne', categorie: 'production',
         prod: 1200, besoin: { de: 'raffinerie', quoi: 'fioul' },
-        E: 1.32e8, K: 500, M: 1200, dur: 360, g: 0, deplaces: 600, co: 0, T: 3, regen: 900, kBack: 150,
+        E: 1.32e8, K: 650, M: 1200, dur: 360, g: 0, deplaces: 600, co: 0, T: 3, regen: 900, kBack: 150,
         court: 'Thermique', x: 176, y: 424,
         desc: '1 200 MW au fioul lourd. La plus grosse production du réseau, et la plus sale.' },
       { id: 'raffinerie', acte: 2, nom: 'Raffinerie de Méraud', region: 'Méraud', categorie: 'production',
         prod: 400, cons: 100,
-        E: 6.6e7, K: 450, M: 800, dur: 360, g: 0, deplaces: 1100, co: 0, T: 3, regen: 900, kBack: 200,
+        E: 6.6e7, K: 590, M: 800, dur: 360, g: 0, deplaces: 1100, co: 0, T: 3, regen: 900, kBack: 200,
         court: 'Raffinerie', x: 96, y: 346,
         desc: "Produit son propre courant, 400 MW, et le fioul de la centrale thermique d'Orvenne." },
       { id: 'acierie', acte: 2, nom: 'Aciérie de Cherbaix', region: 'Cherbaix', categorie: 'industrie',
         cons: 500, rapide: { casse: 300 },
-        E: 1.87e8, K: 700, M: 2000, dur: 450, g: 0, deplaces: 2400, co: 4, T: 5, regen: 900, kBack: 300,
+        E: 1.87e8, K: 910, M: 2000, dur: 450, g: 0, deplaces: 2400, co: 4, T: 5, regen: 900, kBack: 300,
         court: 'Aciérie', x: 526, y: 246,
         desc: "Hauts-fourneaux et laminoirs. Le premier consommateur d'électricité du pays." },
       { id: 'chimie', acte: 2, nom: 'Chimie de la Sère', region: 'Vallée de la Sère', categorie: 'industrie',
         cons: 300, rapide: { casse: 500 },
-        E: 1.32e8, K: 600, M: 1500, dur: 360, g: 0, deplaces: 1500, co: 4, T: 4, regen: 900, kBack: 250,
+        E: 1.32e8, K: 780, M: 1500, dur: 360, g: 0, deplaces: 1500, co: 4, T: 4, regen: 900, kBack: 250,
         court: 'Chimie', x: 372, y: 388,
         desc: "Engrais, solvants, chlore. Le chlore de l'eau potable d'Orvenne vient d'ici." },
       { id: 'commerce', acte: 2, nom: "Zone commerciale d'Orvenne", region: 'Orvenne', categorie: 'commerce',

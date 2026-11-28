@@ -58,6 +58,11 @@ h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: v
 .btn-relancer:active { transform: translateY(1px); box-shadow: 0 1px 0 #8a5d1f; }
 .btn-relancer.actif { background: linear-gradient(180deg, #ffd58a, #f0a94a); animation: pulse 1.2s ease-in-out infinite; }
 .btn-relancer.auto { background: linear-gradient(180deg, #d98b7a, #b8503f); color: #fff; }
+.btn-relancer { display: inline-flex; flex-direction: column; align-items: center; line-height: 1.15; }
+.relancer-aide { font-size: 10.5px; font-weight: 600; letter-spacing: .02em; opacity: .78; margin-top: 2px; }
+/* Pendant une relance, la Capacité court (#9) */
+#res-k.relance .res-val { color: var(--chaud-2); text-shadow: 0 0 14px rgba(240,192,120,.35); transition: color .4s; }
+#res-k.relance #krate { color: var(--chaud); }
 @keyframes pulse { 50% { box-shadow: 0 2px 0 #8a5d1f, 0 6px 26px rgba(240,192,120,.5); } }
 .casse { display: flex; flex-direction: column; align-items: flex-end; min-width: 90px; }
 .casse-label { font-size: 11px; text-transform: uppercase; letter-spacing: .14em; color: var(--muted); }
@@ -436,10 +441,15 @@ h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: v
 .app.croissance #gens, .app.croissance #garde, .app.croissance #chantiers { display: none !important; }
 .app.croissance .compteur { letter-spacing: 0; }
 /* L'écran figé : plus rien ne répond, plus rien ne bouge. Il reste le pied de page. */
-.app.fige .haut, .app.fige .corps { pointer-events: none; }
+/* L'écran figé ne répond plus, mais la colonne défile encore jusqu'au pied de page, qui garde le rapport (§11). */
+.app.fige .haut, .app.fige .carte-zone, .app.fige .panneau > :not(.pied) { pointer-events: none; }
 .app.fige .pied { pointer-events: auto; }
 .app.fige *, .app.fige *::before, .app.fige *::after { animation-play-state: paused !important; transition: none !important; }
-.app.fige .btn-relancer { filter: grayscale(.6); }
+/* L'écran figé s'éteint : en quelques secondes, tout passe au gris, sauf l'Empreinte. Une image qui s'arrête, sans un
+   mot, et non une page qui plante (§11, premier test du mode Croissance). */
+.app.fige .carte-zone, .app.fige .panneau, .app.fige .haut-gauche, .app.fige .haut-droite, .app.fige .compteur-ligne {
+  filter: grayscale(1) brightness(.7); transition: filter 4s ease !important; }
+.app.fige .compteur { color: var(--chaud-2); }
 
 /* ---- raccourcis de test (index.html?test) ---- */
 .raccourcis { margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--bord); }

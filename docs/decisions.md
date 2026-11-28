@@ -106,32 +106,32 @@ Réquisition et Volontariat ajoutent des Mains une seule fois, sur le stock. Ce 
 - le pressé prend le Marché, l'Amnistie, la Réquisition, Tout publier et le Rewilding ;
 - le prudent attend, pour décider, d'avoir la marge de Consentement que la décision coûte.
 
-`DECISIONS=aucune` rejoue la même partie sans décision.
+`DECISIONS=aucune` rejoue la même partie sans décision. Les mesures ci-dessous sont faites avec le mur de Capacité de l'acte II ([acte-2.md](acte-2.md)).
 
 | Joueur | Réaction | Sans décision : fin, relances du Conseil, Casse | Avec ses décisions : fin, relances du Conseil, Casse | Consentement des décisions | Consentement de la terre | Plancher |
 |---|---|---|---|---|---|---|
-| Prudent | 10 s | 2 h 00, 1, 0 | 1 h 54, 0, 0 | 0 | +23,7 | 2,4 |
-| Prudent | 30 s | 2 h 01, 2, 0 | 2 h 06, 0, 0 | 0 | +24,0 | 2,4 |
-| Pressé | 10 s | 1 h 50, 4, 4 917 | 1 h 51, 4, 6 211 | −40 | — | 38,4 |
-| Pressé | 30 s | 2 h 03, 4, 4 917 | 2 h 02, 3, 6 601 | −40 | — | 19,2 |
+| Prudent | 10 s | 1 h 48, 1, 0 | 1 h 45, 0, 0 | 0 | +28,8 | 2,4 |
+| Prudent | 30 s | 1 h 58, 1, 0 | 1 h 57, 0, 0 | 0 | +29,1 | 2,4 |
+| Pressé | 10 s | 1 h 47, 4, 4 917 | 1 h 48, 4, 6 211 | −40 | — | 38,4 |
+| Pressé | 30 s | 2 h 00, 4, 4 917 | 1 h 59, 3, 6 601 | −40 | — | 19,2 |
 
 La Casse est celle de la clôture, sans les gardes réduites.
 
 Décision par décision, prise seule par le bot à 10 s :
 
 - **Prudent :**
-  - Rationnement allonge son acte III à 55 min. Son Consentement, plus bas, le fait attendre, et il passe 30 min 47 sans chiffre perdu.
-  - Honorer allonge l'acte II de 4 min et raccourcit l'acte III de 17.
-  - Volontariat le fait passer 28 min 25 sans chiffre perdu.
+  - Rationnement allonge son acte III à 55 min. Son Consentement, plus bas, le fait attendre, et il passe 30 min 59 sans chiffre perdu.
+  - Honorer allonge l'acte II de 5 min, et raccourcit l'acte III de 3.
+  - Volontariat ne change presque rien à son rythme.
   - Gérer lui évite sa relance du Conseil.
-  - Le Retour à la terre lui laisse 861 Mains à la fin, au lieu de 2 730, et fait faire 3 gestes par les habitants.
+  - Le Retour à la terre lui laisse 491 Mains à la fin, au lieu de 3 530, et fait faire 3 gestes par les habitants.
 - **Pressé :**
-  - le Marché fait passer sa Casse de 4 917 à 6 515, et ses relances du Conseil de 4 à 2 ;
-  - la Réquisition les porte à 7, avec un Consentement à 7 % ;
+  - le Marché fait passer sa Casse de 4 917 à 6 302, et ses relances du Conseil de 4 à 2 ;
+  - la Réquisition les porte à 6, avec un Consentement à 7 % ;
   - Tout publier fait tomber le Consentement à 6 % à l'acte III.
 
 Les décisions se répondent d'un acte à l'autre :
-- **Le Retour à la terre prend les Mains du renfort.** Les bots prudents finissent avec 121 Mains : aucune garde réduite ne peut plus devenir pleine, et l'épilogue leur compte 2 100 personnes. Sans décision, le prudent à 10 s pouvait encore renforcer les galeries et les digues, et n'en payait que 1 200.
+- **Le Retour à la terre prend les Mains du renfort.** Les bots prudents finissent avec 121 Mains : aucune garde réduite ne peut plus devenir pleine, et l'épilogue leur compte 2 100 personnes. Sans décision, le prudent à 10 s pouvait encore renforcer les combustibles, et n'en payait que 900.
 - **Le Marché fait la Casse du pressé :** 6 211 personnes à la clôture, contre 4 917 sans décision.
 
 ## Vérification
@@ -142,14 +142,12 @@ Les décisions se répondent d'un acte à l'autre :
   - le retour de bâton, le scandale et l'avance au-delà du plafond ;
   - la sauvegarde ;
   - le rapport et l'inventaire.
-- `node tools/check.js` mesure I2 par ressource, et fait jouer ses quatorze parties avec les décisions des bots. Trois écarts connus restent sur I1, tous de moins de 2 min :
-  - le pressé à 30 s (25 min 45) et à 45 s (26 min 39), au passage de l'acte III à l'acte IV ;
-  - celui qui relance une fois à 45 s (25 min 35), au dernier chiffre.
+- `node tools/check.js` mesure I2 par ressource, et fait jouer ses quatorze parties avec les décisions des bots. Deux écarts connus restent sur I1, de moins de 2 min : le pressé à 30 s (25 min 45) et à 45 s (26 min 39), au passage de l'acte III à l'acte IV. Celui qui relance une fois, à 45 s, qui dépassait aussi, n'est plus joué par la vérification : depuis #9, celui qui relance devant le mur de Capacité le remplace ([acte-2.md](acte-2.md)).
 
 ## Points ouverts
 
 1. **Gérer ne coûte rien à qui ne fait pas de Casse,** et le Marché ne lui rapporte rien. Le joueur prudent a donc un choix évident dans deux branches sur cinq. Au cinquième playtest, le testeur a lu chaque décision, et pris celle dont le défaut touchait le moins sa façon de jouer. Un défaut ne pèse donc que s'il est concret : celui de l'Amnistie disait « plus aucun financement extérieur », sans dire qu'il fermait l'avance de l'acte IV, que le réseau national, fait à bras, lui a ensuite coûtée. La carte le dit maintenant.
-2. **Prises seules, deux décisions font dépasser I1 au bot prudent** : Rationnement, avec 30 min 47 sans chiffre perdu, et Volontariat, avec 28 min 25. Le Consentement plus bas le fait attendre. C'est la même attente que dans le réglage du quatrième playtest ([acte-3.md](acte-3.md)) : un humain peut choisir de ne pas attendre.
+2. **Prise seule, le Rationnement fait dépasser I1 au bot prudent** : 30 min 59 sans chiffre perdu. Le Consentement plus bas le fait attendre. C'est la même attente que dans le réglage du quatrième playtest ([acte-3.md](acte-3.md)) : un humain peut choisir de ne pas attendre.
 3. **Plus de Capacité ne raccourcit pas toujours l'acte II.** Au banc, un bot qui a plus de Capacité ferme plus tôt la centrale thermique, et attend ensuite la chimie.
 4. **Le Retour à la terre rend le dosage plus cher.** C'est un lien entre l'acte IV et l'épilogue que le jeu ne dit pas. À voir si c'est voulu.
 5. **Les textes** sont provisoires ([#23](https://github.com/DavidGiangiacomo/decroissance/issues/23)).

@@ -83,16 +83,16 @@ Trois gardes réduites coûtent 2 100 personnes. Les rendre pleines coûte 5 300
 |---|---|---|---|---|---|---|
 | Prudent, 10 s | 0 | aucun | — | 2 100 | 121 | 2 100 : aucune |
 | Prudent, 30 s | 0 | aucun | — | 2 100 | 121 | 2 100 : aucune |
-| Relance à 2 min, 10 s | 0 | aucun | — | 2 100 | 211 | 2 100 : aucune |
+| Relance devant le mur, 10 s | 0 | aucun | — | 2 100 | 391 | 2 100 : aucune |
 | Vite, 10 s | 800 | acte II : l'aciérie et la chimie, sans démolir vite | 800 personnes | 2 900 | 121 | 2 900 : aucune |
-| Pressé, 10 s | 6 211 | acte II : la filtration UV et la sobriété à faire, la centrale thermique et la raffinerie plus tard ; acte III : les ceintures maraîchères à faire, l'autoroute, les céréales, la pêche, les élevages et le port plus tard | 5 100 personnes, puis 1 111 personnes et 4 chantiers à bras | 8 311 | 130 | 8 311 : aucune |
-| Pressé, 30 s | 6 601 | les mêmes actes | 5 100 personnes, puis 1 501 personnes et 4 chantiers à bras | 8 701 | 130 | 8 701 : aucune |
+| Pressé, 10 s | 6 211 | acte II : la filtration UV et la sobriété à faire, la centrale thermique et la raffinerie plus tard ; acte III : les ceintures maraîchères à faire, l'autoroute, les céréales, la pêche, les élevages et le port plus tard | 5 100 personnes, puis 1 111 personnes et 4 chantiers à bras | 8 311 | 30 | 8 311 : aucune |
+| Pressé, 30 s | 6 601 | les mêmes actes | 5 100 personnes, puis 1 501 personnes et 4 chantiers à bras | 8 701 | 30 | 8 701 : aucune |
 
-Mesures faites avec les décisions des bots ([decisions.md](decisions.md)), après le réglage du quatrième playtest ([acte-3.md](acte-3.md)). Le Marché rend les délestages du pressé 1,5 fois plus lourds : 5 100 personnes au lieu de 3 400 à l'acte II.
+Mesures faites avec le mur de Capacité de l'acte II ([acte-2.md](acte-2.md)) et les décisions des bots ([decisions.md](decisions.md)), après le réglage du quatrième playtest ([acte-3.md](acte-3.md)). Le Marché rend les délestages du pressé 1,5 fois plus lourds : 5 100 personnes au lieu de 3 400 à l'acte II.
 
 - Pour tous les bots, l'ordre réparé ne fait aucune Casse : toute la Casse d'ordre était évitable (R4).
 - L'inventaire compte 82 lignes pour le prudent et 96 pour le pressé, décisions comprises : cinq minutes et demie et six minutes et demie de défilement.
-- Le renfort récompense les Mains gardées, et les décisions les prennent. Le Retour à la terre, à l'acte IV, emporte 30 % des Mains des prudents : ils finissent avec 121 Mains, et ne peuvent plus renforcer aucune garde. Sans décision, le prudent à 10 s pouvait encore renforcer les galeries et les digues, et ne payait que 1 200 personnes.
+- Le renfort récompense les Mains gardées, et les décisions les prennent. Le Retour à la terre, à l'acte IV, emporte 30 % des Mains des prudents : ils finissent avec 121 Mains, et ne peuvent plus renforcer aucune garde. Sans décision, le prudent à 10 s pouvait encore renforcer les combustibles, et ne payait que 900 personnes.
 
 ## Vérification
 
@@ -103,7 +103,7 @@ Mesures faites avec les décisions des bots ([decisions.md](decisions.md)), apr�
 
 1. **Le prix du dosage reste rude pour qui n'a plus de Mains.** Avec leurs décisions, aucun bot ne peut plus renforcer : tous paient les 2 100 personnes des gardes réduites. Le Retour à la terre en est la cause pour les prudents ([decisions.md](decisions.md)). Les trois nombres sont une première passe ; les baisser reste possible après un playtest.
 2. **Renforcer reste un pari.** La carte dit ce que fait une garde pleine, pas ce qu'elle évite. Un joueur qui rejoue le saura : à voir si la deuxième partie y gagne ou y perd.
-3. **Poursuivre n'a pas d'autre contenu que l'attente.** Un pas par clic, de plus en plus long. Le §11 le veut ainsi ; un playtest dira si quelqu'un va au-delà du cinquième pas. Au cinquième playtest, le testeur a enchaîné les quatre premiers, chacun dès que le précédent finissait.
+3. **Poursuivre n'a pas d'autre contenu que l'attente.** Un pas par clic, de plus en plus long. Le §11 le veut ainsi ; un playtest dira si quelqu'un va au-delà du cinquième pas. Au cinquième playtest, le testeur a enchaîné les quatre premiers, chacun dès que le précédent finissait, puis a relancé trois fois et basculé dans la croissance, avec « l'impression de n'avoir rien eu à faire de plus » dans Poursuivre ([croissance.md](croissance.md)).
 4. **L'ordre réparé dépend de l'ordre du joueur.** Deux joueurs qui font la même Casse ne lisent pas le même ordre. Il ne dit pas non plus si un autre ordre aurait été plus rapide.
 5. **Les textes** des trois incidents et de l'inventaire sont provisoires ([#23](https://github.com/DavidGiangiacomo/decroissance/issues/23)).
 6. **Hors de ces deux fins :**

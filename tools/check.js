@@ -12,11 +12,11 @@ const SEUILS = {
   I5: 20,        // % de la Terre rendue finale : écart maximal à la droite la plus proche. La cible du §9 s'en écarte de 4 %.
 };
 
-// Les parties jouées : chaque joueur du simulateur à 10, 30 et 45 s de réaction, la relance continue, et le mode
+// Les parties jouées : le prudent, le pressé, le rapide et celui qui relance devant le mur, à 10, 30 et 45 s de réaction, la relance continue, et le mode
 // Croissance. Relancer sans arrêt est un autre jeu (§8, usage 3) : I1 et I3 ne s'y appliquent pas. Le mode Croissance
 // reprend la terre rendue et s'arrête à l'acte où il a basculé : I5 et les cinq actes d'I6 ne s'y appliquent pas non plus.
 const PARTIES = [];
-for (const profil of ['prudent', 'pressé', 'vite', 'relance-1']) for (const reaction of [10, 30, 45]) PARTIES.push({ profil, reaction });
+for (const profil of ['prudent', 'pressé', 'vite', 'relance-mur']) for (const reaction of [10, 30, 45]) PARTIES.push({ profil, reaction });
 PARTIES.push({ profil: 'relance-continue', reaction: 0, autreJeu: true });
 PARTIES.push({ profil: 'croissance', reaction: 0, autreJeu: true, mode: true });
 const nomPartie = (p) => (p.reaction ? `${p.profil} ${p.reaction} s` : p.profil);
@@ -27,7 +27,6 @@ const nomPartie = (p) => (p.reaction ? `${p.profil} ${p.reaction} s` : p.profil)
 const ECARTS_CONNUS = [
   { inv: 'I1', partie: 'pressé 30 s', plafond: 27 * 60, ref: "transition vers l'acte IV, docs/acte-4.md" },
   { inv: 'I1', partie: 'pressé 45 s', plafond: 28 * 60, ref: "transition vers l'acte IV, docs/acte-4.md" },
-  { inv: 'I1', partie: 'relance-1 45 s', plafond: 27 * 60, ref: 'dernier chiffre, docs/acte-5.md' },
 ];
 
 // ---- mesures ----

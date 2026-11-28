@@ -75,7 +75,7 @@ Les sept parts réunies laissent 0,12 % de l'Empreinte : l'acte fait perdre 2,9 
 
 ## Les arbitrages
 
-- **La Capacité du début d'acte.** Elle ne suffit pas à tout : les gardes et le réseau en demandent 1 100, le stock plafonne à 900. Ce qu'on paie en premier se fait avec, le reste se fait à bras.
+- **La Capacité du début d'acte.** Les gardes et le réseau en demandent 1 100 ; le stock en tient 1 150 depuis le mur de l'acte II ([acte-2.md](acte-2.md)). Un stock plein suffit donc tout juste, à condition de l'avoir gardé : sinon, ce qu'on paie en premier se fait avec, le reste se fait à bras.
 - **Le réseau tôt ou tard.** Le démonter tôt retire 60 % tout de suite, mais consomme 300 de Capacité, et ferme pour toujours la porte d'une relance qui en rendrait.
 - **Garder réduit ou plein.** Réduit garde des Mains pour l'acte V, qui se fera à la main (§10). Plein, c'est payer pour l'avenir, sans savoir quoi : le prix d'une garde réduite ne se dit qu'à l'épilogue ([fins.md](fins.md)).
 - **Les places de formation.** Les gardiens et les gens à reconvertir se disputent les mêmes places. Une garde demandée passe avant les lots, mais elle attend qu'une place se libère.
@@ -96,21 +96,21 @@ Mesures faites avec `node tools/simulate.js <profil> <réaction>`. Les bots prud
 
 | Joueur | Réaction | Ouverture | Empreinte à l'ouverture | Durée | Chiffres perdus | Écarts | Gardes à bras | Gardiens | Relances du Conseil dans l'acte | Plancher | Empreinte à la fin |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Prudent | 10 s | 1 h 07 | 26 791 | 25 min 20 | 3 | 21 min 57, 4 min 50, 11 min 44 | — | 5 300 | 0 | 2,4 | 34 |
-| Prudent | 30 s | 1 h 09 | 28 736 | 26 min | 3 | 21 min 52, 6 min 15, 10 min 15 | — | 5 300 | 0 | 2,4 | 37 |
-| Prudent | 45 s | 57 min 40 | 28 061 | 28 min 45 | 4 | 12 min 46, 14 min 30, 3 min 29, 10 min 44 | — | 5 300 | 0 | 2,4 | 36 |
-| Pressé | 10 s | 58 min | 8 574 | 25 min 20 | 3 | 17 min, 15 min 40, 4 min 49 | galeries | 6 800 | 1 | 38,4 | 38, au plancher |
-| Pressé | 30 s | 1 h 00 | 11 611 | 26 min | 3 | 25 min 45, 7 min 14, 4 min 45 | galeries | 6 800 | 0 | 19,2 | 19, au plancher |
-| Pressé | 45 s | 1 h 02 | 11 323 | 26 min 30 | 3 | 26 min 39, 7 min, 4 min 45 | galeries | 6 800 | 0 | 19,2 | 19, au plancher |
-| Vite | 10 s | 1 h 03 | 25 124 | 25 min 20 | 3 | 20 min 58, 1 min 54, 9 min 19 | — | 5 300 | 0 | 2,4 | 16 |
-| Vite | 45 s | 54 min 18 | 7 321 | 26 min 30 | 4 | 9 min 31, 13 min 30, 3 min 44, 9 min 14 | — | 5 300 | 0 | 2,4 | 5 |
-| Relance à 2 min | 10 s | 53 min 15 | 126 092 | 26 min 31 | 3 | 13 min 12, 9 min, 4 min 54 | — | 5 300 | 0 | 4,8 | 160 |
+| Prudent | 10 s | 57 min 16 | 8 710 | 26 min 40 | 3 | 9 min 30, 11 min 15, 10 min 15 | — | 5 300 | 0 | 2,4 | 11 |
+| Prudent | 30 s | 59 min 31 | 8 569 | 26 min 45 | 3 | 9 min 30, 12 min 30, 8 min 44 | — | 5 300 | 0 | 2,4 | 11 |
+| Prudent | 45 s | 59 min 38 | 29 117 | 26 min 30 | 3 | 16 min 16, 4 min 59, 9 min 14 | — | 5 300 | 0 | 2,4 | 37 |
+| Pressé | 10 s | 58 min | 8 996 | 25 min 20 | 3 | 17 min, 15 min 40, 4 min 49 | — | 5 300 | 1 | 38,4 | 38, au plancher |
+| Pressé | 30 s | 1 h 00 | 11 594 | 26 min | 3 | 25 min 45, 7 min 14, 4 min 45 | — | 5 300 | 0 | 19,2 | 19, au plancher |
+| Pressé | 45 s | 1 h 02 | 11 587 | 26 min 30 | 3 | 26 min 39, 7 min, 4 min 45 | — | 5 300 | 0 | 19,2 | 19, au plancher |
+| Vite | 10 s | 1 h 03 | 24 952 | 25 min 20 | 3 | 21 min 03, 1 min 44, 9 min 29 | — | 5 300 | 0 | 2,4 | 15 |
+| Vite | 45 s | 55 min 03 | 7 422 | 26 min 30 | 4 | 9 min 31, 13 min 30, 3 min 44, 9 min 14 | — | 5 300 | 0 | 2,4 | 5 |
+| Relance devant le mur | 10 s | 51 min 05 | 57 587 | 25 min 20 | 3 | 8 min 55, 10 min 05, 5 min 25 | — | 5 300 | 0 | 9,6 | 72 |
 
-Mesures faites avec les décisions des bots et le bot corrigé ([decisions.md](decisions.md)), après le réglage du quatrième playtest ([acte-3.md](acte-3.md)). Les prudents n'ont plus aucune relance du Conseil : leur plancher reste à 2,4. Avec Honorer, ils reçoivent 500 de Capacité à l'ouverture de l'acte et n'ont aucune garde à bras.
+Mesures faites avec le mur de Capacité de l'acte II ([acte-2.md](acte-2.md)), les décisions des bots et le bot corrigé ([decisions.md](decisions.md)), après le réglage du quatrième playtest ([acte-3.md](acte-3.md)). Avec le stock à 1 150, les pressés n'ont plus de garde à bras. Les prudents n'ont plus aucune relance du Conseil : leur plancher reste à 2,4. Avec Honorer, ils reçoivent 500 de Capacité à l'ouverture de l'acte et n'ont aucune garde à bras.
 
 - Deux écarts du tableau dépassent 25 min (I1) : ceux des pressés à 30 et 45 s, à la transition, de 45 s et de 1 min 39 (voir les points ouverts). Les autres restent sous 22 min.
 - Les pressés finissent l'acte sur leur plancher, à 38,4 pour le pressé à 10 s, à 19,2 pour les autres : quatre ou trois relances du Conseil l'y ont porté. Leurs relances leur coûtent exactement ce que le §8 annonce.
-- Les actes I à IV se jouent en 1 h 32 pour le bot prudent à 10 s, le §9 en prévoit 2 h 50. La Terre rendue atteint 64 à 68 % à la fin de l'acte ; la terre des sols finit de repousser pendant l'acte V. Le Retour à la terre la fait repousser 1,4 fois plus vite, et rapporte au prudent 24 à 29 points de Consentement jusqu'à la fin.
+- Les actes I à IV se jouent en 1 h 23 pour le bot prudent à 10 s, le §9 en prévoit 2 h 50. La Terre rendue atteint 64 à 68 % à la fin de l'acte ; la terre des sols finit de repousser pendant l'acte V. Le Retour à la terre la fait repousser 1,4 fois plus vite, et rapporte au prudent 28 à 29 points de Consentement jusqu'à la fin.
 
 ## Points ouverts
 

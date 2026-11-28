@@ -125,7 +125,7 @@ function etatActe2() {
   Object.assign(s, { E: 5e8, digits: 9, digitsMin: 9 });
   Object.assign(s.ms, { stabilise: 1, chiffre: 2 });
   E.tick(s, 0.1);          // l'acte II s'ouvre
-  Object.assign(s, { paused: 0, K: 900, M: 6000 });
+  Object.assign(s, { paused: 0, K: E.D.KCAP, M: 6000 });   // le stock plein
   return s;
 }
 const types = (ev) => ev.map(e => e.type);
@@ -192,7 +192,7 @@ test('démolir vite coûte deux fois moins et va deux fois plus vite, mais pollu
   const s = etatActe2();
   const d = E.defs.acierie;
   E.engage(s, 'acierie', { vite: true });
-  assert.strictEqual(s.K, 900 - Math.ceil(d.K / 2));
+  assert.strictEqual(s.K, E.D.KCAP - Math.ceil(d.K / 2));
   assert.strictEqual(s.M, 6000 - Math.ceil(d.M / 2));
   const X0 = s.X;
   let ev = [];
@@ -206,7 +206,7 @@ test('démolir vite coûte deux fois moins et va deux fois plus vite, mais pollu
 test('un site délesté se démantèle encore, sans compter deux fois ses gens', () => {
   const s = etatActe2();
   E.engage(s, 'raffinerie');                       // déleste l'aciérie
-  s.K = 900;
+  s.K = E.D.KCAP;
   const E0 = s.E, dep0 = s.deplaces, d = E.defs.acierie;
   assert.ok(E.canEngage(s, 'acierie').ok && E.canEngage(s, 'acierie').restes);
   E.engage(s, 'acierie');
@@ -1348,7 +1348,7 @@ test('chaque mouvement du Consentement est compté sous sa cause, et les causes 
   }
   const { s } = simuler({ profil: 'pressé', reaction: 10, dosage: 'pleine' });
   for (const c of ['equilibre', 'simultanes', 'fermetures', 'reconversions', 'formations', 'attente', 'penurie', 'coupures', 'conseil', 'habitants']) assert.ok(Math.abs(s.coCauses[c]) > 0, c);
-  assert.ok(s.coNb.fermetures === 17 && s.coNb.conseil === s.relancesAuto && s.coNb.coupures === 3 && s.coNb.habitants === 20);
+  assert.ok(s.coNb.fermetures === 17 && s.coNb.conseil === s.relancesAuto && s.coNb.coupures === 3 && s.coNb.habitants === E.rapport(s, 't').gestesHabitants && s.coNb.habitants > 0);
   assert.ok(s.coCauses.equilibre > 50, `le retour vers 70 % rapporte beaucoup sur une partie : ${s.coCauses.equilibre}`);
   assert.ok(!('simultanes' in s.coNb) && !('equilibre' in s.coNb), 'les effets continus ne se comptent pas en nombre');
 });
@@ -1575,13 +1575,13 @@ test('Rationnement et Amnistie montent la Capacité, ×1,69 au plus ; Honorer la
   const a = Object.assign(E.create(), { started: true });
   for (const d of E.D.sites) if (E.acteDe(d) <= 3) a.sites[d.id].state = d.mesure ? 'fait' : 'eteint';
   a.hopital = 'autonome';
-  Object.assign(a, { acte: 3, E: 3e4, digits: 5, digitsMin: 5, K: 900 });
+  Object.assign(a, { acte: 3, E: 3e4, digits: 5, digitsMin: 5, K: E.D.KCAP });
   Object.assign(a.ms, { stabilise: 1, chiffre: 2, fin: 3, acte2: 3, fin2: 4, acte3: 4 });
   a.decisions.dette = { choix: 'honorer', t: 0, avance: false };
   E.tick(a, 0.1);
-  assert.ok(a.acte === 4 && a.K === 1400 && a.decisions.dette.avance === true && a.chrono.some(e => e.type === 'avance' && e.K === 500));
+  assert.ok(a.acte === 4 && a.K === E.D.KCAP + 500 && a.decisions.dette.avance === true && a.chrono.some(e => e.type === 'avance' && e.K === 500));
   for (let i = 0; i < 100; i++) E.tick(a, 0.1);
-  assert.strictEqual(a.K, 1400, 'au-delà du plafond, la Capacité n\'est pas ramenée à 900');
+  assert.strictEqual(a.K, E.D.KCAP + 500, 'au-delà du plafond, la Capacité n\'est pas ramenée au plafond');
   const sansAvance = etatActe4();
   assert.ok(!sansAvance.chrono.some(e => e.type === 'avance'));
 });
@@ -1729,6 +1729,61 @@ test('« 1 chiffre reste », l\'Amnistie dit ce qu\'elle ferme, et le rapport li
   E.poursuivre(f);
   f.E = 1.7496;
   assert.ok(E.rapportTexte(f, 't').includes('- Empreinte : 1,75') && E.rapport(f, 't').empreinte === 1.75);
+});
+
+// ---- #9 : rendre la relance tentante ----
+test('le mur de l\'acte II : les quatre gros chantiers coûtent 30 % de Capacité en plus, et le stock les finance', () => {
+  const K = (id) => E.defs[id].K;
+  assert.deepStrictEqual(['thermique', 'raffinerie', 'acierie', 'chimie'].map(K), [650, 590, 910, 780]);
+  assert.ok(E.D.KCAP === 1150 && E.D.sites.every(d => d.K <= E.D.KCAP), 'aucun chantier ne coûte plus que le stock');
+});
+
+test('l\'attente de Capacité, sans relance et avec une relance lancée maintenant', () => {
+  const s = Object.assign(etatActe2(), { K: 300 });
+  const r = E.kRate(s), a = E.attenteCapacite(s, 780);
+  assert.ok(Math.abs(a.sans - 480 / r) < 1e-9, 'au débit du moment');
+  const vite = 480 / (4 * r);
+  assert.ok(Math.abs(a.avec - (vite <= 90 ? vite : 90 + (480 - 4 * r * 90) / r)) < 1e-9 && a.avec < a.sans / 2);
+  assert.deepStrictEqual(E.attenteCapacite(s, 200), { sans: 0, avec: null }, 'déjà payable');
+  E.relancer(s);
+  const pendant = E.attenteCapacite(s, 780);
+  assert.ok(pendant.avec === null && Math.abs(pendant.sans - a.avec) < 1e-9, 'une relance qui court : une seule attente');
+  assert.strictEqual(E.attenteCapacite(Object.assign(etatActe2(), { K: 0 }), 2000).sans, Infinity, 'au-delà du stock');
+});
+
+test('la fin d\'une relance dit ce qu\'elle a apporté : la Capacité en plus, et le temps de chantier gagné', () => {
+  const s = Object.assign(etatActe2(), { K: 200 });
+  assert.ok(E.engage(s, 'ecrans').length, 'un chantier court pendant la relance');
+  E.relancer(s);
+  for (let i = 0; i < E.D.RELANCE.dur * 10 + 5; i++) E.tick(s, 0.1);
+  const fin = s.chrono.find(e => e.type === 'relance-fin');
+  assert.ok(fin && fin.K > 0 && fin.chantiers > 0, JSON.stringify(fin));
+  assert.ok(s.log.some(l => l.msg.startsWith('Fin de la relance : +') && l.msg.includes('de chantier en plus')));
+  assert.ok(E.rapportTexte(s, 't').includes('Fin de la relance : +'));
+  const c = Object.assign(etatActe2(), { Co: 10 });
+  E.tick(c, 0.1);   // le Conseil relance
+  for (let i = 0; i < E.D.RELANCE.dur * 10 + 5; i++) E.tick(c, 0.1);
+  assert.ok(c.log.some(l => l.msg.startsWith('Fin de la relance du Conseil')));
+});
+
+test('#9 : le bot qui relance devant le mur finit l\'acte II au moins 2 min avant le prudent, pour un plancher plus haut', () => {
+  const p = simulerBot({ profil: 'prudent', reaction: 10, suivi: { arret: (x) => x.acte >= 3 } }).s;
+  const r = simulerBot({ profil: 'relance-mur', reaction: 10, suivi: { arret: (x) => x.acte >= 3 } }).s;
+  const duree = (s) => s.ms.fin2 - s.ms.acte2;
+  assert.ok(duree(p) - duree(r) >= 120, `${E.fmtDur(duree(p))} contre ${E.fmtDur(duree(r))}`);
+  assert.ok(r.relances >= 1 && r.plancher > p.plancher && r.relancesAuto === 0);
+  assert.ok(C.PARTIES.some(x => x.profil === 'relance-mur'), 'la vérification le fait jouer');
+});
+
+// ---- Premier test du mode Croissance ----
+test('le rapport dit quand l\'achat automatique a été activé, et la chronologie le garde', () => {
+  const { s } = simulerBot({ profil: 'croissance', reaction: 5 });
+  const e = s.chrono.find(x => x.type === 'achat-auto');
+  assert.ok(e && e.oui && s.chrono.filter(x => x.type === 'achat-auto').length === 1, 'une seule trace : le bot ne l\'arrête jamais');
+  const texte = E.rapportTexte(s, 't');
+  assert.ok(texte.includes('Achat automatique : activé') && /achat automatique dès \d+ min/.test(texte), texte.split('\n').find(l => l.startsWith('- Chiffres gagnés')));
+  E.activerAchatAuto(s, true);   // figée, la partie ne bouge plus : rien de plus n'est tracé
+  assert.strictEqual(s.chrono.filter(x => x.type === 'achat-auto').length, 1);
 });
 
 console.log(`\n${passes} tests passés`);

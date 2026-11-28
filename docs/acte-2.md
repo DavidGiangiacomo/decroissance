@@ -25,6 +25,7 @@ Les quatre points validés :
   - Elle prévient quand son lancement, ou la fermeture qui suivra, ferait passer le Consentement sous le seuil du Conseil, 20 %. Le calcul part du Consentement du moment ; pendant le chantier, la carte le refait.
   - Ces deux ajouts viennent du troisième playtest ([#8](https://github.com/DavidGiangiacomo/decroissance/issues/8)). Le délestage de l'aciérie y avait été choisi sans que son prix soit affiché, et les deux relances du Conseil étaient parties d'une fermeture, avec un Consentement juste au-dessus d'un seuil que rien ne montrait.
   - Sous la jauge du réseau, une ligne réunit ce qui se lance tout de suite sans délester ni priver personne, et sans appeler le Conseil : « Sans délester personne, vous pouvez aussi lancer : Pistes de ski couvertes de Valdrance, Sobriété des deux villes. » Elle tient compte de la Capacité et des Mains du moment, et ne dit rien que les cartes ne disent déjà, une par une. Elle vient du quatrième playtest (voir plus bas).
+- **La Capacité fait mur, et la relance le passe** ([#9](https://github.com/DavidGiangiacomo/decroissance/issues/9)). Les quatre gros chantiers coûtent de 590 à 910 de Capacité, et le stock en tient 1 150. Une carte qui attend de la Capacité dit combien de temps, et combien avec une relance lancée maintenant : « Capacité 102/780 · 3 min 49 s d'attente, 58 s avec une relance ». La relance ne s'offre que si la Capacité est tout ce qui manque : elle ne crée pas de Mains. Voir « Le mur de Capacité », plus bas.
 - **Mesures.** La filtration UV rend l'eau d'Orvenne indépendante de la chimie. La sobriété réduit de 30 % la demande des deux villes. Sans elle, le barrage seul ne suffit pas aux villes et aux services vitaux (710 MW pour 600) ; avec elle, il leur suffit (575 MW).
 
 ## Entrée, chiffres perdus, fin
@@ -40,10 +41,10 @@ Production de départ : 2 200 MW. Demande : 1 900 MW. Marge : +300 MW, soit un r
 
 | Site | Sur le réseau | Empreinte | Capacité | Mains | Durée | Particularité |
 |---|---|---|---|---|---|---|
-| Centrale thermique d'Orvenne | produit 1 200 MW | −1,32·10⁸ | 500 | 1 200 | 6 min | brûle le fioul de la raffinerie |
-| Raffinerie de Méraud | produit 400 MW, consomme 100 MW | −6,6·10⁷ | 450 | 800 | 6 min | fournit le fioul de la centrale thermique |
-| Aciérie de Cherbaix | consomme 500 MW | −1,87·10⁸ | 700 | 2 000 | 7 min 30 | démolition rapide possible |
-| Chimie de la Sère | consomme 300 MW | −1,32·10⁸ | 600 | 1 500 | 6 min | fournit le chlore de l'eau ; démolition rapide possible |
+| Centrale thermique d'Orvenne | produit 1 200 MW | −1,32·10⁸ | 650 | 1 200 | 6 min | brûle le fioul de la raffinerie |
+| Raffinerie de Méraud | produit 400 MW, consomme 100 MW | −6,6·10⁷ | 590 | 800 | 6 min | fournit le fioul de la centrale thermique |
+| Aciérie de Cherbaix | consomme 500 MW | −1,87·10⁸ | 910 | 2 000 | 7 min 30 | démolition rapide possible |
+| Chimie de la Sère | consomme 300 MW | −1,32·10⁸ | 780 | 1 500 | 6 min | fournit le chlore de l'eau ; démolition rapide possible |
 | Zone commerciale d'Orvenne | consomme 150 MW | −2,2·10⁷ | 250 | 400 | 3 min | |
 | Pistes de ski couvertes de Valdrance | consomme 80 MW | −1,1·10⁷ | 200 | 200 | 2 min 15 | |
 | Écrans et éclairage de nuit | consomme 60 MW | −6,6·10⁶ | 150 | 100 | 1 min 30 | |
@@ -74,7 +75,7 @@ Une couche s'ajoute à l'ouverture : le bourdonnement du réseau, à 50 Hz et se
   - Avec la première valeur, le joueur pressé ne perdait pas le deuxième chiffre.
   - La deuxième hausse, de 10 %, vient du troisième playtest. Une relance du joueur, à l'acte II, avait ajouté environ 6 % d'Empreinte : l'acte avait fini à 1,004·10⁸, et le deuxième chiffre n'était tombé que 32 min après le premier, à l'acte III (I1). Avec 10 % de plus, la même partie le perd à la dernière fermeture de l'acte, 22 min 17 après le premier.
   - Le revers : les joueurs rapides retirent maintenant plus d'Empreinte qu'ils n'en ont à l'ouverture de l'acte. Leur dernière fermeture bute sur le plafond de 95 %, et ils perdent leur troisième chiffre une à quatre minutes après le deuxième (voir le rythme ci-dessous).
-- **Les coûts en Capacité ont été baissés d'environ 15 % au réglage**, pour que l'écart entre les deux premiers chiffres tienne sous 25 min (I1). La proposition ne les chiffrait pas.
+- **Les coûts en Capacité ont été baissés d'environ 15 % au réglage**, pour que l'écart entre les deux premiers chiffres tienne sous 25 min (I1). La proposition ne les chiffrait pas. Ceux des quatre gros chantiers ont ensuite été relevés de 30 %, pour que la relance ait un mur à passer (#9).
 
 ## Rythme mesuré
 
@@ -82,19 +83,43 @@ Avec `node tools/simulate.js <profil> <réaction>`, où la réaction est l'atten
 
 | Joueur | Réaction | Écart entre les deux premiers chiffres | Durée de l'acte II | Coupures et délestages | Pollutions | Casse | Relances du Conseil |
 |---|---|---|---|---|---|---|---|
-| Prudent : mesures d'abord, aucune coupure | 10 s | 20 min 30 | 16 min 13 | 0 | 0 | 0 | 0 |
-| Pressé : la plus grosse Empreinte d'abord | 10 s | 15 min 46 | 13 min 49 | 3 | 0 | 5 100 | 0 |
-| Vite : prudent, mais démolit vite | 10 s | 17 min 41 | 13 min 17 | 0 | 2 | 800 | 0 |
-| Prudent | 30 s | 21 min 34 | 17 min | 0 | 0 | 0 | 0 |
-| Prudent | 45 s | 21 min 48 | 17 min 38 | 0 | 0 | 0 | 0 |
-| Pressé | 45 s | 16 min 55 | 14 min 59 | 3 | 0 | 5 100 | 0 |
-| Vite | 45 s | 18 min 25 | 14 min 15 | 0 | 2 | 800 | 0 |
+| Prudent : mesures d'abord, aucune coupure | 10 s | 21 min 35 | 18 min 23 | 0 | 0 | 0 | 0 |
+| Pressé : la plus grosse Empreinte d'abord | 10 s | 16 min 34 | 13 min 49 | 3 | 0 | 5 100 | 0 |
+| Vite : prudent, mais démolit vite | 10 s | 17 min 11 | 14 min 12 | 0 | 2 | 800 | 0 |
+| Prudent | 30 s | 23 min 01 | 18 min 30 | 0 | 0 | 0 | 0 |
+| Prudent | 45 s | 22 min 59 | 19 min 34 | 0 | 0 | 0 | 0 |
+| Pressé | 45 s | 17 min 50 | 14 min 59 | 3 | 0 | 5 100 | 0 |
+| Vite | 45 s | 18 min 25 | 15 min | 0 | 2 | 800 | 0 |
 
-Mesures faites avec les décisions des bots, après le réglage du quatrième playtest (voir plus bas), et avec le bot corrigé : il lance un chantier dans la même réaction qu'un lot de formation ([decisions.md](decisions.md)). Le Marché fait passer la Casse du pressé de 3 400 à 5 100 personnes, et lui évite les relances du Conseil de l'acte.
+Mesures faites avec le mur de Capacité (voir plus bas), avec les décisions des bots, après le réglage du quatrième playtest, et avec le bot corrigé : il lance un chantier dans la même réaction qu'un lot de formation ([decisions.md](decisions.md)). Le Marché fait passer la Casse du pressé de 3 400 à 5 100 personnes, et lui évite les relances du Conseil de l'acte.
 
-À l'ouverture de l'acte III, il reste 4,5·10⁶ au prudent à 10 s, 1,1·10⁶ au pressé à 10 s et 4,2·10⁶ au rapide à 10 s : tous trois ont perdu leur troisième chiffre à la fin de l'acte II. Avant la hausse de 10 %, il leur restait 1,4·10⁷, 4,8·10⁷ et 7,9·10⁶.
+À l'ouverture de l'acte III, il reste 1,5·10⁶ au prudent à 10 s, 1,1·10⁶ au pressé à 10 s et 4,2·10⁶ au rapide à 10 s : tous trois ont perdu leur troisième chiffre à la fin de l'acte II. Avant la hausse de 10 %, il leur restait 1,4·10⁷, 4,8·10⁷ et 7,9·10⁶.
 
 Démolir vite ne fait pas toujours gagner de temps : fermer les gros consommateurs tôt creuse la marge, et le rebond reprend ce que la vitesse avait fait gagner.
+
+## Le mur de Capacité
+
+Proposé pour [#9](https://github.com/DavidGiangiacomo/decroissance/issues/9) et validé le 2026-11-28. En cinq playtests, une seule relance du joueur, alors que le §8 la veut « optimale à court terme dans à peu près toutes les situations ». Elle l'était déjà en partie, mais rien ne le montrait.
+
+- **Le mur.** Les quatre gros chantiers de l'acte, là où la Capacité fait déjà goulot, coûtent 30 % de plus : centrale thermique 650, raffinerie 590, aciérie 910, chimie 780. Le stock passe de 900 à 1 150, pour que l'aciérie reste finançable. L'acte I ne change pas : la Capacité n'y bloque pas, et le même ajout ne change pas sa durée.
+- **Le gain se voit (R4).** Sur la carte qui attend : l'attente, et l'attente avec une relance. Sur le bouton : « 1 min 30 · Capacité ×4 · chantiers ×2 ». À la fin d'une relance, le journal dit ce qu'elle a apporté : « Fin de la relance : +1 084 de Capacité, et 6 min 28 s de chantier en plus. »
+- **Le plaisir.** Pendant les 90 s, la musique du mode Croissance revient, plus douce et plus lente, et le compteur de Capacité s'allume, avec son débit « ×4 ».
+- **Le prix ne change pas** : le plancher double, et ne se montre qu'à l'acte IV. Rationnement et Amnistie restent l'autre façon de passer le mur, sans toucher au plancher.
+
+Mesuré avec un bot qui joue comme le prudent, mais relance quand le chantier qu'il veut ne lui manque que de Capacité, pour plus d'une minute (`node tools/simulate.js relance-mur 10`) :
+
+| Réaction | Acte II du prudent | Acte II de celui qui relance devant le mur | Ses relances | Ce qu'elles ont apporté | Son plancher | Fin : prudent, puis celui qui relance |
+|---|---|---|---|---|---|---|
+| 10 s | 18 min 23 | 13 min 24 | 2, à 13 min et 15 min 20 | +1 084 et +1 094 de Capacité, 6 min 28 et 3 min 59 de chantier | 9,6 | 1 h 45, 1 h 38 |
+| 30 s | 18 min 30 | 16 min 21 | 1, à 16 min 30 | +1 084 de Capacité, 5 min 05 de chantier | 4,8 | 1 h 57, 1 h 53 |
+| 45 s | 19 min 34 | 15 min 50 | 1, à 18 min 36 | +1 063 de Capacité, 2 min 34 de chantier | 4,8 | 2 h 03, 1 h 59 |
+
+- Celui qui relance finit l'acte au moins 2 min avant le prudent, à toutes les réactions : c'est le premier critère de #9. Son prix est visible : un plancher plus haut. Le second critère, de 1 à 5 relances dans les 20 premières minutes, se vérifiera en playtest.
+- Le mur coûte de 1 min 30 à 2 min 10 d'acte II au prudent. I1 tient : il perd son deuxième chiffre au plus 23 min 01 après le premier.
+- **Écartés.**
+  - Lever le plafond du stock pendant la relance : mesuré, cela ne change rien, car le bot dépense sa Capacité dès qu'il peut.
+  - Des chantiers 1,5 fois plus chers : le pressé à 45 s passait 27 min 02 sans chiffre perdu. À ×2, le prudent dépassait I1, avec 26 min 28.
+  - Toucher aux actes III à V : la Capacité y suit une Empreinte devenue petite, et une relance n'en apporte presque plus.
 
 ## Quatrième playtest
 
@@ -121,7 +146,7 @@ Joué à partir du raccourci de l'acte II, jusqu'à Poursuivre ([#8](https://git
 
 ## Points ouverts
 
-- **Les joueurs très lents tiennent maintenant le plafond d'I1 à l'acte II.** Leur dépassement venait surtout du bot : chaque lot de formation repoussait son chantier suivant d'un temps de réaction. Corrigé, et avec ses décisions, il perd son deuxième chiffre après 21 min 48 (prudent), 16 min 55 (pressé) et 18 min 25 (rapide) à 45 s de réaction, contre 24 min 53, 28 min 33 et 30 min 02 avant.
-- **L'Empreinte de fin d'acte est très sensible.** C'est la différence entre ce qu'un joueur a à l'ouverture et ce que l'acte retire, deux nombres proches. Elle va de 1,1·10⁶ (pressé à 10 s) à 2,8·10⁷ (celui qui relance une fois, à 45 s), et quelques pour cent suffisent à la faire passer d'un côté ou de l'autre d'une puissance de dix : au troisième playtest, il a manqué 0,4 %. Le §9 vise 1,1·10⁷. Passer l'acte II en parts, comme l'acte III, supprimerait cette sensibilité ([#31](https://github.com/DavidGiangiacomo/decroissance/issues/31), point 1).
+- **Les joueurs très lents tiennent maintenant le plafond d'I1 à l'acte II.** Leur dépassement venait surtout du bot : chaque lot de formation repoussait son chantier suivant d'un temps de réaction. Corrigé, et avec ses décisions et le mur de Capacité, il perd son deuxième chiffre après 22 min 59 (prudent), 17 min 50 (pressé) et 18 min 25 (rapide) à 45 s de réaction, contre 24 min 53, 28 min 33 et 30 min 02 avant.
+- **L'Empreinte de fin d'acte est très sensible.** C'est la différence entre ce qu'un joueur a à l'ouverture et ce que l'acte retire, deux nombres proches. Elle va de 1,1·10⁶ (pressé à 10 s) à 9,8·10⁶ (celui qui relance devant le mur, à 10 s), et quelques pour cent suffisent à la faire passer d'un côté ou de l'autre d'une puissance de dix : au troisième playtest, il a manqué 0,4 %. Le §9 vise 1,1·10⁷. Passer l'acte II en parts, comme l'acte III, supprimerait cette sensibilité ([#31](https://github.com/DavidGiangiacomo/decroissance/issues/31), point 1).
 - **Un rebond minime subsiste à la fin** : avec la sobriété, il reste 25 MW de marge, soit +0,04 %/min. L'acte III pourra s'en servir ou le fermer.
 - **Hors de cet acte** : les décisions Énergie et Dette, qui s'ouvrent avec lui, sont décrites dans [decisions.md](decisions.md). Le Marché change le prix du délestage ; les gens comme goulot, c'est l'acte III ([#15](https://github.com/DavidGiangiacomo/decroissance/issues/15)).

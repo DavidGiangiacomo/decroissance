@@ -2,7 +2,8 @@
 // node tools/simulate.js [profil] [réaction en s]     DOSAGE=pleine : gardes pleines à l'acte IV (réduites sinon)
 //   DECISIONS=aucune : le bot ne prend aucune décision (il prend sinon celles de son profil, voir DECISIONS_PROFIL)
 //   profils : prudent (par défaut), pressé, vite (prudent, mais démolit vite à l'acte II),
-//             relance-1 (une relance à 2 min), relance-continue (relance sans arrêt, sans jamais basculer),
+//             relance-1 (une relance à 2 min), relance-mur (prudent, mais relance quand la Capacité lui manque pour
+//             plus d'une minute, aux actes I et II : l'usage du §8), relance-continue (relance sans arrêt, sans basculer),
 //             croissance (relance sans arrêt, puis « Ne plus arrêter » : le mode Croissance, jusqu'à l'écran figé)
 //   ex. : node tools/simulate.js prudent 10        node tools/simulate.js pressé 10
 // tools/check.js fait jouer les mêmes joueurs avec simuler(), et les observe pas à pas.
@@ -15,7 +16,7 @@ const ordreActe1 = ['pub', 'credit', 'aero', 'suv', 'dc', 'ciment', 'charbon', '
 // le pressé prend ce qui rapporte tout de suite. Les deux profils de relance continue ne décident rien.
 const DECISIONS_PRUDENT = { energie: 'rationnement', dette: 'honorer', travail: 'volontariat', information: 'gerer', terre: 'retourTerre' };
 const DECISIONS_PROFIL = {
-  prudent: DECISIONS_PRUDENT, vite: DECISIONS_PRUDENT, 'relance-1': DECISIONS_PRUDENT,
+  prudent: DECISIONS_PRUDENT, vite: DECISIONS_PRUDENT, 'relance-1': DECISIONS_PRUDENT, 'relance-mur': DECISIONS_PRUDENT,
   pressé: { energie: 'marche', dette: 'amnistie', travail: 'requisition', information: 'publier', terre: 'rewilding' },
 };
 const quand = (t) => E.fmtDur(t).padStart(11);
@@ -38,7 +39,7 @@ function simuler({ profil = 'prudent', reaction = 0, dosage = 'reduite', suivi =
 
   // Acte I : le joueur du MVP, inchangé. « Vite » y joue comme le prudent.
   function choixActe1() {
-    const prudent = profil === 'prudent' || profil === 'vite';
+    const prudent = profil === 'prudent' || profil === 'vite' || profil === 'relance-mur';
     for (const id of ordre1) {
       const c = E.canEngage(s, id);
       // En ordre strict, le bot attend que le site suivant soit payable ; il ne passe outre que s'il ne peut pas l'ouvrir.
@@ -149,6 +150,24 @@ function simuler({ profil = 'prudent', reaction = 0, dosage = 'reduite', suivi =
     const libre = s.t >= prochainAction;
     let lots = 0;
     if (libre) while (formerOk() && E.reconvertir(s)) lots++;
+    // Relance-mur : quand rien n'est lançable et que le site qu'il lancerait ne lui manque que de Capacité, pour plus
+    // d'une minute, il relance (§8 : « relancer pour financer trois chantiers difficiles est un bon calcul »).
+    if (profil === 'relance-mur' && s.t >= prochainAction && s.acte <= 2 && E.peutRelancer(s) && !(s.acte === 1 ? choixActe1() : choixActe2())) {
+      const ordre = s.acte === 1 ? ordre1 : D.sites.filter(d => E.acteDe(d) === 2 && s.sites[d.id].state === 'actif')
+        .sort((a, b) => (b.mesure ? 1e12 : b.E) - (a.mesure ? 1e12 : a.E)).map(d => d.id);
+      for (const id of ordre) {
+        const c = E.canEngage(s, id);
+        if (s.sites[id].state !== 'actif' || c.ok || c.raisons.length !== 1 || !/Capacité/.test(c.raisons[0])) continue;
+        if (s.acte === 1 && (c.coupures.length || (id === 'gaz' && s.hopital !== 'autonome'))) continue;
+        if (s.acte === 2 && c.apercu && (c.apercu.delestes.length || c.apercu.prives.length)) continue;
+        if (E.attenteCapacite(s, E.defs[id].K).sans > 60) {
+          E.relancer(s);
+          marks.push(`${quand(s.t)}  RELANCE devant ${id}  K=${Math.floor(s.K)}`);
+          prochainAction = s.t + reaction;
+        }
+        break;
+      }
+    }
     while (s.t >= prochainAction) {
       const dec = choixDecision();
       if (dec) {

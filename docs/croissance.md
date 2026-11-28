@@ -34,7 +34,7 @@ Les six points validés :
 - **Chaque chiffre gagné** rejoue à l'envers la perte d'un chiffre : une note monte, l'écran se rouvre d'un cran, une région éteinte se rallume, et une couche sonore industrielle revient.
 - **Aucun frottement.** Le Consentement monte de 20 points par minute, jusqu'à 100. Il n'y a ni délestage, ni pénurie, ni relance du Conseil, ni Casse nouvelle. La Casse déjà faite reste affichée.
 - **La Terre rendue retombe**, site rouvert après site rouvert. Le jeu le montre sans le commenter.
-- **La fin.** Dix minutes après le basculement, et pas avant que l'Empreinte ait dépassé celle du départ, l'écran se fige. Plus rien ne bouge ni ne répond, le son se coupe, les messages s'effacent. Il n'y a ni texte, ni écran de fin, ni épilogue. Le pied de page garde le rapport de session et de quoi recommencer.
+- **La fin.** Dix minutes après le basculement, et pas avant que l'Empreinte ait dépassé celle du départ, l'écran se fige. Plus rien ne bouge ni ne répond, le son se coupe, les messages s'effacent. En quatre secondes, tout passe au gris, sauf l'Empreinte. Il n'y a ni texte, ni écran de fin, ni épilogue. Le pied de page garde le rapport de session et de quoi recommencer ; la colonne défile encore jusqu'à lui.
 
 ## Entrée, carte, son
 
@@ -82,12 +82,25 @@ Mesures faites avec un banc d'essai : deux entrées dans le mode, et quatre faç
 - **La partie la plus courte dure 13 min** : trois minutes de relances, dix de croissance.
 - `node tools/check.js` joue le mode comme une quatorzième partie. I1, I3 et I5 ne s'y appliquent pas ; I2 non plus, puisque c'est le jeu où le joueur devient puissant. I4 et I6 tiennent : la Casse ne baisse pas, et le bouton reste à l'écran.
 
+## Premier test
+
+Joué à la suite du cinquième playtest, d'une partie qui avait tout rendu puis poursuivi trois pas ([#19](https://github.com/DavidGiangiacomo/decroissance/issues/19)). Trois relances enchaînées, puis le basculement.
+
+- **Le rythme est celui du banc :** 31 chiffres gagnés, 3,54·10³² à l'écran figé, 18 % de Terre rendue gardée, des paliers à 1 min 13, 2 min 33, 3 min 48… 9 min 42.
+- **Dix minutes, c'est la bonne durée,** « et pas plus ». Après l'achat automatique, le testeur s'est demandé ce qu'il y aurait d'autre à faire : plus long, il aurait coupé.
+- **Les achats se sentent** au nombre qui monte de plus en plus vite.
+- **La musique a été écoutée pour la première fois :** « bien, avec un côté entêtant vu qu'elle s'accélère ».
+- **L'écran figé a été pris pour une panne.** Il s'arrêtait net, son coupé, sans signe que c'était voulu, et son pied de page n'était plus accessible.
+  - Corrigé : l'image s'éteint maintenant au gris, sauf l'Empreinte, et la colonne défile jusqu'au rapport.
+  - Toujours sans un mot : le testeur a jugé que l'image qui s'éteint suffisait.
+- **Le rapport ne disait pas** si les 863 niveaux achetés venaient de l'achat automatique. La chronologie trace maintenant son activation, et le rapport dit « achat automatique dès 2 min 33 après la bascule ».
+
 ## Points ouverts
 
-1. **Acheter change peu.** Sans rien acheter, le joueur gagne 22 chiffres ; en achetant tout, 32. La croissance de départ pèse plus que les niveaux. C'est le prix d'un rythme qui ne s'emballe pas ; un playtest dira si acheter se sent assez.
-2. **Après le deuxième palier, il n'y a plus rien à faire.** L'achat automatique s'offre à 2 min 33 ; il reste sept minutes à regarder. Le genre le veut ainsi, mais le §11 demande que ce soit « réellement agréable à jouer ».
-3. **La musique et les sons n'ont pas été écoutés.** Ils sont synthétisés ; leur justesse est à juger à l'oreille ([#22](https://github.com/DavidGiangiacomo/decroissance/issues/22)).
-4. **Relancer sans jamais basculer reste le chemin le plus rapide** pour tout démanteler : 1 h 16 contre 1 h 54 pour le joueur prudent, sans Casse. Le plancher est le seul prix. C'est une question d'équilibrage, à rapprocher de [#9](https://github.com/DavidGiangiacomo/decroissance/issues/9).
+1. **Acheter change peu.** Sans rien acheter, le joueur gagne 22 chiffres ; en achetant tout, 32. La croissance de départ pèse plus que les niveaux. C'est le prix d'un rythme qui ne s'emballe pas. Au premier test, acheter s'est senti au nombre « qui monte de plus en plus vite ».
+2. **Après le deuxième palier, il n'y a plus rien à faire.** L'achat automatique s'offre à 2 min 33 ; il reste sept minutes à regarder. Le genre le veut ainsi, mais le §11 demande que ce soit « réellement agréable à jouer ». Au premier test, cela a tenu parce que le mode ne dure que dix minutes : c'est ce qui borne le problème.
+3. **La musique et les sons** ont été écoutés une fois, et jugés bons. Ils restent synthétisés, à affiner avec le reste du son ([#22](https://github.com/DavidGiangiacomo/decroissance/issues/22)).
+4. **Relancer sans jamais basculer reste le chemin le plus rapide** pour tout démanteler : 1 h 16 contre 1 h 45 pour le joueur prudent, sans Casse. Le plancher est le seul prix. C'est une question d'équilibrage, à rapprocher de [#9](https://github.com/DavidGiangiacomo/decroissance/issues/9).
 5. **Hors de cette proposition :**
    - la mise en scène de la relance du Conseil comme « pic de malaise » (§8), qui figure dans l'issue ;
    - le playtest dédié à ce mode ;
