@@ -97,7 +97,7 @@ Joué à la suite du cinquième playtest, d'une partie qui avait tout rendu puis
 
 ## Points ouverts
 
-1. **Acheter change peu.** Sans rien acheter, le joueur gagne 22 chiffres ; en achetant tout, 32. La croissance de départ pèse plus que les niveaux. C'est le prix d'un rythme qui ne s'emballe pas ; un playtest dira si acheter se sent assez.
+1. **Acheter change peu.** Sans rien acheter, le joueur gagne 22 chiffres ; en achetant tout, 32. La croissance de départ pèse plus que les niveaux. C'est le prix d'un rythme qui ne s'emballe pas. Au premier test, acheter s'est senti au nombre « qui monte de plus en plus vite ».
 2. **Après le deuxième palier, il n'y a plus rien à faire.** L'achat automatique s'offre à 2 min 33 ; il reste sept minutes à regarder. Le genre le veut ainsi, mais le §11 demande que ce soit « réellement agréable à jouer ». Au premier test, cela a tenu parce que le mode ne dure que dix minutes : c'est ce qui borne le problème.
 3. **La musique et les sons** ont été écoutés une fois, et jugés bons. Ils restent synthétisés, à affiner avec le reste du son ([#22](https://github.com/DavidGiangiacomo/decroissance/issues/22)).
 4. **Relancer sans jamais basculer reste le chemin le plus rapide** pour tout démanteler : 1 h 16 contre 1 h 45 pour le joueur prudent, sans Casse. Le plancher est le seul prix. C'est une question d'équilibrage, à rapprocher de [#9](https://github.com/DavidGiangiacomo/decroissance/issues/9).
