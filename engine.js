@@ -1208,6 +1208,7 @@
   }
   function activerAchatAuto(s, oui) {
     if (!enCroissance(s) || s.paliers < C.auto) return false;
+    if (s.achatAuto !== !!oui) trace(s, 'achat-auto', { oui: !!oui });   // le rapport dit quand le joueur l'a laissé faire
     s.achatAuto = !!oui;
     return true;
   }
@@ -1728,6 +1729,7 @@
       case 'palier': return `Palier n° ${e.n} : la Capacité reçue double`;
       case 'fige': return `L'écran se fige : Empreinte ${fmtE(e.E)}`;
       case 'decision': case 'sans-decision': case 'retour-baton': case 'scandale': case 'avance': return texteDecision(e);
+      case 'achat-auto': return e.oui ? 'Achat automatique : activé' : 'Achat automatique : arrêté';
       case 'relance-fin': return `Fin de la relance : +${fmt(e.K)} de Capacité, ${fmtDur(e.chantiers)} de chantier en plus`;
       default: return e.type;
     }
@@ -1800,7 +1802,9 @@
     if (r.issue === 'clore') lignes.push(`- Issue : Clore, à ${quand(r.clore)}`, `- Inventaire : ${texteEpilogue(s)}`);
     if (r.bascule !== null) {
       lignes.push(`- Bascule dans la croissance : ${quand(r.bascule)}`);
-      lignes.push(`- Chiffres gagnés : ${r.chiffresGagnes}, paliers : ${r.paliers}, niveaux achetés : ${fmt(r.niveauxAchetes)}`);
+      const auto = s.chrono.find(e => e.type === 'achat-auto' && e.oui);
+      lignes.push(`- Chiffres gagnés : ${r.chiffresGagnes}, paliers : ${r.paliers}, niveaux achetés : ${fmt(r.niveauxAchetes)}` +
+        `${auto ? `, achat automatique dès ${fmtDur(auto.t - r.bascule)} après la bascule` : ', sans achat automatique'}`);
       lignes.push(`- Issue : Croissance, écran figé à ${quand(r.fige)}`);
     }
     if (r.issue === 'poursuivre') lignes.push(`- Issue : Poursuivre, à ${quand(r.poursuivre)} ; ${r.pas} pas faits sous le plancher`);

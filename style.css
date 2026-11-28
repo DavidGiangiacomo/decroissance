@@ -445,7 +445,11 @@ h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: v
 .app.fige .haut, .app.fige .carte-zone, .app.fige .panneau > :not(.pied) { pointer-events: none; }
 .app.fige .pied { pointer-events: auto; }
 .app.fige *, .app.fige *::before, .app.fige *::after { animation-play-state: paused !important; transition: none !important; }
-.app.fige .btn-relancer { filter: grayscale(.6); }
+/* L'écran figé s'éteint : en quelques secondes, tout passe au gris, sauf l'Empreinte. Une image qui s'arrête, sans un
+   mot, et non une page qui plante (§11, premier test du mode Croissance). */
+.app.fige .carte-zone, .app.fige .panneau, .app.fige .haut-gauche, .app.fige .haut-droite, .app.fige .compteur-ligne {
+  filter: grayscale(1) brightness(.7); transition: filter 4s ease !important; }
+.app.fige .compteur { color: var(--chaud-2); }
 
 /* ---- raccourcis de test (index.html?test) ---- */
 .raccourcis { margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--bord); }

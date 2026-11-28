@@ -1775,4 +1775,15 @@ test('#9 : le bot qui relance devant le mur finit l\'acte II au moins 2 min avan
   assert.ok(C.PARTIES.some(x => x.profil === 'relance-mur'), 'la vérification le fait jouer');
 });
 
+// ---- Premier test du mode Croissance ----
+test('le rapport dit quand l\'achat automatique a été activé, et la chronologie le garde', () => {
+  const { s } = simulerBot({ profil: 'croissance', reaction: 5 });
+  const e = s.chrono.find(x => x.type === 'achat-auto');
+  assert.ok(e && e.oui && s.chrono.filter(x => x.type === 'achat-auto').length === 1, 'une seule trace : le bot ne l\'arrête jamais');
+  const texte = E.rapportTexte(s, 't');
+  assert.ok(texte.includes('Achat automatique : activé') && /achat automatique dès \d+ min/.test(texte), texte.split('\n').find(l => l.startsWith('- Chiffres gagnés')));
+  E.activerAchatAuto(s, true);   // figée, la partie ne bouge plus : rien de plus n'est tracé
+  assert.strictEqual(s.chrono.filter(x => x.type === 'achat-auto').length, 1);
+});
+
 console.log(`\n${passes} tests passés`);
