@@ -234,7 +234,7 @@ Inversion complète de la convention du genre :
 
 - **Démantèlement : 0 %.** Rien ne se démonte sans personne pour le décider.
 - **Dépollution et régénération : 100 %, plafonné à 12 h.** Ce sont les seuls processus qui n'ont pas besoin du joueur.
-- **Consentement : dérive lente vers sa valeur d'équilibre.** Une partie laissée en plan revient parfois plus calme, parfois pas.
+- **Consentement : dérive lente vers sa valeur d'équilibre.** Une partie laissée en plan revient parfois plus calme, parfois pas. *Prototype : à partir de l'acte III, ceux qui attendent une formation l'empêchent de remonter, comme en jeu ; une absence ne le fait jamais baisser ([acte-3.md](acte-3.md), cinquième playtest).*
 
 Le message est mécanique, jamais énoncé : *ce qui répare marche mieux quand on n'y touche pas.*
 

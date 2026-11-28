@@ -108,12 +108,12 @@
   // `ponctuel` : un événement (une fermeture, une relance) plutôt qu'un effet continu ; on en compte le nombre.
   const CAUSES_CO = {
     equilibre: { nom: 'retour vers 70 %', aide: `sans rien faire, il revient de lui-même vers 70 %, de ${nombre(D.CO_DRIFT * 60)} point par minute (1 point avec Tout publier)` },
-    horsLigne: { nom: 'absence, retour vers 70 %', aide: "pendant une absence, il revient vers 70 % au même rythme" },
+    horsLigne: { nom: 'absence, retour vers 70 %', aide: "pendant une absence, il revient vers 70 % au même rythme ; ceux qui attendent une formation l'usent toujours" },
     simultanes: { nom: 'chantiers menés de front', aide: `${nombre(D.CO_HATE * 60)} point par minute pour chaque chantier en cours au-delà du premier, moitié moins avec Gérer` },
     fermetures: { nom: 'fermetures', ponctuel: true, aide: "certaines fermetures coûtent quelques points : la carte du site le dit" },
     reconversions: { nom: 'départs en formation', ponctuel: true, aide: `${points(D.RECONV.co)} par lot qui part en formation` },
     formations: { nom: 'formations achevées', ponctuel: true, aide: `à partir de l'acte III, ${points(D.CO_FORMES)} par lot qui finit sa formation` },
-    attente: { nom: 'gens qui attendent une formation', aide: `à partir de l'acte III, ${nombre(D.CO_ATTENTE * 60)} point par minute pour chaque millier de personnes qui attendent, moitié moins avec Gérer` },
+    attente: { nom: 'gens qui attendent une formation', aide: `à partir de l'acte III, ${nombre(D.CO_ATTENTE * 60)} point par minute pour chaque millier de personnes qui attendent, moitié moins avec Gérer ; pendant une absence, elle l'empêche de remonter, sans jamais le faire baisser` },
     penurie: { nom: 'pénurie', aide: 'tant que les vivres manquent' },
     coupures: { nom: 'coupures et délestages', ponctuel: true, aide: 'une coupure, un délestage ou une privation coûte de 12 à 30 points ; avec le Marché, un délestage ou une privation ne coûte rien' },
     relances: { nom: 'vos relances', ponctuel: true, aide: '3 points par relance' },
@@ -495,7 +495,7 @@
     const c = CHOIX[id], e = [];
     if (c.kMul) e.push(`Capacité ${pourcent(c.kMul)}${c.kDur ? ` pendant ${fmtDur(c.kDur)}` : " jusqu'à la fin de la partie"}.`);
     if (c.avance) e.push(`À l'acte IV, les créanciers avancent ${fmt(c.avance)} de Capacité, au-delà du plafond.`);
-    if (id === 'amnistie') e.push('Plus aucun financement extérieur.');
+    if (id === 'amnistie') e.push("Plus aucun financement extérieur : à l'acte IV, personne n'avancera de Capacité.");
     if (c.coupures) e.push(`Les délestages et les privations ne coûtent plus de consentement. Leur Casse est ${nombre(c.coupures.casse)} fois plus lourde.`);
     if (c.mains) e.push(`Mains ×${nombre(1 + c.mains)} tout de suite : +${fmt(mainsDecision(s, c))}, prises parmi les ${fmt(s.deplaces)} personnes qui attendent une formation.`);
     if (c.perteMains) e.push(`Mains −${Math.round(c.perteMains * 100)} % tout de suite : ${fmt(perteMains(s, c))} personnes restent sur la terre.`);
@@ -1305,7 +1305,7 @@
       const k = --s.digitsMin;
       if (s.ms.chiffre === null) s.ms.chiffre = s.t;
       s.paused = D.PAUSE_CHIFFRE;
-      log(s, `Un chiffre perdu. ${k} chiffres restent.`, 'jalon');
+      log(s, `Un chiffre perdu. ${k} ${k > 1 ? 'chiffres restent' : 'chiffre reste'}.`, 'jalon');
       trace(s, 'chiffre', { digits: k });
       ev.push({ type: 'chiffre', digits: k });
       if (k <= 8) ev.push(...eteindreRegion(s));
@@ -1420,14 +1420,25 @@
       const st = s.sites[d.id];
       if (!fini.has(d.id) && st.state === 'eteint' && st.regen < 1 && !st.pollue && d.regen > 0) st.regen = Math.min(1, st.regen + elapsed * vitesseTerre(s) / d.regen);
     }
-    bougerCo(s, 'horsLigne', Math.sign(D.CO_EQ - s.Co) * Math.min(Math.abs(D.CO_EQ - s.Co), deriveCo(s) * elapsed));
+    // Le Consentement revient vers 70 %. À partir de l'acte III, ceux qui attendent une formation l'usent aussi, comme
+    // en jeu : ils attendent pendant l'absence. Leur usure peut empêcher l'absence de le réparer, jamais le faire baisser.
+    const usure = s.acte >= 3 && s.croissanceDepuis < 0 ? D.CO_ATTENTE * (s.deplaces / 1000) * usureCo(s) : 0;
+    const coDepart = s.Co, attenteAvant = s.coCauses.attente || 0;
+    for (let reste = elapsed; reste > 0; reste -= 60) {   // minute par minute : le retour vers 70 % dépend de l'écart
+      const dt = Math.min(60, reste);
+      bougerCo(s, 'horsLigne', Math.sign(D.CO_EQ - s.Co) * Math.min(Math.abs(D.CO_EQ - s.Co), deriveCo(s) * dt));
+      if (usure > 0) bougerCo(s, 'attente', Math.min(0, Math.max(coDepart - s.Co, -usure * dt)));
+    }
+    const coAttente = (s.coCauses.attente || 0) - attenteAvant, gain = s.Co - coDepart;
+    if (coAttente <= -0.5) log(s, `Pendant votre absence (${fmtDur(elapsed)}), ${fmt(s.deplaces)} personnes ont attendu une formation : le consentement ` +
+      `${gain >= 0.5 ? `n'a regagné que ${fmtPoints(gain).replace(/^\+/, '')} point${gain >= 2 ? 's' : ''}` : "n'est pas remonté"}.`, 'casse');
     if (s.croissanceDepuis < 0) suivreDecisions(s);   // la terre regagnée pendant l'absence compte aussi
     const dT = T(s) - T0;
     if (sols) log(s, `Pendant votre absence (${fmtDur(elapsed)}), la dépollution a continué` +
       `${depollues.length ? ` : ${depollues.map(id => defs[id].nom).join(', ')}, terminé${depollues.length > 1 ? 's' : ''}` : ''}.`, 'ok');
     if (dT >= 0.05) log(s, `Pendant votre absence (${fmtDur(elapsed)}), la terre a regagné ${dT.toFixed(1).replace('.', ',')} point${dT >= 2 ? 's' : ''}.`, 'ok');
     if (pas) log(s, `Pendant votre absence (${fmtDur(elapsed)}), le pas n° ${pas} s'est achevé.`, 'ok');
-    return { elapsed, dT, sols, depollues, dE: E0 - s.E, pas };
+    return { elapsed, dT, sols, depollues, dE: E0 - s.E, pas, coAttente };
   }
 
   // --- sauvegarde ---
@@ -1630,7 +1641,7 @@
       consentementMin: Math.round(s.coMin),
       consentementParCause: Object.fromEntries(causesCo(s.coCauses, s.coNb).map(c => [c.cause, Math.round(c.points * 10) / 10])),
       consentementDepuis: s.coDepuis,
-      empreinte: s.E < 100 ? Math.round(s.E * 10) / 10 : Math.round(s.E),
+      empreinte: s.E < s.plancher * (1 - 1e-9) ? Number(s.E.toPrecision(3)) : s.E < 100 ? Math.round(s.E * 10) / 10 : Math.round(s.E),   // sous le plancher, à trois chiffres
       chiffres: s.digits,
       terreRendue: Math.round(T(s) * 10) / 10,
       plancher: s.plancher,
@@ -1669,7 +1680,7 @@
       case 'stabilise': return 'Le nombre a cessé de monter';
       case 'plancher': return `Le nombre s'est arrêté sur le plancher : ${fmtPlancher(e.plancher)}`;
       case 'remontee': return `Le plancher double : l'Empreinte remonte de ${fmtFin(e.de)} à ${fmtFin(e.a)}`;
-      case 'chiffre': return `Chiffre perdu, ${e.digits} chiffres restent`;
+      case 'chiffre': return `Chiffre perdu, ${e.digits} ${e.digits > 1 ? 'chiffres restent' : 'chiffre reste'}`;
       case 'region': return `${(D.regions[e.region] || { nom: e.region }).nom} s'éteint`;
       case 'acte': return `Acte ${CHIFFRES_ROMAINS[e.n] || e.n}${TITRES_ACTES[e.n] ? ' : ' + TITRES_ACTES[e.n].toLowerCase() : ''}`;
       case 'fin': return e.acte === 5 ? 'Tout est rendu' : e.acte === 4 ? "Tout ce qui pouvait l'être est démantelé, dépollué ou gardé" : e.acte === 3 ? 'La carte est vide : ce qui reste ne se démantèle pas' :
@@ -1745,7 +1756,7 @@
     lignes.push(
       `- Consentement minimum : ${r.consentementMin} %`,
       `- Ce qui a fait bouger le consentement${s.coDepuis ? ` depuis ${fmtDur(s.coDepuis)}` : ''} : ${causesCo(s.coCauses, s.coNb).map(c => `${c.nom} ${fmtPoints(c.points)}${c.nb ? ` (${c.nb})` : ''}`).join(', ') || 'rien'}`,
-      `- Empreinte : ${fmtE(r.empreinte)}`,
+      `- Empreinte : ${s.E < s.plancher * (1 - 1e-9) ? fmtPas(s.E) : fmtE(r.empreinte)}`,
       `- Terre rendue : ${String(r.terreRendue).replace('.', ',')} %`,
       `- Plancher irréductible : ${fmtPlancher(r.plancher)}`,
       `- Carte de l'acte I vidée : ${quand(r.carteVidee)}`,

@@ -128,6 +128,20 @@ Joué en 2 h 02, des cinq actes jusqu'à Clore ([#8](https://github.com/DavidGia
   - Plus forte, à −0,5 et +0,75 : elle descendait à 24 %, avec une relance du Conseil, et douze bots sur quatorze cassaient I1.
   - Un Consentement qui remonte plus vite, à 1 point par minute au lieu de 0,6 : les bots évitaient le Conseil, mais la partie rejouée remontait à 43 %, et la tension disparaissait.
 
+## Cinquième playtest
+
+Joué à partir du raccourci de l'acte II, jusqu'à Poursuivre ([#8](https://github.com/DavidGiangiacomo/decroissance/issues/8)). La tension de l'acte III a disparu, et pas à cause du réglage : à cause des absences.
+- **Le testeur a ouvert l'acte à 48 %.** Une absence de 29 min, pendant la raffinerie, l'avait fait remonter de 27 à 45 % environ. Volontariat (+10) puis Tout publier (−20) l'ont mis à 37 %.
+- **Une absence de 27 min l'a ensuite fait passer de 34,5 à 62 %.** Avec Tout publier, le Consentement revient vers 70 % d'un point par minute, hors ligne compris. Il est resté entre 53 et 63 % jusqu'à la fin de l'acte.
+- **Ces absences étaient des interruptions,** pas une stratégie : quitter le jeu ne devrait pas en être une non plus.
+
+**Corrigé : ceux qui attendent une formation usent aussi le Consentement pendant une absence,** comme en jeu.
+- Leur usure peut empêcher l'absence de le réparer, jamais le faire baisser : on ne revient pas sur une relance du Conseil.
+- La même absence le laisse maintenant à 35 %, au lieu de 62 %. 2 455 personnes attendaient : leur usure, 0,98 point par minute, compensait le retour vers 70 %.
+- Le journal le dit au retour : « Pendant votre absence (27 min 21 s), 2 455 personnes ont attendu une formation : le consentement n'a regagné que 0,5 point. »
+- À l'acte II, rien ne change : l'attente n'y use pas le Consentement, en jeu non plus.
+- Rejoué avec cette règle, le quatrième playtest n'a toujours aucune relance du Conseil : ses absences de l'acte IV, avec 4 600 personnes en attente, ne font plus remonter le Consentement, et il descend à 21 % dans l'acte.
+
 ## Points à trancher
 
 1. **L'Empreinte en parts**, plutôt qu'en valeurs fixes comme aux actes I et II. C'est le choix le plus structurant de l'acte. **Tranché** avec l'acte IV ([#16](https://github.com/DavidGiangiacomo/decroissance/issues/16)) : les parts valent aussi pour lui. Reste à savoir s'il faut y passer l'acte II ([acte-2.md](acte-2.md)).
@@ -140,4 +154,4 @@ Joué en 2 h 02, des cinq actes jusqu'à Clore ([#8](https://github.com/DavidGia
    - les recettes fiscales du §6 ne sont pas modélisées, seuls les emplois apparaissent, sous la forme des gens par site d'origine ;
    - les décisions Travail et Information, qui s'ouvrent avec lui, sont décrites dans [decisions.md](decisions.md) ;
    - la Garde, qui absorbe des Mains pour toujours, c'est l'acte IV ([acte-4.md](acte-4.md)) ;
-   - le Consentement se répare hors ligne : au deuxième playtest, une absence de 13 h l'a fait passer de 49,7 à 70 d'un coup. Quitter le jeu suffit donc à échapper au Conseil. **Tranché** avec l'acte IV : c'est gardé tel quel.
+   - le Consentement se répare hors ligne : au deuxième playtest, une absence de 13 h l'a fait passer de 49,7 à 70 d'un coup. Quitter le jeu suffit donc à échapper au Conseil. **Tranché** avec l'acte IV : c'est gardé tel quel. **Revu** après le cinquième playtest : à partir de l'acte III, ceux qui attendent une formation l'empêchent de remonter pendant l'absence (voir plus haut).
