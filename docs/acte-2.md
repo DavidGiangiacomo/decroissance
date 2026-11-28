@@ -112,6 +112,13 @@ Joué en 2 h 02, des cinq actes jusqu'à Clore ([#8](https://github.com/DavidGia
 
 Le Consentement de l'acte III a été réglé au même moment ([acte-3.md](acte-3.md)).
 
+## Cinquième playtest
+
+Joué à partir du raccourci de l'acte II, jusqu'à Poursuivre ([#8](https://github.com/DavidGiangiacomo/decroissance/issues/8)). La ligne a servi.
+- **Les neuf lancements de l'acte figuraient dans la ligne** « Sans délester personne… », et cinq fois sur neuf c'était le seul site proposé. Le testeur a mené jusqu'à cinq chantiers de front, contre un seul à la fois au quatrième playtest.
+- **Le deuxième chiffre est tombé 17 min 39 après le premier**, contre 31 min 51 au quatrième. Le testeur avait pris Rationnement et Amnistie : 69 % de Capacité en plus.
+- **Le prix :** les chantiers menés de front ont fait passer le Consentement de 60 à 27 %. Le testeur l'a vu, et l'a tenu au-dessus du seuil du Conseil.
+
 ## Points ouverts
 
 - **Les joueurs très lents tiennent maintenant le plafond d'I1 à l'acte II.** Leur dépassement venait surtout du bot : chaque lot de formation repoussait son chantier suivant d'un temps de réaction. Corrigé, et avec ses décisions, il perd son deuxième chiffre après 21 min 48 (prudent), 16 min 55 (pressé) et 18 min 25 (rapide) à 45 s de réaction, contre 24 min 53, 28 min 33 et 30 min 02 avant.

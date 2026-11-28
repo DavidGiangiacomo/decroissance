@@ -45,7 +45,7 @@ Détail, contenu et réglages dans [docs/acte-2.md](docs/acte-2.md).
 Détail, contenu, réglages et points à trancher dans [docs/acte-3.md](docs/acte-3.md).
 
 - **Les Mains deviennent le goulot.** Huit sites (le port, l'autoroute, deux sites logistiques, quatre exploitations agricoles) coûtent beaucoup de Mains et peu de Capacité, qui ne se renouvelle presque plus. Chacun retire une part de l'Empreinte qui reste : 35 à 60 %.
-- **Les gens attendent, par origine**, en semaines fictives. À l'acte III, attendre use le Consentement ; un lot de 300 qui finit sa formation en rend. Chaque lot en formation montre trois noms et leurs anciens métiers. Les centres de formation ouvrent une deuxième place. Un clic remplit toutes les places libres ; l'option « former en continu » relance les lots sans clic.
+- **Les gens attendent, par origine**, en semaines fictives. À l'acte III, attendre use le Consentement, même pendant une absence : elle ne le répare plus tant que des gens attendent ; un lot de 300 qui finit sa formation en rend. Chaque lot en formation montre trois noms et leurs anciens métiers. Les centres de formation ouvrent une deuxième place. Un clic remplit toutes les places libres ; l'option « former en continu » relance les lots sans clic.
 - **La desserte** : le port et l'autoroute desservent six sites. Un site isolé se démantèle à bras, pour deux fois plus de Mains.
 - **Les vivres** : une jauge de 100 points. Une exploitation qu'on démantèle cesse de produire ; sa terre convertie rend 90 % en cinq minutes. Sous 100, la pénurie fait de la Casse chaque minute. Les ceintures maraîchères ajoutent 30 points.
 - **La relance devient raisonnable** : elle importe les vivres qui manquent, et réembauche les gens en attente, qui ne deviendront jamais des Mains.

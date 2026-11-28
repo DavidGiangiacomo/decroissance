@@ -103,7 +103,7 @@ Mesures faites avec les décisions des bots ([decisions.md](decisions.md)), apr�
 
 1. **Le prix du dosage reste rude pour qui n'a plus de Mains.** Avec leurs décisions, aucun bot ne peut plus renforcer : tous paient les 2 100 personnes des gardes réduites. Le Retour à la terre en est la cause pour les prudents ([decisions.md](decisions.md)). Les trois nombres sont une première passe ; les baisser reste possible après un playtest.
 2. **Renforcer reste un pari.** La carte dit ce que fait une garde pleine, pas ce qu'elle évite. Un joueur qui rejoue le saura : à voir si la deuxième partie y gagne ou y perd.
-3. **Poursuivre n'a pas d'autre contenu que l'attente.** Un pas par clic, de plus en plus long. Le §11 le veut ainsi ; un playtest dira si quelqu'un va au-delà du cinquième pas.
+3. **Poursuivre n'a pas d'autre contenu que l'attente.** Un pas par clic, de plus en plus long. Le §11 le veut ainsi ; un playtest dira si quelqu'un va au-delà du cinquième pas. Au cinquième playtest, le testeur a enchaîné les quatre premiers, chacun dès que le précédent finissait.
 4. **L'ordre réparé dépend de l'ordre du joueur.** Deux joueurs qui font la même Casse ne lisent pas le même ordre. Il ne dit pas non plus si un autre ordre aurait été plus rapide.
 5. **Les textes** des trois incidents et de l'inventaire sont provisoires ([#23](https://github.com/DavidGiangiacomo/decroissance/issues/23)).
 6. **Hors de ces deux fins :**

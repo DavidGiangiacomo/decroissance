@@ -60,7 +60,7 @@ Les cinq points validés :
 |---|---|---|---|---|
 | Énergie | II | Rationnement | Capacité +35 % jusqu'à la fin de la partie ; Consentement −10 tout de suite | Des quotas d'électricité par foyer et par entreprise, fixés par l'État. |
 | | | Marché | Les délestages et les privations ne coûtent plus de Consentement ; leur Casse est 1,5 fois plus lourde | Le prix de l'électricité suit la rareté. Qui ne peut plus payer se coupe lui-même. |
-| Dette | II | Amnistie | Capacité +25 % jusqu'à la fin de la partie ; plus aucun financement extérieur | L'Ostrane cesse de rembourser ses créanciers. |
+| Dette | II | Amnistie | Capacité +25 % jusqu'à la fin de la partie ; plus aucun financement extérieur : à l'acte IV, personne n'avancera de Capacité | L'Ostrane cesse de rembourser ses créanciers. |
 | | | Honorer | Capacité −25 % pendant 40 min ; à l'ouverture de l'acte IV, 500 de Capacité, au-delà du plafond | L'Ostrane rembourse, à chaque échéance. |
 | Travail | III | Réquisition | Mains ×1,8 tout de suite, prises parmi ceux qui attendent une formation ; 10 min plus tard, Consentement −20 | Ceux qui attendent une formation sont affectés aux chantiers, sans formation. |
 | | | Volontariat | Mains ×1,25 tout de suite, prises de la même façon ; Consentement +10 ; pas de retour de bâton | Ceux qui le veulent rejoignent les chantiers sans attendre leur formation. |
@@ -148,7 +148,7 @@ Les décisions se répondent d'un acte à l'autre :
 
 ## Points ouverts
 
-1. **Gérer ne coûte rien à qui ne fait pas de Casse,** et le Marché ne lui rapporte rien. Le joueur prudent a donc un choix évident dans deux branches sur cinq. Un playtest dira si cela se sent.
+1. **Gérer ne coûte rien à qui ne fait pas de Casse,** et le Marché ne lui rapporte rien. Le joueur prudent a donc un choix évident dans deux branches sur cinq. Au cinquième playtest, le testeur a lu chaque décision, et pris celle dont le défaut touchait le moins sa façon de jouer. Un défaut ne pèse donc que s'il est concret : celui de l'Amnistie disait « plus aucun financement extérieur », sans dire qu'il fermait l'avance de l'acte IV, que le réseau national, fait à bras, lui a ensuite coûtée. La carte le dit maintenant.
 2. **Prises seules, deux décisions font dépasser I1 au bot prudent** : Rationnement, avec 30 min 47 sans chiffre perdu, et Volontariat, avec 28 min 25. Le Consentement plus bas le fait attendre. C'est la même attente que dans le réglage du quatrième playtest ([acte-3.md](acte-3.md)) : un humain peut choisir de ne pas attendre.
 3. **Plus de Capacité ne raccourcit pas toujours l'acte II.** Au banc, un bot qui a plus de Capacité ferme plus tôt la centrale thermique, et attend ensuite la chimie.
 4. **Le Retour à la terre rend le dosage plus cher.** C'est un lien entre l'acte IV et l'épilogue que le jeu ne dit pas. À voir si c'est voulu.

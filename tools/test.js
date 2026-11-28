@@ -1380,7 +1380,7 @@ test('le Consentement, cause par cause : les prix annoncés sont ceux que le mot
   assert.ok(Math.abs(100 + somme(coupe.coCauses) - coupe.Co - 80) < 1e-9, 'parti de 20 : les causes expliquent tout');
   const absent = Object.assign(E.create(), { started: true, Co: 40 });
   E.applyOffline(absent, 600);
-  assert.ok(Math.abs(absent.coCauses.horsLigne - 6) < 1e-9 && absent.Co === 46, 'dix minutes d\'absence : +6');
+  assert.ok(Math.abs(absent.coCauses.horsLigne - 6) < 1e-9 && Math.abs(absent.Co - 46) < 1e-9, 'dix minutes d\'absence : +6');
 });
 
 test('le compte du Consentement survit à une sauvegarde ; une partie plus ancienne le commence à sa reprise', () => {
@@ -1687,6 +1687,48 @@ test('les bots décident selon leur profil ; les décisions entrent dans le rapp
   assert.ok(un.chrono.some(e => e.type === 'sans-decision' && e.branche === 'information'));
   assert.ok(E.rapportTexte(un, 't').includes('Énergie, aucune') && E.rapportTexte(un, 't').includes('Terre, pas encore'));
   assert.deepStrictEqual(E.rapport(simulerBot({ profil: 'prudent', reaction: 10, decisions: 'aucune' }).s, 't').decisions.map(d => d.choix), [null, null, null, null, null]);
+});
+
+// ---- Playtest n°5 ----
+test('hors ligne, à partir de l\'acte III, ceux qui attendent une formation empêchent le Consentement de remonter, sans le faire baisser', () => {
+  const attente = (s, n) => { s.attente = [{ de: 'port', n, t0: s.t }]; s.deplaces = n; return s; };
+  // L'absence de l'acte III du cinquième playtest : 27 min, 2 455 personnes en attente, Tout publier.
+  const p = attente(etatActe3({ Co: 54.5 }), 2455);
+  E.decider(p, 'publier');
+  E.applyOffline(p, 1641);
+  assert.ok(Math.abs(p.Co - 35) < 0.6, `${p.Co} : à peine plus qu'au départ, au lieu de 62`);
+  assert.ok(p.log.some(l => l.msg.includes('2 455 personnes ont attendu une formation')));
+  // Plus de gens qu'il n'en faut pour compenser le retour vers 70 % : il ne remonte pas, et ne baisse pas non plus.
+  const b = attente(etatActe3({ Co: 30 }), 6000), causesAvant = somme(b.coCauses);
+  E.applyOffline(b, 3600);
+  assert.ok(Math.abs(b.Co - 30) < 1e-9 && b.log.some(l => l.msg.endsWith("le consentement n'est pas remonté.")));
+  assert.ok(Math.abs(somme(b.coCauses) - causesAvant) < 1e-9 && b.coCauses.horsLigne > 0 && b.coCauses.attente < 0, 'les causes expliquent tout : le retour vers 70 % et l\'attente se compensent');
+  // Personne n'attend, ou l'acte II : rien ne change.
+  const c = etatActe3({ Co: 40 });
+  E.applyOffline(c, 600);
+  assert.ok(Math.abs(c.Co - 46) < 1e-9 && !c.coCauses.attente);
+  const d = attente(etatActe2(), 4000);
+  d.Co = 40;
+  E.applyOffline(d, 600);
+  assert.ok(Math.abs(d.Co - 46) < 1e-9, 'à l\'acte II, l\'attente n\'use pas le Consentement, en jeu comme hors ligne');
+  // Gérer divise aussi l'usure hors ligne.
+  const g = attente(etatActe3({ Co: 40 }), 1000);
+  E.decider(g, 'gerer');
+  E.applyOffline(g, 600);
+  assert.ok(Math.abs(g.Co - (40 + 6 - 2)) < 1e-6, `${g.Co}`);
+});
+
+test('« 1 chiffre reste », l\'Amnistie dit ce qu\'elle ferme, et le rapport lit l\'Empreinte sous le plancher à trois chiffres', () => {
+  const s = Object.assign(E.create(), { started: true, acte: 5, E: 15, digits: 2, digitsMin: 2 });
+  s.E = 9.5;
+  E.tick(s, 0.1);
+  assert.ok(s.log.some(l => l.msg === 'Un chiffre perdu. 1 chiffre reste.'));
+  assert.ok(E.rapportTexte(s, 't').includes('Chiffre perdu, 1 chiffre reste'));
+  assert.ok(E.effetsDecision(etatActe2(), 'amnistie').some(t => t.includes("à l'acte IV, personne n'avancera de Capacité")));
+  const f = etatFin();
+  E.poursuivre(f);
+  f.E = 1.7496;
+  assert.ok(E.rapportTexte(f, 't').includes('- Empreinte : 1,75') && E.rapport(f, 't').empreinte === 1.75);
 });
 
 console.log(`\n${passes} tests passés`);
