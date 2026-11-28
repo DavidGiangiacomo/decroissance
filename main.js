@@ -267,8 +267,8 @@
   // Ce qu'un lancement ferait au réseau, en une phrase (R4 : tout se voit avant de lancer)
   // Le prix d'une coupure, d'un délestage ou d'une privation, dans les unités des compteurs du haut (R4)
   const nbPersonnes = (n) => `${E.fmt(n)} ${n >= 2 ? 'personnes' : 'personne'}`;
-  const textePrix = (p) => `Casse +${nbPersonnes(p.casse)}${p.sansReclassement ? ' sans reclassement' : ''}, consentement −${E.fmt(p.co)}` +
-    `${p.scandale ? `, dont ${p.scandale} de scandale (Gérer)` : ''}.`;
+  const textePrix = (p) => `Casse +${nbPersonnes(p.casse)}${p.sansReclassement ? ' sans reclassement' : ''}` +
+    `${p.co > 0 ? `, consentement −${E.fmt(p.co)}${p.scandale ? `, dont ${p.scandale} de scandale (Gérer)` : ''}` : ''}.`;   // avec le Marché, il ne coûte rien
   function texteApercu(a, p) {
     const marge = `${a.apres >= 0 ? '+' : '−'}${E.fmt(Math.abs(a.apres))} MW`;
     const morceaux = [`Lancé maintenant : la marge ${a.apres < 0 ? 'tombe' : 'passe'} à ${marge}.`];
@@ -277,6 +277,14 @@
     for (const id of a.prives) morceaux.push(`Sans ${E.noeuds[id].besoin.quoi} : ${nomDe(id)}.`);
     if (p && (p.casse > 0 || p.co > 0)) morceaux.push(textePrix(p));
     return { danger: a.prives.length + a.delestes.length > 0, texte: morceaux.join(' ') };
+  }
+  // Ce qu'une carte attend de Capacité : combien de temps, et combien avec une relance lancée maintenant (#9, R4).
+  // La relance ne s'offre que si la Capacité est tout ce qui manque : elle ne crée pas de Mains.
+  function texteAttenteK(can, seule) {
+    const a = E.attenteCapacite(s, can.cout ? can.cout.K : 0);
+    if (!Number.isFinite(a.sans) || a.sans <= 0) return '';
+    const avec = seule && a.avec !== null && a.avec < a.sans - 5 ? `, ${E.fmtDur(Math.ceil(a.avec))} avec une relance` : '';
+    return ` · ${E.fmtDur(Math.ceil(a.sans))} d'attente${avec}`;
   }
   // Sous le seuil, le Conseil relance sans le joueur : la carte le dit avant (R4)
   function texteConseil(r, enCours) {
@@ -327,7 +335,7 @@
         btn.hidden = false; prog.hidden = true; btn.disabled = !can.ok;
         btn.textContent = restes ? 'Démanteler les restes' : d.sol ? 'Lancer la dépollution' : 'Engager';
         if (bv) { bv.hidden = restes; bv.disabled = !E.canEngage(s, d.id, { vite: true }).ok; }
-        const manque = can.ok ? '' : can.raisons.join(' · ');
+        const manque = can.ok ? '' : can.raisons.map(r => (/^Capacité/.test(r) ? r + texteAttenteK(can, can.raisons.length === 1) : r)).join(' · ');
         etat.className = 'etat' + (restes ? ' rouge' : '');
         etat.textContent = restes ? `coupé, à l'arrêt${manque ? ' · ' + manque : ''}` : st.sansApport ? `à l'arrêt, faute de ${d.besoin.quoi}${manque ? ' · ' + manque : ''}` : manque;
         if (alim) { const m = can.coupures.length; alim.className = 'alim' + (m ? ' menace' : ''); alim.textContent = m ? `couperait maintenant : ${can.coupures.map(nomDe).join(', ')}. ${textePrix(E.prixLancement(s, d.id, can))}` : `alimente : ${E.dependants(d.id).map(nomDe).join(', ')}`; }
@@ -692,7 +700,10 @@
   function rendreRessources() {
     const enMode = s.croissanceDepuis >= 0;
     $('k').textContent = s.K >= 1e13 ? E.fmtSci(s.K) : E.fmt(s.K);
-    $('krate').textContent = enMode ? (E.enCroissance(s) ? ` +${E.fmtE(Math.round(E.kRate(s)))} / s` : '') : E.capaciteFinie(s) ? ' · ne se renouvelle plus' : ` +${E.kRate(s).toFixed(1).replace('.', ',')} / s`;
+    const relK = !enMode && E.relanceActive(s) && !E.capaciteFinie(s);   // pendant une relance, la Capacité court (#9)
+    $('res-k').classList.toggle('relance', relK);
+    $('krate').textContent = enMode ? (E.enCroissance(s) ? ` +${E.fmtE(Math.round(E.kRate(s)))} / s` : '') : E.capaciteFinie(s) ? ' · ne se renouvelle plus' :
+      ` +${E.kRate(s).toFixed(1).replace('.', ',')} / s${relK ? ` · ×${D.RELANCE.kMul}` : ''}`;
     const enForm = E.enFormation(s);
     $('m').textContent = E.fmt(s.M); $('meng').textContent = ` · ${E.fmt(s.Meng)} engagées${s.acte >= 3 && enForm ? ` · ${E.fmt(enForm)} en formation` : ''}${s.gardiens ? ` · ${E.fmt(s.gardiens)} gardiens` : ''}${s.installes ? ` · ${E.fmt(s.installes)} restés sur place` : ''}`;
     const T = E.T(s); $('t').textContent = T.toFixed(1).replace('.', ','); $('t-barre').style.width = Math.min(100, T) + '%';
@@ -725,8 +736,9 @@
     b.className = 'btn-relancer' + (rel ? (auto ? ' auto' : ' actif') : '');
     b.disabled = rel || s.issue === 'croissance';
     $('btn-croissance').hidden = !E.peutBasculer(s);   // il ne s'offre qu'à qui n'a pas relâché le bouton
-    if (s.croissanceDepuis >= 0) b.textContent = 'Croissance';
-    else b.textContent = rel ? (auto ? `Relancé sans vous · ${E.fmtDur(Math.ceil(s.relanceUntil - s.t))}` : `Relance · ${E.fmtDur(Math.ceil(s.relanceUntil - s.t))}`) : 'Relancer';
+    $('relancer-titre').textContent = s.croissanceDepuis >= 0 ? 'Croissance'
+      : rel ? (auto ? `Relancé sans vous · ${E.fmtDur(Math.ceil(s.relanceUntil - s.t))}` : `Relance · ${E.fmtDur(Math.ceil(s.relanceUntil - s.t))}`) : 'Relancer';
+    $('relancer-aide').hidden = rel || s.croissanceDepuis >= 0 || s.issue === 'clore';   // ce qu'elle fait, tant qu'on peut la lancer
     $('horloge').textContent = E.fmtDur(s.t);
   }
 
@@ -758,12 +770,17 @@
       return { trafic: 1, turbines: 1, reseau: n >= 1 ? 1 : 0, fret: n >= 2 ? 1 : 0, vent: 0, oiseaux: 0, eau: 0, insectes: 0, voix: 0, poste: n >= 3 ? 1 : 0, pluie: 0, musique: 1 };
     }
     if (s.issue === 'clore') return { trafic: 0, turbines: 0, reseau: 0, fret: 0, vent: 0.7, oiseaux: 1, eau: 1, insectes: 1, voix: 0, poste: 0, pluie: 0 };
-    if (rel) return { trafic: 1, turbines: 1, reseau: acte2 ? 1 : 0, fret: acte3 ? 1 : 0, vent: 0.15, oiseaux: 0, eau: apres2 ? 0.3 : 0, insectes: 0, voix: apres4 ? 0.3 : 0, poste, pluie: pluie * 0.3 };
+    // Pendant une relance, l'industrie revient, et la musique reprend, plus douce et plus lente qu'en mode Croissance (§8).
+    if (rel) return { trafic: 1, turbines: 1, reseau: acte2 ? 1 : 0, fret: acte3 ? 1 : 0, vent: 0.15, oiseaux: 0, eau: apres2 ? 0.3 : 0, insectes: 0, voix: apres4 ? 0.3 : 0, poste, pluie: pluie * 0.3, musique: 0.5 };
     return { trafic: stab ? 0 : 1, turbines: chiffre ? 0 : 1, reseau, fret: silence ? 0 : fret, vent: stab ? (silence ? 0.7 : 1) : 0, oiseaux: chiffre && !silence ? 1 : retour, eau: apres2 ? 1 : 0,
       insectes: apres3 && !silence ? 1 : retour, voix: apres4 && !silence ? 1 : retour / 2, poste, pluie: Math.round(pluie * (1 - retour) * 10) / 10 };
   }
   let dernierNiv = '';
-  function majSon(fade) { const n = niveauxSon(); const j = JSON.stringify(n); if (j !== dernierNiv || fade != null) { dernierNiv = j; son.applique(n, fade); } }
+  function majSon(fade) {
+    if (s && s.croissanceDepuis < 0 && E.relanceActive(s)) son.tempo(TEMPO_RELANCE);
+    const n = niveauxSon(); const j = JSON.stringify(n); if (j !== dernierNiv || fade != null) { dernierNiv = j; son.applique(n, fade); }
+  }
+  const TEMPO_RELANCE = 84;   // la musique de la relance : plus lente que celle du mode Croissance, qui part de 100
 
   // ---------- événements ----------
   function toast(msg) { let box = document.querySelector('.toasts'); if (!box) { box = document.createElement('div'); box.className = 'toasts'; document.body.appendChild(box); } const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; box.appendChild(t); setTimeout(() => t.remove(), 6200); }

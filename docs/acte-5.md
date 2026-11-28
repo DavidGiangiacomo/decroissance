@@ -69,33 +69,33 @@ Mesures faites avec `node tools/simulate.js <profil> <réaction>`. À l'acte V, 
 
 | Joueur | Réaction | Ouverture | Empreinte | Plancher | Mains | Durée | Chiffres perdus | Écarts | Plancher atteint | Gestes par les habitants | Mains à la fin |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Prudent | 10 s | 1 h 32 | 33,7 | 2,4 | 15 521 | 22 min 01 | 1 | 9 min | 1 h 51 | 0 | 121 |
-| Prudent | 30 s | 1 h 35 | 36,5 | 2,4 | 15 521 | 31 min 01 | 1 | 14 min 05 | 2 h 02 | 0 | 121 |
-| Prudent | 45 s | 1 h 26 | 36,2 | 2,4 | 15 881 | 37 min 46 | 1 | 17 min 20 | 1 h 59 | 0 | 481 |
-| Pressé | 10 s | 1 h 23 | 38,4 | 38,4 | 11 830 | 27 min 50 | 0 | — | dès l'acte IV | 11 | 130 |
-| Pressé | 30 s | 1 h 26 | 19,2 | 19,2 | 10 930 | 35 min 05 | 0 | — | dès l'acte IV | 8 | 130 |
-| Pressé | 45 s | 1 h 28 | 19,2 | 19,2 | 11 830 | 40 min 45 | 0 | — | dès l'acte IV | 5 | 30 |
-| Vite | 10 s | 1 h 28 | 15,5 | 2,4 | 15 521 | 22 min 01 | 1 | 9 min | 1 h 42 | 0 | 121 |
-| Vite | 30 s | 1 h 22 | 4,7 | 2,4 | 15 611 | 31 min 01 | 0 | — | 1 h 29 | 0 | 211 |
-| Vite | 45 s | 1 h 20 | 4,6 | 2,4 | 15 521 | 37 min 46 | 0 | — | 1 h 30 | 0 | 121 |
-| Relance à 2 min | 10 s | 1 h 19 | 160 | 4,8 | 15 611 | 22 min 01 | 2 | 9 min, 15 min 25 | 1 h 41, au dernier geste | 0 | 211 |
-| Relance à 2 min | 30 s | 1 h 24 | 197 | 4,8 | 15 791 | 31 min 01 | 2 | 13 min 05, 20 min 55 | 1 h 55, au dernier geste | 0 | 391 |
-| Relance à 2 min | 45 s | 1 h 23 | 207 | 4,8 | 15 521 | 37 min 46 | 2 | 16 min 25, 25 min 35 | 2 h 01, au dernier geste | 0 | 121 |
-| Prudent, gardes pleines | 10 s | 1 h 32 | 33,7 | 2,4 | 10 221 | 26 min 32 | 1 | 9 min | 1 h 52 | 6 | 221 |
-| Pressé, gardes pleines | 10 s | 1 h 23 | 38,4 | 38,4 | 5 030 | 34 min 01 | 0 | — | dès l'acte IV | 22 | 130 |
+| Prudent | 10 s | 1 h 23 | 11,0 | 2,4 | 15 521 | 22 min 01 | 1 | 6 min 20 | 1 h 35 | 0 | 121 |
+| Prudent | 30 s | 1 h 26 | 10,9 | 2,4 | 15 521 | 31 min 01 | 1 | 7 min | 1 h 42 | 0 | 121 |
+| Prudent | 45 s | 1 h 26 | 37,2 | 2,4 | 15 521 | 37 min 46 | 1 | 17 min 20 | 1 h 59 | 0 | 121 |
+| Pressé | 10 s | 1 h 23 | 38,4 | 38,4 | 13 330 | 25 min 30 | 0 | — | dès l'acte IV | 7 | 30 |
+| Pressé | 30 s | 1 h 26 | 19,2 | 19,2 | 12 430 | 32 min 31 | 0 | — | dès l'acte IV | 3 | 30 |
+| Pressé | 45 s | 1 h 28 | 19,2 | 19,2 | 13 330 | 38 min 16 | 0 | — | dès l'acte IV | 0 | 30 |
+| Vite | 10 s | 1 h 29 | 15,4 | 2,4 | 15 521 | 22 min 01 | 1 | 9 min | 1 h 42 | 0 | 121 |
+| Vite | 30 s | 1 h 22 | 16,6 | 2,4 | 15 611 | 31 min 01 | 1 | 12 min | 1 h 42 | 0 | 211 |
+| Vite | 45 s | 1 h 21 | 4,6 | 2,4 | 15 521 | 37 min 46 | 0 | — | 1 h 30 | 0 | 121 |
+| Relance devant le mur | 10 s | 1 h 16 | 72,3 | 9,6 | 15 791 | 22 min 01 | 2 | 9 min 49, 14 min 46 | 1 h 31 | 0 | 391 |
+| Relance devant le mur | 30 s | 1 h 22 | 45,7 | 4,8 | 15 971 | 31 min 01 | 1 | 16 min 25 | 1 h 45 | 0 | 571 |
+| Relance devant le mur | 45 s | 1 h 21 | 20,9 | 4,8 | 15 521 | 37 min 46 | 1 | 16 min 25 | 1 h 41 | 0 | 121 |
+| Prudent, gardes pleines | 10 s | 1 h 23 | 11,0 | 2,4 | 10 221 | 26 min 32 | 1 | 6 min 20 | 1 h 35 | 6 | 221 |
+| Pressé, gardes pleines | 10 s | 1 h 23 | 38,4 | 38,4 | 8 030 | 32 min 20 | 0 | — | dès l'acte IV | 18 | 130 |
 
-Mesures faites avec les décisions des bots et le bot corrigé ([decisions.md](decisions.md)), après le réglage du quatrième playtest ([acte-3.md](acte-3.md)). Le Retour à la terre, à l'acte IV, a pris 30 % des Mains des prudents et des rapides : ils ouvrent l'acte V avec 15 500 Mains environ.
+Mesures faites avec le mur de Capacité de l'acte II ([acte-2.md](acte-2.md)), les décisions des bots et le bot corrigé ([decisions.md](decisions.md)), après le réglage du quatrième playtest ([acte-3.md](acte-3.md)). Le Retour à la terre, à l'acte IV, a pris 30 % des Mains des prudents et des rapides : ils ouvrent l'acte V avec 15 500 Mains environ.
 
-- L'acte dure 22 à 28 min à 10 s de réaction, 31 à 35 min à 30 s, 38 à 41 min à 45 s. Le §9 en prévoit 35.
-- À 10 et 30 s, aucun écart ne dépasse 21 min. À 45 s, celui qui relance une fois passe 25 min 35 sans chiffre perdu, avant son dernier chiffre : c'est un écart connu de `tools/check.js`.
-- Tous finissent sur leur plancher, sauf le pressé aux gardes pleines : ses vingt-deux gestes faits par les habitants lui valent une relance du Conseil dans l'acte. Son plancher passe de 38,4 à 76,8, et son Empreinte y remonte.
-- Les actes I à V se jouent en 1 h 54 pour le bot prudent à 10 s ; le §9 en prévoit 3 h 25. La Terre rendue est à 98 % à la fin de l'acte, à 100 % quatre minutes plus tard.
+- L'acte dure 22 à 26 min à 10 s de réaction, 31 à 33 min à 30 s, 38 min à 45 s. Le §9 en prévoit 35.
+- Aucun écart ne dépasse 18 min, à toutes les réactions.
+- Tous finissent sur leur plancher, le pressé aux gardes pleines compris : ses dix-huit gestes faits par les habitants ne lui valent pas de relance du Conseil.
+- Les actes I à V se jouent en 1 h 45 pour le bot prudent à 10 s ; le §9 en prévoit 3 h 25. La Terre rendue est à 98 % à la fin de l'acte, à 100 % quatre minutes plus tard.
 - `node tools/check.js` passe : le coût d'un point d'Empreinte monte encore (I3), et la Terre rendue reste à moins de 20 % d'une droite pour les treize parties qui démantèlent (I5).
 
 ## Points ouverts
 
-1. **Le dernier tiers de l'acte se joue compteur figé.** La plupart des joueurs atteignent le plancher avant la fin : il leur reste de 4 à 41 min de gestes qui ne rendent que de la terre. C'est voulu, mais un playtest dira si ces gestes sont encore faits, et pourquoi. Le cinquième playtest ne tranche pas : le testeur a laissé le jeu ouvert sans être devant l'écran juste après le plancher, puis a fini les quatorze gestes restants, douze par les habitants. Le Retour à la terre, les gardes pleines et le réseau national fait à bras ne lui avaient laissé que 1 391 Mains.
-2. **Les Mains ne manquent presque jamais aux prudents.** Avec des gardes réduites, ils ont de quoi faire les vingt-huit gestes, même après le Retour à la terre, mais il ne leur en reste que 121 à 481 à la fin : plus assez pour renforcer une garde ([fins.md](fins.md)). Les pressés en laissent 5 à 11 aux habitants. Le repli sur les habitants ne mord qu'avec des gardes pleines.
+1. **Le dernier tiers de l'acte se joue compteur figé.** La plupart des joueurs atteignent le plancher avant la fin : il leur reste de 4 à 38 min de gestes qui ne rendent que de la terre. C'est voulu, mais un playtest dira si ces gestes sont encore faits, et pourquoi. Le cinquième playtest ne tranche pas : le testeur a laissé le jeu ouvert sans être devant l'écran juste après le plancher, puis a fini les quatorze gestes restants, douze par les habitants. Le Retour à la terre, les gardes pleines et le réseau national fait à bras ne lui avaient laissé que 1 391 Mains.
+2. **Les Mains ne manquent presque jamais aux prudents.** Avec des gardes réduites, ils ont de quoi faire les vingt-huit gestes, même après le Retour à la terre, mais il ne leur en reste que 121 à 571 à la fin : plus assez pour renforcer une garde ([fins.md](fins.md)). Les pressés en laissent jusqu'à 7 aux habitants. Le repli sur les habitants ne mord qu'avec des gardes pleines.
 3. **Une relance après le dernier geste ne laisse plus l'Empreinte au-dessus du plancher.** Réglé avec les fins : quand tout est rendu, ce qu'une relance ajoute reste, et le plancher monte jusqu'à l'Empreinte ([fins.md](fins.md)).
 4. **Les gestes sont les mêmes partout.** Rien ne distingue Méraud de Morvel. Des lieux nommés viendront avec la carte complète ([#21](https://github.com/DavidGiangiacomo/decroissance/issues/21)) et les textes ([#23](https://github.com/DavidGiangiacomo/decroissance/issues/23)).
 5. **Le son** n'a qu'un bruit nouveau, à affiner avec le reste ([#22](https://github.com/DavidGiangiacomo/decroissance/issues/22)).

@@ -159,7 +159,7 @@ Trois usages, trois lectures :
 2. **Ponctuel** — l'usage attendu, l'arbitrage central du jeu.
 3. **Continu** — le jeu devient un incrémental classique, agréable, gras, avec des e47 et des multiplicateurs partout. Il se termine autrement (§11).
 
-*Prototype : le mode Croissance, validé et réglé, est décrit dans [croissance.md](croissance.md).*
+*Prototype : le mode Croissance, validé et réglé, est décrit dans [croissance.md](croissance.md). L'usage ponctuel a son mur, à l'acte II, où la Capacité fait goulot : une carte qui attend dit combien de temps, et combien avec une relance ; pendant la relance, la musique reprend et la Capacité court ; à la fin, le journal dit ce qu'elle a rapporté ([acte-2.md](acte-2.md), « Le mur de Capacité », #9).*
 
 **Et si le Consentement tombe sous 20 %, quelqu'un d'autre appuie sur le bouton.** Le joueur voit son propre écran repartir à la hausse sans l'avoir décidé. C'est le pic de malaise du jeu, l'équivalent structurel de la Contradiction dans *La langue morte*.
 
@@ -196,11 +196,11 @@ I5 est l'invariant maître, comme dans *La langue morte* : la vraie barre de pro
 
 - Compter la croissance arrêtée ne tranche rien : il faudrait fixer sur combien de minutes on la compte, et ce nombre déciderait du résultat.
 - N'appliquer I3 qu'à partir de l'acte II ne suffit pas : site par site, l'acte II et l'acte IV ne sont pas monotones non plus.
-- La moyenne par acte, elle, monte toujours : 12 par million de points à l'acte I, 16 à 21 à l'acte II, de 1 600 à 47 000 à l'acte III, de 58 000 à 1,4 million à l'acte IV, de 76 millions à 7 milliards à l'acte V. À partir de l'acte III, chaque site retire une part de ce qui reste : le coût par point monte de lui-même. Au plancher, plus rien ne se retire : le coût d'un point n'a plus de borne.
+- La moyenne par acte, elle, monte toujours : 12 par million de points à l'acte I, 17 à 22 à l'acte II, de 4 400 à 45 000 à l'acte III, de 170 000 à 1,4 million à l'acte IV, de 250 millions à 7 milliards à l'acte V. À partir de l'acte III, chaque site retire une part de ce qui reste : le coût par point monte de lui-même. Au plancher, plus rien ne se retire : le coût d'un point n'a plus de borne.
 
 ### Vérification automatique
 
-`node tools/check.js` fait jouer quatorze parties aux bots du simulateur : le prudent, le pressé, le rapide et le joueur qui relance une fois, à 10, 30 et 45 s de réaction, avec les décisions de leur profil, la relance continue, et le mode Croissance. Il sort en erreur si un invariant mesurable est cassé. Un workflow le lance sur chaque pull request, avec les tests du moteur.
+`node tools/check.js` fait jouer quatorze parties aux bots du simulateur : le prudent, le pressé, le rapide et celui qui relance devant le mur de Capacité, à 10, 30 et 45 s de réaction, avec les décisions de leur profil, la relance continue, et le mode Croissance. Il sort en erreur si un invariant mesurable est cassé. Un workflow le lance sur chaque pull request, avec les tests du moteur.
 
 | Invariant | Ce qui est mesuré | Seuil |
 |---|---|---|
@@ -225,7 +225,6 @@ Le seuil d'I5 est une garde contre les régressions, pas une cible. La courbe du
 **Écarts connus.** Le réglage actuel casse déjà I1 pour quelques joueurs. Le script les tient dans une liste, chacun avec un plafond : il échoue si l'un d'eux s'aggrave, et aussi s'il se résorbe, pour que sa ligne soit retirée.
 
 - Les pressés à 30 et 45 s passent 25 min 45 et 26 min 39 sans chiffre perdu, à l'ouverture de l'acte IV ([acte-4.md](acte-4.md)). Avant les décisions, le même écart touchait le prudent, puis le rapide à 30 s.
-- Celui qui relance une fois, à 45 s, passe 25 min 35 sans chiffre perdu, avant son dernier chiffre ([acte-5.md](acte-5.md)).
 - Les écarts des joueurs à 45 s aux actes II et III, de 30 à 37 min, ont disparu avec la correction du bot : chaque lot de formation repoussait son chantier suivant d'un temps de réaction ([decisions.md](decisions.md)).
 
 ### Hors-ligne
