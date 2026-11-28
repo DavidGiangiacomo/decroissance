@@ -441,7 +441,8 @@ h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: v
 .app.croissance #gens, .app.croissance #garde, .app.croissance #chantiers { display: none !important; }
 .app.croissance .compteur { letter-spacing: 0; }
 /* L'écran figé : plus rien ne répond, plus rien ne bouge. Il reste le pied de page. */
-.app.fige .haut, .app.fige .corps { pointer-events: none; }
+/* L'écran figé ne répond plus, mais la colonne défile encore jusqu'au pied de page, qui garde le rapport (§11). */
+.app.fige .haut, .app.fige .carte-zone, .app.fige .panneau > :not(.pied) { pointer-events: none; }
 .app.fige .pied { pointer-events: auto; }
 .app.fige *, .app.fige *::before, .app.fige *::after { animation-play-state: paused !important; transition: none !important; }
 .app.fige .btn-relancer { filter: grayscale(.6); }
