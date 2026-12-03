@@ -30,9 +30,9 @@ Prérequis, une seule fois : dans les réglages du dépôt, *Pages → Build and
 
 Détail, contenu et réglages dans [docs/acte-2.md](docs/acte-2.md).
 
-- **Le réseau électrique devient une jauge** : production, demande et marge, sous les ressources. Sept nouveaux sites, deux mesures, et des nœuds qui ne se démantèlent pas (le barrage, les deux villes, l'eau, le pompage, l'hôpital d'Orvenne), tous reliés au poste de la Sère sur la même carte.
+- **Le réseau électrique devient une jauge** : production, demande et marge, sous les ressources. Sept nouveaux sites, deux mesures, et des nœuds qui ne se démantèlent pas (le barrage, les deux villes, l'eau, le pompage, l'hôpital d'Orvenne), tous reliés au poste de la Sère sur la même carte. Chaque site retire une part de l'Empreinte qui reste quand il ferme, de 5 à 70 % : sa carte dit ce qu'elle vaut aujourd'hui.
 - **Marge positive : rebond.** L'électricité en trop relance la croissance, jusqu'à 1 %/min quand toute la production est en trop. Le compteur remonte dès l'ouverture de l'acte.
-- **Marge négative : délestage**, dans un ordre fixe et affiché : industrie, commerces, villes, puis eau et santé. Un site délesté perd la moitié de son Empreinte, ses employés passent dans la Casse, et ses restes se démantèlent ensuite au coût normal.
+- **Marge négative : délestage**, dans un ordre fixe et affiché : industrie, commerces, villes, puis eau et santé. Un site délesté retire tout de suite la moitié de sa part, ses employés passent dans la Casse, et ses restes se démantèlent ensuite au coût normal, pour l'autre moitié.
 - **Approvisionnements** : la raffinerie fournit le fioul de la centrale thermique, la chimie le chlore de l'eau potable d'Orvenne, sauf si la filtration UV est faite. Chaque carte dit, avant le lancement, ce qu'il ferait au réseau, et ce que cela coûterait en Casse et en Consentement. Sous la jauge, une ligne réunit ce qui peut se lancer tout de suite sans délester personne.
 - **Démolir vite** : l'aciérie et la chimie peuvent se démolir en deux fois moins de temps, de Capacité et de Mains, au prix d'une pollution (de la Casse et un sol qui ne se régénère pas).
 - **Le mur de Capacité** : les quatre gros chantiers coûtent de 590 à 910 de Capacité, pour un stock de 1 150. Leur carte dit combien de temps il faut l'attendre, et combien avec une relance : c'est là que relancer devient un bon calcul (§8, #9).
@@ -148,9 +148,9 @@ node tools/test.js                    # tests du moteur
 node tools/check.js                   # invariants I1 à I6 du §9, sur quatorze parties (45 s environ)
 ```
 
-Les deux dernières commandes tournent sur chaque pull request. Ce que `tools/check.js` mesure, ses seuils et les écarts connus du réglage actuel sont décrits au §9 du [design doc](docs/design-doc.md), « Vérification automatique ».
+Les deux dernières commandes tournent sur chaque pull request. Ce que `tools/check.js` mesure, ses seuils et sa liste d'écarts connus, vide aujourd'hui, sont décrits au §9 du [design doc](docs/design-doc.md), « Vérification automatique ».
 
-Avec un bot prudent à 10 s de réaction, qui prend les décisions de son profil : stabilisation vers 3 min, premier chiffre vers 6 min 30, carte vidée vers 12 min, deuxième chiffre vers 28 min, troisième chiffre et réseau démantelé vers 30 min, trois chiffres de plus et la fin de l'acte III vers 57 min, deux chiffres et la fin de l'acte IV vers 1 h 23, le dernier chiffre vers 1 h 25, puis le plancher vers 1 h 35 et la fin de l'acte V vers 1 h 45. Sans décision, il finit vers 1 h 48 ; celui qui relance devant le mur de l'acte II, vers 1 h 38. Au quatrième playtest, un humain a joué les cinq actes en 2 h 02, avant les décisions et le réglage qui a suivi.
+Avec un bot prudent à 10 s de réaction, qui prend les décisions de son profil : stabilisation vers 3 min, premier chiffre vers 6 min 30, carte vidée vers 12 min, deuxième chiffre vers 28 min, réseau démantelé vers 33 min, deux chiffres de plus vers 39 et 51 min, un autre à la fin de l'acte III vers 1 h, trois chiffres et la fin de l'acte IV vers 1 h 26, le dernier chiffre vers 1 h 38, puis le plancher vers 1 h 45 et la fin de l'acte V vers 1 h 48. Sans décision, il finit vers 1 h 49 ; celui qui relance devant le mur de l'acte II, vers 1 h 38. Au quatrième playtest, un humain a joué les cinq actes en 2 h 02, avant les décisions et le réglage qui a suivi.
 
 Crochet de test dans la console : `Jeu.avancer(secondes)`, `Jeu.etat`, `Jeu.engager(id)`, `Jeu.relancer()`, `Jeu.inventaire()`, `Jeu.basculer()`, `Jeu.toutAcheter()`, `Jeu.decider(id)`, par exemple `Jeu.decider('marche')`.
 

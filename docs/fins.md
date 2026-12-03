@@ -81,18 +81,18 @@ Trois gardes réduites coûtent 2 100 personnes. Les rendre pleines coûte 5 300
 
 | Joueur | Casse à la clôture | Ordre à redire | Ce que l'ordre réparé aurait épargné | Avec les gardes réduites | Mains qui restent | En renforçant au mieux |
 |---|---|---|---|---|---|---|
-| Prudent, 10 s | 0 | aucun | — | 2 100 | 121 | 2 100 : aucune |
-| Prudent, 30 s | 0 | aucun | — | 2 100 | 121 | 2 100 : aucune |
+| Prudent, 10 s | 0 | aucun | — | 2 100 | 211 | 2 100 : aucune |
+| Prudent, 30 s | 0 | aucun | — | 2 100 | 211 | 2 100 : aucune |
 | Relance devant le mur, 10 s | 0 | aucun | — | 2 100 | 391 | 2 100 : aucune |
 | Vite, 10 s | 800 | acte II : l'aciérie et la chimie, sans démolir vite | 800 personnes | 2 900 | 121 | 2 900 : aucune |
-| Pressé, 10 s | 6 211 | acte II : la filtration UV et la sobriété à faire, la centrale thermique et la raffinerie plus tard ; acte III : les ceintures maraîchères à faire, l'autoroute, les céréales, la pêche, les élevages et le port plus tard | 5 100 personnes, puis 1 111 personnes et 4 chantiers à bras | 8 311 | 30 | 8 311 : aucune |
+| Pressé, 10 s | 6 645 | acte II : la filtration UV et la sobriété à faire, la centrale thermique et la raffinerie plus tard ; acte III : les ceintures maraîchères à faire, l'autoroute, les céréales, la pêche, les élevages et le port plus tard | 5 100 personnes, puis 1 545 personnes et 4 chantiers à bras | 8 745 | 230 | 8 745 : aucune |
 | Pressé, 30 s | 6 601 | les mêmes actes | 5 100 personnes, puis 1 501 personnes et 4 chantiers à bras | 8 701 | 30 | 8 701 : aucune |
 
-Mesures faites avec le mur de Capacité de l'acte II ([acte-2.md](acte-2.md)) et les décisions des bots ([decisions.md](decisions.md)), après le réglage du quatrième playtest ([acte-3.md](acte-3.md)). Le Marché rend les délestages du pressé 1,5 fois plus lourds : 5 100 personnes au lieu de 3 400 à l'acte II.
+Mesures faites avec le mur de Capacité de l'acte II, l'acte II en parts ([acte-2.md](acte-2.md)) et les décisions des bots ([decisions.md](decisions.md)), après le réglage du quatrième playtest ([acte-3.md](acte-3.md)). Le Marché rend les délestages du pressé 1,5 fois plus lourds : 5 100 personnes au lieu de 3 400 à l'acte II.
 
 - Pour tous les bots, l'ordre réparé ne fait aucune Casse : toute la Casse d'ordre était évitable (R4).
 - L'inventaire compte 82 lignes pour le prudent et 96 pour le pressé, décisions comprises : cinq minutes et demie et six minutes et demie de défilement.
-- Le renfort récompense les Mains gardées, et les décisions les prennent. Le Retour à la terre, à l'acte IV, emporte 30 % des Mains des prudents : ils finissent avec 121 Mains, et ne peuvent plus renforcer aucune garde. Sans décision, le prudent à 10 s pouvait encore renforcer les combustibles, et ne payait que 900 personnes.
+- Le renfort récompense les Mains gardées, et les décisions les prennent. Le Retour à la terre, à l'acte IV, emporte 30 % des Mains des prudents : ils finissent avec 121 à 211 Mains, et ne peuvent plus renforcer aucune garde. Sans décision, le prudent à 10 s pouvait encore renforcer les combustibles, et ne payait que 900 personnes.
 
 ## Vérification
 

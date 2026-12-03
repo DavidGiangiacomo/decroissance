@@ -54,13 +54,13 @@
     // la terre rendue et sort du jeu ; T = points de Terre rendue, repoussés en regen s. Durées et repousses tiennent
     // R3 : aucun geste de plus de 90 s, même fait par les habitants, aucune repousse de plus de 4 min.
     GESTES: [
-      { cle: 'demonter', nom: 'Démonter', part: 0.10, M: 400, dur: 35, T: 0.4, regen: 120,
+      { cle: 'demonter', nom: 'Démonter', part: 0.12, M: 400, dur: 35, T: 0.4, regen: 120,
         desc: 'Les dernières lignes, les clôtures, les glissières, les panneaux.' },
-      { cle: 'debitumer', nom: 'Débitumer', part: 0.15, M: 900, dur: 45, T: 0.9, regen: 240,
+      { cle: 'debitumer', nom: 'Débitumer', part: 0.17, M: 900, dur: 45, T: 0.9, regen: 240,
         desc: 'Les routes, les parkings, les dalles : le sol dessous revoit la pluie.' },
-      { cle: 'rouvrir', nom: 'Rouvrir', part: 0.12, M: 600, dur: 40, T: 0.7, regen: 180,
+      { cle: 'rouvrir', nom: 'Rouvrir', part: 0.14, M: 600, dur: 40, T: 0.7, regen: 180,
         desc: "Les ruisseaux busés, les seuils, les berges : l'eau reprend son lit." },
-      { cle: 'planter', nom: 'Planter', part: 0.08, M: 300, dur: 30, T: 0.6, regen: 240,
+      { cle: 'planter', nom: 'Planter', part: 0.09, M: 300, dur: 30, T: 0.6, regen: 240,
         desc: 'Des haies, des vergers, des bois. Le reste viendra seul.' },
     ],
     // Sans assez de Mains pour une équipe, les habitants font le geste : `lent` fois plus long, et `co` points de Consentement.
@@ -145,7 +145,8 @@
       'Morvel': { code: 'morvel', nom: 'La pointe de Morvel', x: 540, y: 352, r: 55 },
     },
 
-    // Sites (E = Empreinte retirée à la clôture ; g = contribution à la croissance, %/min)
+    // Sites (E = Empreinte retirée à la clôture, à l'acte I ; part = part de l'Empreinte restante retirée, ensuite ;
+    //        g = contribution à la croissance, %/min)
     sites: [
       { id: 'pub', nom: 'Régie publicitaire nationale', region: 'Valdrance',
         E: 3.0e6, K: 90, M: 0, dur: 40, g: 0.5, deplaces: 400, co: 0, T: 0.2, regen: 240, kBack: 0,
@@ -185,40 +186,41 @@
         court: 'Autonomie hôpital', x: 420, y: 336,
         desc: 'Solaire, stockage, groupe de secours. Coûte du temps et de la Capacité, ne fait rien baisser.' },
 
-      // ---- Acte II : le réseau. prod / cons en MW ; categorie fixe la place dans l'ordre de délestage. ----
+      // ---- Acte II : le réseau. prod / cons en MW ; categorie fixe la place dans l'ordre de délestage. Chaque site
+      //      retire une part de ce qui reste : la fin de l'acte ne dépend plus de quelques pour cent d'Empreinte (#31). ----
       { id: 'thermique', acte: 2, nom: "Centrale thermique d'Orvenne", region: 'Orvenne', categorie: 'production',
         prod: 1200, besoin: { de: 'raffinerie', quoi: 'fioul' },
-        E: 1.32e8, K: 650, M: 1200, dur: 360, g: 0, deplaces: 600, co: 0, T: 3, regen: 900, kBack: 150,
+        part: 0.6, K: 650, M: 1200, dur: 360, g: 0, deplaces: 600, co: 0, T: 3, regen: 900, kBack: 150,
         court: 'Thermique', x: 176, y: 424,
         desc: '1 200 MW au fioul lourd. La plus grosse production du réseau, et la plus sale.' },
       { id: 'raffinerie', acte: 2, nom: 'Raffinerie de Méraud', region: 'Méraud', categorie: 'production',
         prod: 400, cons: 100,
-        E: 6.6e7, K: 590, M: 800, dur: 360, g: 0, deplaces: 1100, co: 0, T: 3, regen: 900, kBack: 200,
+        part: 0.35, K: 590, M: 800, dur: 360, g: 0, deplaces: 1100, co: 0, T: 3, regen: 900, kBack: 200,
         court: 'Raffinerie', x: 96, y: 346,
         desc: "Produit son propre courant, 400 MW, et le fioul de la centrale thermique d'Orvenne." },
       { id: 'acierie', acte: 2, nom: 'Aciérie de Cherbaix', region: 'Cherbaix', categorie: 'industrie',
         cons: 500, rapide: { casse: 300 },
-        E: 1.87e8, K: 910, M: 2000, dur: 450, g: 0, deplaces: 2400, co: 4, T: 5, regen: 900, kBack: 300,
+        part: 0.7, K: 910, M: 2000, dur: 450, g: 0, deplaces: 2400, co: 4, T: 5, regen: 900, kBack: 300,
         court: 'Aciérie', x: 526, y: 246,
         desc: "Hauts-fourneaux et laminoirs. Le premier consommateur d'électricité du pays." },
       { id: 'chimie', acte: 2, nom: 'Chimie de la Sère', region: 'Vallée de la Sère', categorie: 'industrie',
         cons: 300, rapide: { casse: 500 },
-        E: 1.32e8, K: 780, M: 1500, dur: 360, g: 0, deplaces: 1500, co: 4, T: 4, regen: 900, kBack: 250,
+        part: 0.6, K: 780, M: 1500, dur: 360, g: 0, deplaces: 1500, co: 4, T: 4, regen: 900, kBack: 250,
         court: 'Chimie', x: 372, y: 388,
         desc: "Engrais, solvants, chlore. Le chlore de l'eau potable d'Orvenne vient d'ici." },
       { id: 'commerce', acte: 2, nom: "Zone commerciale d'Orvenne", region: 'Orvenne', categorie: 'commerce',
         cons: 150,
-        E: 2.2e7, K: 250, M: 400, dur: 180, g: 0, deplaces: 900, co: 3, T: 1.2, regen: 600, kBack: 50,
+        part: 0.15, K: 250, M: 400, dur: 180, g: 0, deplaces: 900, co: 3, T: 1.2, regen: 600, kBack: 50,
         court: 'Commerces', x: 364, y: 432,
         desc: "Quarante hectares de parkings et de galeries, climatisés toute l'année." },
       { id: 'ski', acte: 2, nom: 'Pistes de ski couvertes de Valdrance', region: 'Valdrance', categorie: 'commerce',
         cons: 80,
-        E: 1.1e7, K: 200, M: 200, dur: 135, g: 0, deplaces: 150, co: 2, T: 0.8, regen: 600, kBack: 30,
+        part: 0.08, K: 200, M: 200, dur: 135, g: 0, deplaces: 150, co: 2, T: 0.8, regen: 600, kBack: 30,
         court: 'Ski couvert', x: 166, y: 132,
         desc: "De la neige à −5 °C sous un toit, en plaine, toute l'année." },
       { id: 'ecrans', acte: 2, nom: 'Écrans et éclairage de nuit', region: 'Valdrance', categorie: 'commerce',
         cons: 60,
-        E: 6.6e6, K: 150, M: 100, dur: 90, g: 0, deplaces: 80, co: 2, T: 0.4, regen: 600, kBack: 20,
+        part: 0.05, K: 150, M: 100, dur: 90, g: 0, deplaces: 80, co: 2, T: 0.4, regen: 600, kBack: 20,
         court: 'Écrans de nuit', x: 402, y: 152,
         desc: 'Façades lumineuses, vitrines et parkings éclairés pour personne.' },
       // Mesures de l'acte II : elles ne retirent rien, elles rendent la suite possible.
@@ -304,7 +306,7 @@
         court: 'Digues', x: 270, y: 236,
         desc: 'Quarante kilomètres de levées de terre et de béton. Sans entretien, la Sère reprend la plaine à la première grande crue.' },
       { id: 'reseau', acte: 4, finCapacite: true, nom: 'Réseau national', region: 'Vallée de la Sère', categorie: 'reseau',
-        part: 0.6, K: 300, M: 2500, dur: 420, g: 0, deplaces: 1500, co: 5, T: 3, regen: 900, kBack: 0,
+        part: 0.65, K: 300, M: 2500, dur: 420, g: 0, deplaces: 1500, co: 5, T: 3, regen: 900, kBack: 0,
         court: 'Réseau', x: 270, y: 296,
         desc: 'Lignes à très haute tension, pylônes, le poste de la Sère. Après lui, les villes ne tiennent plus qu\'au barrage, en direct.' },
       { id: 'decharges', acte: 4, sol: true, nom: 'Décharges de Valdrance', region: 'Valdrance',
@@ -316,7 +318,7 @@
         court: 'PFAS', x: 330, y: 346,
         desc: "Les polluants éternels des berges, en aval de la chimie. Les filtres et les roselières les retiennent lentement." },
       { id: 'nitrates', acte: 4, sol: true, nom: 'Nitrates de la plaine', region: 'Plaine',
-        part: 0.65, K: 0, M: 400, dur: 900, g: 0, deplaces: 0, co: 0, T: 8, regen: 900, kBack: 0,
+        part: 0.7, K: 0, M: 400, dur: 900, g: 0, deplaces: 0, co: 0, T: 8, regen: 900, kBack: 0,
         court: 'Nitrates', x: 152, y: 196,
         desc: 'Vingt ans d\'engrais dans les nappes. Des haies, des prairies, et des années d\'eau qui passe.' },
       { id: 'sol-acierie', acte: 4, sol: true, seulementSi: 'acierie', carte: false, nom: "Sols de l'aciérie de Cherbaix", region: 'Cherbaix',
@@ -390,7 +392,7 @@
 
     // Casse quand un site (chantier) est coupé : ses gens sont perdus, sans reclassement
     COUPURE_SITE_CO: 15,
-    COUPURE_SITE_E: 0.5, // fraction de l'Empreinte du site tout de même retirée (il s'arrête, il n'est pas démantelé)
+    COUPURE_SITE_E: 0.5, // fraction de ce que le site retirerait, tout de même retirée (il s'arrête, il n'est pas démantelé)
     RETRAIT_MAX: 0.95,   // une fermeture ne retire jamais plus que cette part de ce qui reste : l'Empreinte ne passe pas sous zéro
   };
 

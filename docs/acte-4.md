@@ -4,7 +4,7 @@ Design proposé et validé dans [l'issue #16](https://github.com/DavidGiangiacom
 
 ## L'idée
 
-À l'entrée de l'acte IV, l'Empreinte est entre 10⁴ et 10⁶, selon la façon de jouer. L'essentiel de ce qui reste ne se démantèle pas : des combustibles usés, des galeries de mine, des digues. Cela se garde. Le verbe du jeu change : on ne ferme plus, on institue des gardes, et l'on paie pour perdre du débit à jamais (§7). Ce que l'acte retire au joueur, selon le §9 : l'idée de terminer.
+À l'entrée de l'acte IV, l'Empreinte est autour de 10⁵ : entre 7·10⁴ et 10⁵ pour les bots, davantage après une relance. L'essentiel de ce qui reste ne se démantèle pas : des combustibles usés, des galeries de mine, des digues. Cela se garde. Le verbe du jeu change : on ne ferme plus, on institue des gardes, et l'on paie pour perdre du débit à jamais (§7). Ce que l'acte retire au joueur, selon le §9 : l'idée de terminer.
 
 Les sept points validés :
 
@@ -65,10 +65,10 @@ Les sept points validés :
 | Combustibles usés de la pointe de Morvel | garde, 100 000 ans | 70 % | Capacité 400 ; 3 000 gardiens, ou 6 000 pour une garde pleine | formation : 9 min, 108 semaines | fuite +0,25 %/min |
 | Galeries du bassin de Cherbaix | garde, 10 000 ans | 55 % | 250 ; 1 500 ou 3 000 gardiens | 7 min, 84 semaines | fuite +0,15 %/min |
 | Digues de la Sère | garde, 300 ans | 40 % | 150 ; 800 ou 1 600 gardiens | 5 min, 60 semaines | fuite +0,1 %/min |
-| Réseau national | chantier, point de non-retour | 60 % | Capacité 300, 2 500 Mains | 7 min | 1 500 personnes à reconvertir, consentement −5 |
+| Réseau national | chantier, point de non-retour | 65 % | Capacité 300, 2 500 Mains | 7 min | 1 500 personnes à reconvertir, consentement −5 |
 | Décharges de Valdrance | sol | 65 % | 400 Mains, rendues à la fin | 20 min de temps réel | 8 points de Terre rendue |
 | PFAS de la Sère | sol | 70 % | 400 Mains | 25 min | 9 points |
-| Nitrates de la plaine | sol | 65 % | 400 Mains | 15 min | 8 points |
+| Nitrates de la plaine | sol | 70 % | 400 Mains | 15 min | 8 points |
 | Sols de l'aciérie, de la chimie | sol, si démolie vite à l'acte II | 30 % | 300 Mains | 10 min | le site pollué se régénère enfin |
 
 Les sept parts réunies laissent 0,12 % de l'Empreinte : l'acte fait perdre 2,9 chiffres, un peu plus avec les sols de l'acte II. Sans gardes pleines ni travail à bras, il coûte 5 300 gardiens.
@@ -76,7 +76,7 @@ Les sept parts réunies laissent 0,12 % de l'Empreinte : l'acte fait perdre 2,9 
 ## Les arbitrages
 
 - **La Capacité du début d'acte.** Les gardes et le réseau en demandent 1 100 ; le stock en tient 1 150 depuis le mur de l'acte II ([acte-2.md](acte-2.md)). Un stock plein suffit donc tout juste, à condition de l'avoir gardé : sinon, ce qu'on paie en premier se fait avec, le reste se fait à bras.
-- **Le réseau tôt ou tard.** Le démonter tôt retire 60 % tout de suite, mais consomme 300 de Capacité, et ferme pour toujours la porte d'une relance qui en rendrait.
+- **Le réseau tôt ou tard.** Le démonter tôt retire 65 % tout de suite, mais consomme 300 de Capacité, et ferme pour toujours la porte d'une relance qui en rendrait.
 - **Garder réduit ou plein.** Réduit garde des Mains pour l'acte V, qui se fera à la main (§10). Plein, c'est payer pour l'avenir, sans savoir quoi : le prix d'une garde réduite ne se dit qu'à l'épilogue ([fins.md](fins.md)).
 - **Les places de formation.** Les gardiens et les gens à reconvertir se disputent les mêmes places. Une garde demandée passe avant les lots, mais elle attend qu'une place se libère.
 - **Les sols tôt.** Les lancer tard, c'est attendre : ils ne vont pas plus vite. C'est aussi l'acte où partir fait avancer la partie.
@@ -96,21 +96,21 @@ Mesures faites avec `node tools/simulate.js <profil> <réaction>`. Les bots prud
 
 | Joueur | Réaction | Ouverture | Empreinte à l'ouverture | Durée | Chiffres perdus | Écarts | Gardes à bras | Gardiens | Relances du Conseil dans l'acte | Plancher | Empreinte à la fin |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Prudent | 10 s | 57 min 16 | 8 710 | 26 min 40 | 3 | 9 min 30, 11 min 15, 10 min 15 | — | 5 300 | 0 | 2,4 | 11 |
-| Prudent | 30 s | 59 min 31 | 8 569 | 26 min 45 | 3 | 9 min 30, 12 min 30, 8 min 44 | — | 5 300 | 0 | 2,4 | 11 |
-| Prudent | 45 s | 59 min 38 | 29 117 | 26 min 30 | 3 | 16 min 16, 4 min 59, 9 min 14 | — | 5 300 | 0 | 2,4 | 37 |
-| Pressé | 10 s | 58 min | 8 996 | 25 min 20 | 3 | 17 min, 15 min 40, 4 min 49 | — | 5 300 | 1 | 38,4 | 38, au plancher |
-| Pressé | 30 s | 1 h 00 | 11 594 | 26 min | 3 | 25 min 45, 7 min 14, 4 min 45 | — | 5 300 | 0 | 19,2 | 19, au plancher |
-| Pressé | 45 s | 1 h 02 | 11 587 | 26 min 30 | 3 | 26 min 39, 7 min, 4 min 45 | — | 5 300 | 0 | 19,2 | 19, au plancher |
-| Vite | 10 s | 1 h 03 | 24 952 | 25 min 20 | 3 | 21 min 03, 1 min 44, 9 min 29 | — | 5 300 | 0 | 2,4 | 15 |
-| Vite | 45 s | 55 min 03 | 7 422 | 26 min 30 | 4 | 9 min 31, 13 min 30, 3 min 44, 9 min 14 | — | 5 300 | 0 | 2,4 | 5 |
-| Relance devant le mur | 10 s | 51 min 05 | 57 587 | 25 min 20 | 3 | 8 min 55, 10 min 05, 5 min 25 | — | 5 300 | 0 | 9,6 | 72 |
+| Prudent | 10 s | 1 h 00 | 71 208 | 26 min 05 | 4 | 9 min 24, 10 min 54, 5 min 21, 9 min 49 | — | 5 300 | 0 | 2,4 | 67 |
+| Prudent | 30 s | 1 h 01 | 71 680 | 27 min 30 | 4 | 9 min 03, 12 min 45, 5 min 15, 9 min 29 | — | 5 300 | 0 | 2,4 | 69 |
+| Prudent | 45 s | 1 h 01 | 72 919 | 26 min 30 | 4 | 9 min 31, 12 min 45, 4 min 29, 9 min 14 | — | 5 300 | 0 | 2,4 | 70 |
+| Pressé | 10 s | 59 min 30 | 96 166 | 25 min 20 | 3 | 16 min 50, 15 min 30, 5 min 20 | — | 5 300 | 1 | 38,4 | 100 |
+| Pressé | 30 s | 1 h 02 | 97 737 | 26 min | 4 | 17 min 15, 16 min 30, 5 min 14, 4 min 15 | — | 5 300 | 0 | 19,2 | 97 |
+| Pressé | 45 s | 1 h 03 | 92 553 | 26 min 30 | 4 | 17 min 16, 16 min 45, 5 min, 4 min 45 | — | 5 300 | 1 | 19,2 | 98 |
+| Vite | 10 s | 57 min 21 | 70 534 | 26 min 06 | 4 | 9 min 30, 11 min 22, 4 min 54, 9 min 49 | — | 5 300 | 0 | 2,4 | 33 |
+| Vite | 45 s | 56 min 33 | 71 525 | 26 min 30 | 4 | 8 min 46, 13 min 30, 3 min 44, 9 min 14 | — | 5 300 | 0 | 2,4 | 34 |
+| Relance devant le mur | 10 s | 51 min 05 | 78 229 | 25 min 20 | 3 | 8 min 55, 10 min 05, 5 min 25 | — | 5 300 | 0 | 9,6 | 74 |
 
-Mesures faites avec le mur de Capacité de l'acte II ([acte-2.md](acte-2.md)), les décisions des bots et le bot corrigé ([decisions.md](decisions.md)), après le réglage du quatrième playtest ([acte-3.md](acte-3.md)). Avec le stock à 1 150, les pressés n'ont plus de garde à bras. Les prudents n'ont plus aucune relance du Conseil : leur plancher reste à 2,4. Avec Honorer, ils reçoivent 500 de Capacité à l'ouverture de l'acte et n'ont aucune garde à bras.
+Mesures faites avec le mur de Capacité de l'acte II et l'acte II en parts ([acte-2.md](acte-2.md)), les décisions des bots et le bot corrigé ([decisions.md](decisions.md)), après le réglage du quatrième playtest ([acte-3.md](acte-3.md)). Le premier chiffre de l'acte tombe à son ouverture, à la dernière fermeture de l'acte III. Le réseau retire 65 % et les nitrates 70 %, au lieu de 60 et 65 %, depuis que l'acte II est en parts ([#31](https://github.com/DavidGiangiacomo/decroissance/issues/31)) : l'acte s'ouvre maintenant vers 7·10⁴, et ces cinq points de plus ramènent sa fin près des 60 du §9. Avec le stock à 1 150, les pressés n'ont plus de garde à bras. Les prudents n'ont plus aucune relance du Conseil : leur plancher reste à 2,4. Avec Honorer, ils reçoivent 500 de Capacité à l'ouverture de l'acte et n'ont aucune garde à bras.
 
-- Deux écarts du tableau dépassent 25 min (I1) : ceux des pressés à 30 et 45 s, à la transition, de 45 s et de 1 min 39 (voir les points ouverts). Les autres restent sous 22 min.
-- Les pressés finissent l'acte sur leur plancher, à 38,4 pour le pressé à 10 s, à 19,2 pour les autres : quatre ou trois relances du Conseil l'y ont porté. Leurs relances leur coûtent exactement ce que le §8 annonce.
-- Les actes I à IV se jouent en 1 h 23 pour le bot prudent à 10 s, le §9 en prévoit 2 h 50. La Terre rendue atteint 64 à 68 % à la fin de l'acte ; la terre des sols finit de repousser pendant l'acte V. Le Retour à la terre la fait repousser 1,4 fois plus vite, et rapporte au prudent 28 à 29 points de Consentement jusqu'à la fin.
+- Aucun écart du tableau ne dépasse 18 min. Celui des pressés à la transition, qui dépassait I1, a disparu avec l'acte II en parts (voir les points ouverts).
+- Les pressés finissent l'acte vers 100, au-dessus de leur plancher : 38,4 pour le pressé à 10 s, 19,2 pour les autres, que quatre ou trois relances du Conseil ont porté là. Ils l'atteignent à l'acte V ([acte-5.md](acte-5.md)). Leurs relances leur coûtent exactement ce que le §8 annonce.
+- Les actes I à IV se jouent en 1 h 26 pour le bot prudent à 10 s, le §9 en prévoit 2 h 50. La Terre rendue atteint 64 à 68 % à la fin de l'acte ; la terre des sols finit de repousser pendant l'acte V. Le Retour à la terre la fait repousser 1,4 fois plus vite, et rapporte au prudent 28 à 29 points de Consentement jusqu'à la fin.
 
 ## Points ouverts
 
@@ -118,9 +118,8 @@ Mesures faites avec le mur de Capacité de l'acte II ([acte-2.md](acte-2.md)), l
 2. **La fin de l'acte attend la dernière dépollution.** Après la dernière garde, il peut rester une dizaine de minutes sans autre geste que de reconvertir. C'est voulu (« les sols tôt », et l'absence fait avancer la partie), mais un playtest dira si c'est vécu comme une attente ou comme une invitation à partir. R3, qui borne les murs de temps réel à 4 min, vise l'acte V.
 3. **Les gardiens ne comptent pas dans le plafond humain** de 40 000 Mains. Ce plafond n'est pas atteint.
 4. **Le Consentement qui remonte hors ligne** est gardé tel quel (point 7), sauf quand des gens attendent une formation : depuis le cinquième playtest, ils l'empêchent de remonter ([acte-3.md](acte-3.md)). Avec les sols, partir devient une stratégie : au cinquième playtest, le testeur est parti 1 h 13 pendant leur dépollution, puis est revenu plusieurs fois pendant les 7 min du réseau national, qui n'avance pas sans lui.
-5. **Les pressés à 30 et 45 s dépassent I1 à la transition**, de 45 s et de 1 min 39. Ils finissent l'acte III à 11 611 et 11 323, juste au-dessus de 10⁴ : leur chiffre suivant attend l'acte IV. `tools/check.js` les tient pour des écarts connus (§9 du design doc). Le même écart a touché, d'un réglage à l'autre, le rapide puis le prudent à 30 s : c'est la transition qui est fragile, pas un profil.
+5. **Les pressés à 30 et 45 s dépassaient I1 à la transition**, de 45 s et de 1 min 39 : ils finissaient l'acte III juste au-dessus de 10⁴, et leur chiffre suivant attendait l'acte IV. Le même écart avait touché, d'un réglage à l'autre, le rapide puis le prudent à 30 s : c'était la transition qui était fragile, pas un profil. **Résolu** par l'acte II en parts ([#31](https://github.com/DavidGiangiacomo/decroissance/issues/31), point 1) : tous les bots finissent l'acte III entre 7,1·10⁴ et 9,8·10⁴, loin de la puissance de dix, et `tools/check.js` n'a plus d'écart connu.
 6. **Hors de cet acte :**
    - l'acte V, « Rendre », où le compteur descend jusqu'au plancher : il est décrit dans [acte-5.md](acte-5.md) ;
    - l'épilogue et les fins, où se paie le dosage : ils sont décrits dans [fins.md](fins.md) ;
-   - la décision Terre, qui s'ouvre avec lui, et l'avance des créanciers d'Honorer, à son ouverture : elles sont décrites dans [decisions.md](decisions.md) ;
-   - passer l'acte II en parts ([#31](https://github.com/DavidGiangiacomo/decroissance/issues/31), point 1), qui reste à faire.
+   - la décision Terre, qui s'ouvre avec lui, et l'avance des créanciers d'Honorer, à son ouverture : elles sont décrites dans [decisions.md](decisions.md).

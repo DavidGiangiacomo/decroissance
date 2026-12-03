@@ -268,6 +268,9 @@
   // démantelés plus tard, retirent le reste : coupure et restes font ensemble la part entière, ou la valeur fixe.
   const retraitCoupe = (s, d) => (d.part ? s.E * d.part * D.COUPURE_SITE_E : d.E * D.COUPURE_SITE_E);
   const retraitRestes = (s, d) => (d.part ? s.E * (1 - (1 - d.part) / (1 - d.part * D.COUPURE_SITE_E)) : d.E * (1 - D.COUPURE_SITE_E));
+  // Ce que le chantier d'un site retirera : ses restes, s'il a été coupé.
+  const sesRestes = (s, d) => !d.mesure && (s.sites[d.id].state === 'coupe' || (s.sites[d.id].state === 'chantier' && !!s.sites[d.id].restes));
+  const retraitSite = (s, d) => (sesRestes(s, d) ? retraitRestes(s, d) : retrait(s, d));
   // Retire de l'Empreinte, sans jamais plus de RETRAIT_MAX de ce qui reste, ni sous le plancher ; renvoie ce qui a été retiré.
   function retirer(s, e) {
     const reste = s.E - s.plancher;   // ce qui dépasse du plancher
@@ -281,7 +284,7 @@
   const dernierGeste = (s, d) => !!d.geste && GESTES.every(x => x.id === d.id || s.sites[x.id].state === 'eteint');
   function retraitPrevu(s, d) {
     if (dernierGeste(s, d)) return Math.max(0, s.E - s.plancher);
-    return Math.max(0, Math.min(retrait(s, d), s.E * D.RETRAIT_MAX, s.E - s.plancher));
+    return Math.max(0, Math.min(retraitSite(s, d), s.E * D.RETRAIT_MAX, s.E - s.plancher));
   }
   // Un site est isolé quand plus rien ne le dessert : sans port ni autoroute, son chantier se fait à bras.
   const isole = (s, d, arret) => !!d.desservi && d.desservi.every(h => h === arret || s.sites[h].state !== 'actif');
@@ -619,6 +622,7 @@
     if (d) {   // industrie ou commerce : arrêt brutal, comme une coupure de l'acte I
       s.sites[id].state = 'coupe';
       const r = retirer(s, retraitCoupe(s, d));
+      s.sites[id].Ecoupe = r;
       s.X += p.casse;
       if (p.co) bougerCo(s, 'coupures', -p.co);
       log(s, `DÉLESTAGE — ${d.nom} à l'arrêt brutal. ${fmt(p.casse)} personnes sans reclassement.${coTexte}`, 'casse');
@@ -779,6 +783,7 @@
       const d = defs[dep], st = s.sites[dep];
       st.state = 'coupe';
       const r = retirer(s, retraitCoupe(s, d));
+      st.Ecoupe = r;
       s.X += d.deplaces;
       bougerCo(s, 'coupures', -D.COUPURE_SITE_CO);
       log(s, `COUPURE — ${d.nom} à l'arrêt brutal. ${d.deplaces} personnes sans reclassement. Consentement −${D.COUPURE_SITE_CO}.`, 'casse');
@@ -959,7 +964,9 @@
     for (const d of D.sites) {
       const st = s.sites[d.id];
       if (d.mesure || (st.state !== 'eteint' && st.state !== 'coupe')) continue;
-      const e = Number.isFinite(st.Eretire) ? st.Eretire : (d.E || 0);
+      // Ce que le site a retiré : sa fermeture, et sa coupure s'il a été coupé (une partie plus ancienne : sa valeur fixe).
+      const coupe = Number.isFinite(st.Ecoupe) ? st.Ecoupe : 0;
+      const e = Number.isFinite(st.Eretire) ? st.Eretire + coupe : coupe || d.E || 0;
       retire[d.region] = (retire[d.region] || 0) + e;
     }
     const choix = Object.keys(D.regions)
@@ -1508,6 +1515,7 @@
         if (Number.isFinite(st.mEng)) s.sites[id].mEng = st.mEng;
         if (Number.isFinite(st.t0)) s.sites[id].t0 = st.t0;
         if (Number.isFinite(st.Eretire)) s.sites[id].Eretire = st.Eretire;
+        if (Number.isFinite(st.Ecoupe)) s.sites[id].Ecoupe = st.Ecoupe;
         if (st.isole) s.sites[id].isole = true;
         if (st.aBras) s.sites[id].aBras = true;
         if (st.habitants) s.sites[id].habitants = true;

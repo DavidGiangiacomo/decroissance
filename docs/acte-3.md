@@ -21,7 +21,7 @@ Suite de l'acte II ([#14](https://github.com/DavidGiangiacomo/decroissance/issue
   - Sous 100, c'est la pénurie : chaque point manquant coûte 15 personnes par minute, ajoutées à la Casse, et du Consentement.
   - Avant le lancement, chaque exploitation affiche le point le plus bas qu'atteindraient les vivres, la durée de la pénurie, et ce qu'elle coûterait en Casse et en Consentement si rien d'autre ne changeait.
 - **La relance, à l'acte III**, devient la « solution raisonnable » du §10. En plus de son effet ordinaire, elle couvre la pénurie par des importations tant qu'elle dure. Elle réembauche aussi tous les gens en attente, qui sortent de la liste : ils ne coûtent plus de Consentement, mais ne deviendront jamais des Mains. La relance du Conseil, sous 20 % de Consentement, fait la même chose. Un joueur qui laisse s'effondrer le Consentement perd donc ses futures Mains.
-- **L'Empreinte retirée est une part.** Chaque site de l'acte III retire une part fixe de l'Empreinte qui reste quand il ferme, de 35 à 60 %. Sa carte affiche la part, et ce qu'elle représente aujourd'hui en chiffres pleins. Les huit parts réunies font perdre 2,2 chiffres, de 4,7·10⁶ à 3,0·10⁴ pour le joueur prudent. Les raisons de ce choix sont plus bas.
+- **L'Empreinte retirée est une part.** Chaque site de l'acte III retire une part fixe de l'Empreinte qui reste quand il ferme, de 35 à 60 %. Sa carte affiche la part, et ce qu'elle représente aujourd'hui en chiffres pleins. Les huit parts réunies font perdre 2,2 chiffres, de 1,2·10⁷ à 7,1·10⁴ pour le joueur prudent. Les raisons de ce choix sont plus bas.
 
 ## Entrée, carte, son, fin
 
@@ -66,7 +66,7 @@ L'acte ajoute 31 points de Terre rendue possible. Le total possible passe de 22,
 
 ## Pourquoi des parts plutôt que des valeurs fixes
 
-À l'entrée de l'acte III, l'Empreinte varie d'un facteur neuf selon la façon de jouer : 1,1·10⁶ pour le bot pressé à 10 s, 9,8·10⁶ pour le bot qui relance devant le mur de Capacité, à 10 s. Au troisième playtest, une relance du joueur l'avait laissée à 1,0·10⁸. Avec des valeurs fixes calées sur le joueur prudent, deux problèmes se posent :
+Quand l'acte II retirait des valeurs fixes, l'Empreinte variait d'un facteur neuf à l'entrée de l'acte III selon la façon de jouer : 1,1·10⁶ pour le bot pressé à 10 s, 9,8·10⁶ pour le bot qui relance devant le mur de Capacité, à 10 s. Au troisième playtest, une relance du joueur l'avait laissée à 1,0·10⁸. L'acte II est passé en parts à son tour ([acte-2.md](acte-2.md)) : les bots ouvrent maintenant l'acte III entre 1,19·10⁷ et 1,36·10⁷, mais une relance remonte toujours l'Empreinte. Avec des valeurs fixes calées sur le joueur prudent, deux problèmes se posent :
 
 - le joueur qui a relancé ne perdrait aucun chiffre pendant tout l'acte (I1) ;
 - le joueur rapide passerait sous zéro.
@@ -81,19 +81,19 @@ Mesures faites avec `node tools/simulate.js <profil> <réaction>`. Les écarts s
 
 | Joueur | Réaction | Durée de l'acte III | Écarts entre chiffres | Pénuries | Réembauchés | Chantiers à bras | Relances du Conseil dans l'acte | Empreinte à la fin |
 |---|---|---|---|---|---|---|---|---|
-| Prudent : mesures d'abord, aucun isolement, aucune pénurie, Consentement au-dessus de 25 | 10 s | 27 min 02 | 2 min 13, 5 min 57, 11 min 35 | 0 | 0 | 0 | 0 | 8 710 |
-| Prudent | 30 s | 28 min | 1 min 23, 7 min 15, 11 min 15 | 0 | 0 | 0 | 0 | 8 569 |
-| Prudent | 45 s | 27 min 33 | 2 min 15, 14 min 47, 8 min 45 | 0 | 0 | 0 | 0 | 29 117 |
-| Pressé : la plus grosse part d'abord, sans rien regarder | 10 s | 32 min 30 | 2 min 10, 6 min 35, 8 min 55 | 1 111 personnes | 7 600 | 4 | 3 | 8 996 |
-| Pressé | 30 s | 33 min 45 | 3 min 59, 8 min 45, 8 min 45 | 1 501 personnes | 6 400 | 4 | 3 | 11 594 |
-| Pressé | 45 s | 35 min 40 | 2 min 04, 9 min 16, 10 min 15 | 1 537 personnes | 5 500 | 5 | 3 | 11 587 |
-| Vite (comme le prudent à l'acte III) | 10 s | 37 min 37 | 2 min 26, 11 min 10, 14 min 19 | 0 | 0 | 0 | 0 | 24 952 |
+| Prudent : mesures d'abord, aucun isolement, aucune pénurie, Consentement au-dessus de 25 | 10 s | 26 min 55 | 11 min 28, 11 min 35 | 0 | 0 | 0 | 0 | 71 208 |
+| Prudent | 30 s | 27 min 49 | 13 min 45, 11 min 15 | 0 | 0 | 0 | 0 | 71 680 |
+| Prudent | 45 s | 27 min 34 | 13 min 31, 9 min 45 | 0 | 0 | 0 | 0 | 72 919 |
+| Pressé : la plus grosse part d'abord, sans rien regarder | 10 s | 32 min 20 | 15 min 45, 7 min 25 | 1 545 personnes | 8 600 | 4 | 3 | 96 166 |
+| Pressé | 30 s | 34 min | 16 min 15, 7 min 45 | 1 501 personnes | 6 400 | 4 | 3 | 97 737 |
+| Pressé | 45 s | 35 min 18 | 16 min 46, 8 min 45 | 1 820 personnes | 7 000 | 5 | 2 | 92 553 |
+| Vite (comme le prudent à l'acte III) | 10 s | 27 min | 17 min 06, 11 min 35 | 0 | 0 | 0 | 0 | 70 534 |
 
-Mesures faites avec le mur de Capacité de l'acte II ([acte-2.md](acte-2.md)), les décisions des bots et le bot corrigé ([decisions.md](decisions.md)), après le réglage du quatrième playtest (voir plus bas) et la hausse de 10 % de l'Empreinte de l'acte II ([acte-2.md](acte-2.md)). Les bots rapides perdent depuis leur troisième chiffre une à quatre minutes après le deuxième, à la dernière fermeture de l'acte II, d'où les premiers écarts très courts : leur dernière fermeture bute sur le plafond de 95 %.
+Mesures faites avec le mur de Capacité de l'acte II et l'acte II en parts ([acte-2.md](acte-2.md)), les décisions des bots et le bot corrigé ([decisions.md](decisions.md)), après le réglage du quatrième playtest (voir plus bas). Le premier écart part du deuxième chiffre, perdu à l'acte II. Chaque bot perd deux chiffres dans l'acte, et le troisième à la fermeture qui le clôt : il est compté avec l'acte IV ([acte-4.md](acte-4.md)).
 
 Les bots remplissent toutes les places de formation d'un coup, comme le bouton.
 
-Le §9 prévoit pour l'acte III 55 minutes, trois chiffres perdus, une Empreinte qui finit à 6·10⁴ et 55 % de Terre rendue. Au simulateur, l'acte dure de 27 à 38 minutes. Le premier playtest l'a joué en 26 minutes, le deuxième en 36 : un humain qui garde ses places de formation pleines va plus vite que les bots, qui ménagent davantage le Consentement. Le joueur prudent à 10 s y perd trois chiffres et finit à 8,7·10³ ; celui qui arrive avec plus d'Empreinte en perd deux ou trois. La Terre rendue atteint 40 à 50 % à la fin de l'acte selon les profils, puis continue de monter.
+Le §9 prévoit pour l'acte III 55 minutes, trois chiffres perdus, une Empreinte qui finit à 6·10⁴ et 55 % de Terre rendue. Au simulateur, l'acte dure de 27 à 35 minutes. Le premier playtest l'a joué en 26 minutes, le deuxième en 36 : un humain qui garde ses places de formation pleines va plus vite que les bots, qui ménagent davantage le Consentement. Tous les bots y perdent trois chiffres, le dernier à la fermeture qui clôt l'acte, et finissent entre 7,1·10⁴ et 9,8·10⁴. La Terre rendue atteint 31 à 49 % à la fin de l'acte selon les profils, puis continue de monter.
 
 ## Premier playtest
 
@@ -144,11 +144,11 @@ Joué à partir du raccourci de l'acte II, jusqu'à Poursuivre ([#8](https://git
 
 ## Points à trancher
 
-1. **L'Empreinte en parts**, plutôt qu'en valeurs fixes comme aux actes I et II. C'est le choix le plus structurant de l'acte. **Tranché** avec l'acte IV ([#16](https://github.com/DavidGiangiacomo/decroissance/issues/16)) : les parts valent aussi pour lui. Reste à savoir s'il faut y passer l'acte II ([acte-2.md](acte-2.md)).
-2. **La relance réembauche tout le monde.** C'est fort : sans décision, une relance du Conseil coûte 2 800 Mains futures au bot prudent à 10 s. Avec leurs décisions, les prudents n'en ont plus, mais le pressé en a trois à l'acte III, et 7 600 réembauchés. Une variante : elle n'en réembaucherait qu'une partie.
-3. **Le Consentement, d'un playtest à l'autre.** Avec leurs décisions, les bots prudents descendent à 22–24 % à l'acte III, sans relance du Conseil. Les pressés l'ouvrent vers 41 %, puis Tout publier et le retour de bâton de la Réquisition font relancer le Conseil trois fois. Au premier playtest, le Consentement est resté entre 26 et 38 % pendant tout l'acte III, sans relance. Au deuxième, il est tombé de 58 à 16 % à l'acte II, et l'acte III s'est ouvert à 21 %. Au quatrième, il n'est jamais descendu sous 44 %, d'où le réglage des formations (voir plus haut). Le prochain playtest dira si l'acte III se joue maintenant près du seuil.
+1. **L'Empreinte en parts**, plutôt qu'en valeurs fixes comme aux actes I et II. C'est le choix le plus structurant de l'acte. **Tranché** avec l'acte IV ([#16](https://github.com/DavidGiangiacomo/decroissance/issues/16)) : les parts valent aussi pour lui. L'acte II y est passé à son tour ([#31](https://github.com/DavidGiangiacomo/decroissance/issues/31), [acte-2.md](acte-2.md)) ; seul l'acte I garde des valeurs fixes.
+2. **La relance réembauche tout le monde.** C'est fort : sans décision, une relance du Conseil coûte 2 800 Mains futures au bot prudent à 10 s. Avec leurs décisions, les prudents n'en ont plus, mais le pressé en a deux ou trois à l'acte III, et 6 400 à 8 600 réembauchés. Une variante : elle n'en réembaucherait qu'une partie.
+3. **Le Consentement, d'un playtest à l'autre.** Avec leurs décisions, les bots prudents descendent à 22–24 % à l'acte III, sans relance du Conseil. Les pressés l'ouvrent vers 41 %, puis Tout publier et le retour de bâton de la Réquisition font relancer le Conseil deux ou trois fois. Au premier playtest, le Consentement est resté entre 26 et 38 % pendant tout l'acte III, sans relance. Au deuxième, il est tombé de 58 à 16 % à l'acte II, et l'acte III s'est ouvert à 21 %. Au quatrième, il n'est jamais descendu sous 44 %, d'où le réglage des formations (voir plus haut). Le prochain playtest dira si l'acte III se joue maintenant près du seuil.
 4. **La pénurie est rude**, à 15 personnes par point et par minute : fermer les céréales et les élevages ensemble, sans les ceintures, coûte environ 1 700 personnes.
-5. **Les joueurs très lents** tiennent le plafond d'I1 à l'acte III depuis la correction du bot ([decisions.md](decisions.md)) : 14 min 47 au plus pour le prudent à 45 s, 10 min 15 pour le pressé. Le pressé à 45 s passe encore 26 min 39 sans chiffre perdu, mais à l'entrée de l'acte IV ([acte-4.md](acte-4.md)).
+5. **Les joueurs très lents** tiennent le plafond d'I1 à l'acte III depuis la correction du bot ([decisions.md](decisions.md)) : 13 min 45 au plus pour le prudent, 16 min 46 pour le pressé à 45 s, 17 min 06 pour le rapide. Le trou de 26 min 39 du pressé à 45 s, à l'entrée de l'acte IV, a disparu avec l'acte II en parts ([acte-4.md](acte-4.md)).
 6. **Le son** est synthétisé en trois couches nouvelles, entendues au premier playtest. Il reste à les affiner ([#22](https://github.com/DavidGiangiacomo/decroissance/issues/22)).
 7. **Hors de cet acte :**
    - les recettes fiscales du §6 ne sont pas modélisées, seuls les emplois apparaissent, sous la forme des gens par site d'origine ;
