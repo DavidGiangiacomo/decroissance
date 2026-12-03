@@ -61,7 +61,7 @@ function simuler({ profil = 'prudent', reaction = 0, dosage = 'reduite', suivi =
     if (profil !== 'pressé') {
       for (const d of restants.filter(d => d.mesure)) if (E.canEngage(s, d.id).ok) return { id: d.id };
     }
-    for (const d of restants.filter(d => !d.mesure).sort((a, b) => b.E - a.E)) {
+    for (const d of restants.filter(d => !d.mesure).sort((a, b) => E.retrait(s, b) - E.retrait(s, a))) {
       const opts = profil === 'vite' && d.rapide ? { vite: true } : undefined;
       const c = E.canEngage(s, d.id, opts);
       if (!c.ok) continue;
@@ -154,7 +154,7 @@ function simuler({ profil = 'prudent', reaction = 0, dosage = 'reduite', suivi =
     // d'une minute, il relance (§8 : « relancer pour financer trois chantiers difficiles est un bon calcul »).
     if (profil === 'relance-mur' && s.t >= prochainAction && s.acte <= 2 && E.peutRelancer(s) && !(s.acte === 1 ? choixActe1() : choixActe2())) {
       const ordre = s.acte === 1 ? ordre1 : D.sites.filter(d => E.acteDe(d) === 2 && s.sites[d.id].state === 'actif')
-        .sort((a, b) => (b.mesure ? 1e12 : b.E) - (a.mesure ? 1e12 : a.E)).map(d => d.id);
+        .sort((a, b) => (b.mesure ? Infinity : E.retrait(s, b)) - (a.mesure ? Infinity : E.retrait(s, a))).map(d => d.id);
       for (const id of ordre) {
         const c = E.canEngage(s, id);
         if (s.sites[id].state !== 'actif' || c.ok || c.raisons.length !== 1 || !/Capacité/.test(c.raisons[0])) continue;

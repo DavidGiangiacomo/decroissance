@@ -262,8 +262,12 @@
   }
 
   // --- acte III : les gens, la desserte, les vivres ---
-  // Empreinte qu'un site retire en fermant : fixe aux actes I et II ; à l'acte III, une part de ce qui reste.
+  // Empreinte qu'un site retire en fermant : fixe à l'acte I ; ensuite, une part de ce qui reste.
   const retrait = (s, d) => (d.part ? s.E * d.part : d.E);
+  // Une coupure arrête un site sans le démanteler : elle retire COUPURE_SITE_E de ce qu'il retirerait. Ses restes,
+  // démantelés plus tard, retirent le reste : coupure et restes font ensemble la part entière, ou la valeur fixe.
+  const retraitCoupe = (s, d) => (d.part ? s.E * d.part * D.COUPURE_SITE_E : d.E * D.COUPURE_SITE_E);
+  const retraitRestes = (s, d) => (d.part ? s.E * (1 - (1 - d.part) / (1 - d.part * D.COUPURE_SITE_E)) : d.E * (1 - D.COUPURE_SITE_E));
   // Retire de l'Empreinte, sans jamais plus de RETRAIT_MAX de ce qui reste, ni sous le plancher ; renvoie ce qui a été retiré.
   function retirer(s, e) {
     const reste = s.E - s.plancher;   // ce qui dépasse du plancher
@@ -614,13 +618,13 @@
     const p = prixReseau(s, prixCoupure(id)), coTexte = p.co > 0 ? ` Consentement −${fmt(p.co)}.` : '';
     if (d) {   // industrie ou commerce : arrêt brutal, comme une coupure de l'acte I
       s.sites[id].state = 'coupe';
-      retirer(s, d.E * D.COUPURE_SITE_E);
+      const r = retirer(s, retraitCoupe(s, d));
       s.X += p.casse;
       if (p.co) bougerCo(s, 'coupures', -p.co);
       log(s, `DÉLESTAGE — ${d.nom} à l'arrêt brutal. ${fmt(p.casse)} personnes sans reclassement.${coTexte}`, 'casse');
       trace(s, 'delestage', { id, casse: p.casse });
       marquerCoupure(s);
-      return [{ type: 'delestage', id, casse: p.casse }];
+      return [{ type: 'delestage', id, casse: p.casse, E: r }];
     }
     const n = noeuds[id];
     s.noeuds[id] = 'deleste';
@@ -774,12 +778,12 @@
     } else {
       const d = defs[dep], st = s.sites[dep];
       st.state = 'coupe';
-      retirer(s, d.E * D.COUPURE_SITE_E);
+      const r = retirer(s, retraitCoupe(s, d));
       s.X += d.deplaces;
       bougerCo(s, 'coupures', -D.COUPURE_SITE_CO);
       log(s, `COUPURE — ${d.nom} à l'arrêt brutal. ${d.deplaces} personnes sans reclassement. Consentement −${D.COUPURE_SITE_CO}.`, 'casse');
       trace(s, 'coupure', { id: dep, casse: d.deplaces });
-      ev.push({ type: 'coupure', dep, casse: d.deplaces });
+      ev.push({ type: 'coupure', dep, casse: d.deplaces, E: r });
     }
     marquerCoupure(s);
     return ev;
@@ -793,7 +797,7 @@
     // Les restes d'un site coupé : la coupure en a déjà retiré une part, ses gens sont déjà comptés dans la Casse.
     let E0;
     if (dernierGeste(s, d)) { E0 = Math.max(0, s.E - s.plancher); if (E0 > 0) s.E = s.plancher; }   // le dernier geste : tout ce qui dépasse encore
-    else E0 = retirer(s, st.restes ? d.E * (1 - D.COUPURE_SITE_E) : retrait(s, d));
+    else E0 = retirer(s, st.restes ? retraitRestes(s, d) : retrait(s, d));
     st.Eretire = E0;
     gagnerK(s, d.kBack);
     const mEng = Number.isFinite(st.mEng) ? st.mEng : d.M;

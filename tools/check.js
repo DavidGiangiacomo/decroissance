@@ -88,7 +88,7 @@ function mesurer(partie) {
         if (ev.type === 'ferme' || ev.type === 'garde') ajouter(retire, acteDuSite(ev.id), s.sites[ev.id].Eretire || 0);
         // Un site coupé ou délesté perd une part de son Empreinte sans rien coûter : elle compte dans son acte.
         const coupe = ev.type === 'coupure' ? ev.dep : ev.type === 'delestage' ? ev.id : null;
-        if (coupe && E.defs[coupe]) ajouter(retire, acteDuSite(coupe), E.defs[coupe].E * D.COUPURE_SITE_E);
+        if (coupe && E.defs[coupe]) ajouter(retire, acteDuSite(coupe), ev.E || 0);
       }
     },
   };
