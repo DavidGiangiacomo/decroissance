@@ -4,7 +4,7 @@ Design proposé pour [l'issue #17](https://github.com/DavidGiangiacomo/decroissa
 
 ## L'idée
 
-À l'entrée de l'acte V, tout ce qui pouvait se fermer est fermé, et tout ce qui devait se garder est gardé. L'Empreinte est entre 7 et 1 000, selon la façon de jouer, et la Capacité ne se renouvelle plus. Il reste la terre elle-même : des routes, des dalles, des ruisseaux busés, des clôtures. Le verbe change une dernière fois : on ne ferme plus, on ne garde plus, on rend. Ce que l'acte retire au joueur, selon le §9 : le reste. Ici, ses Mains.
+À l'entrée de l'acte V, tout ce qui pouvait se fermer est fermé, et tout ce qui devait se garder est gardé. L'Empreinte est entre 30 et 100, selon la façon de jouer, et la Capacité ne se renouvelle plus. Il reste la terre elle-même : des routes, des dalles, des ruisseaux busés, des clôtures. Le verbe change une dernière fois : on ne ferme plus, on ne garde plus, on rend. Ce que l'acte retire au joueur, selon le §9 : le reste. Ici, ses Mains.
 
 Les cinq points validés :
 
@@ -18,7 +18,7 @@ Les cinq points validés :
 
 - **Des gestes, pas des chantiers.** Chaque région demande les quatre mêmes gestes : démonter, débitumer, rouvrir, planter. Sept régions, vingt-huit gestes. Un geste se lance d'un clic et ne coûte aucune Capacité.
 - **Un geste à la fois.** Tant qu'un geste est en cours, aucun autre ne se lance. L'ordre est libre.
-- **Chaque geste retire une part de ce qui reste**, de 8 à 15 %, comme les sites des actes III et IV. Le compteur descend par dizaines pour qui arrive à plusieurs centaines, par unités pour les autres. Sous 100, l'Empreinte se lit à la décimale : « 4,8 ».
+- **Chaque geste retire une part de ce qui reste**, de 9 à 17 %, comme les sites des actes II à IV. Le compteur descend par unités. Sous 100, l'Empreinte se lit à la décimale : « 4,8 ».
 - **L'équipe reste sur place.** Un geste prend une équipe de 300 à 900 Mains. À la fin du geste, elle ne revient pas : elle s'installe sur la terre qu'elle a rendue, et sort du jeu, comme les gardiens. Les vingt-huit gestes demandent 15 400 Mains.
 - **Faute de Mains, les habitants.** S'il ne reste pas assez de Mains pour une équipe, les habitants font le geste : deux fois plus long, et 3 points de Consentement, pris au lancement. La carte du geste le dit avant, et prévient si le Consentement passerait sous le seuil du Conseil. Un geste reste donc toujours possible, même sans Mains ni Capacité (R3).
 - **L'arrêt sur le plancher.** Aucun geste ne fait passer l'Empreinte sous le plancher. Quand elle l'atteint, le jeu s'arrête 3 s, le son baisse, et le compteur se fige : « au plancher — il ne descendra plus ». Les gestes qui restent ne rendent plus que de la terre, et leur carte le dit.
@@ -41,12 +41,12 @@ Les cinq points validés :
 
 | Geste | Ce qu'il défait | Part retirée | Équipe | Durée | Terre rendue | Repousse |
 |---|---|---|---|---|---|---|
-| Démonter | les dernières lignes, les clôtures, les glissières, les panneaux | 10 % | 400 | 35 s | 0,4 point | 2 min |
-| Débitumer | les routes, les parkings, les dalles | 15 % | 900 | 45 s | 0,9 point | 4 min |
-| Rouvrir | les ruisseaux busés, les seuils, les berges | 12 % | 600 | 40 s | 0,7 point | 3 min |
-| Planter | des haies, des vergers, des bois | 8 % | 300 | 30 s | 0,6 point | 4 min |
+| Démonter | les dernières lignes, les clôtures, les glissières, les panneaux | 12 % | 400 | 35 s | 0,4 point | 2 min |
+| Débitumer | les routes, les parkings, les dalles | 17 % | 900 | 45 s | 0,9 point | 4 min |
+| Rouvrir | les ruisseaux busés, les seuils, les berges | 14 % | 600 | 40 s | 0,7 point | 3 min |
+| Planter | des haies, des vergers, des bois | 9 % | 300 | 30 s | 0,6 point | 4 min |
 
-Chaque geste existe une fois par région : Valdrance, le bassin de Cherbaix, Méraud, Orvenne, la vallée de la Sère, la plaine de Valdrance, la pointe de Morvel. Les vingt-huit parts réunies laissent 3,5 % de l'Empreinte ; le dernier geste retire le reste, jusqu'au plancher.
+Chaque geste existe une fois par région : Valdrance, le bassin de Cherbaix, Méraud, Orvenne, la vallée de la Sère, la plaine de Valdrance, la pointe de Morvel. Les vingt-huit parts réunies laissent 2 % de l'Empreinte ; le dernier geste retire le reste, jusqu'au plancher.
 
 ## Les arbitrages
 
@@ -69,33 +69,33 @@ Mesures faites avec `node tools/simulate.js <profil> <réaction>`. À l'acte V, 
 
 | Joueur | Réaction | Ouverture | Empreinte | Plancher | Mains | Durée | Chiffres perdus | Écarts | Plancher atteint | Gestes par les habitants | Mains à la fin |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Prudent | 10 s | 1 h 23 | 11,0 | 2,4 | 15 521 | 22 min 01 | 1 | 6 min 20 | 1 h 35 | 0 | 121 |
-| Prudent | 30 s | 1 h 26 | 10,9 | 2,4 | 15 521 | 31 min 01 | 1 | 7 min | 1 h 42 | 0 | 121 |
-| Prudent | 45 s | 1 h 26 | 37,2 | 2,4 | 15 521 | 37 min 46 | 1 | 17 min 20 | 1 h 59 | 0 | 121 |
-| Pressé | 10 s | 1 h 23 | 38,4 | 38,4 | 13 330 | 25 min 30 | 0 | — | dès l'acte IV | 7 | 30 |
-| Pressé | 30 s | 1 h 26 | 19,2 | 19,2 | 12 430 | 32 min 31 | 0 | — | dès l'acte IV | 3 | 30 |
-| Pressé | 45 s | 1 h 28 | 19,2 | 19,2 | 13 330 | 38 min 16 | 0 | — | dès l'acte IV | 0 | 30 |
-| Vite | 10 s | 1 h 29 | 15,4 | 2,4 | 15 521 | 22 min 01 | 1 | 9 min | 1 h 42 | 0 | 121 |
-| Vite | 30 s | 1 h 22 | 16,6 | 2,4 | 15 611 | 31 min 01 | 1 | 12 min | 1 h 42 | 0 | 211 |
-| Vite | 45 s | 1 h 21 | 4,6 | 2,4 | 15 521 | 37 min 46 | 0 | — | 1 h 30 | 0 | 121 |
-| Relance devant le mur | 10 s | 1 h 16 | 72,3 | 9,6 | 15 791 | 22 min 01 | 2 | 9 min 49, 14 min 46 | 1 h 31 | 0 | 391 |
-| Relance devant le mur | 30 s | 1 h 22 | 45,7 | 4,8 | 15 971 | 31 min 01 | 1 | 16 min 25 | 1 h 45 | 0 | 571 |
-| Relance devant le mur | 45 s | 1 h 21 | 20,9 | 4,8 | 15 521 | 37 min 46 | 1 | 16 min 25 | 1 h 41 | 0 | 121 |
-| Prudent, gardes pleines | 10 s | 1 h 23 | 11,0 | 2,4 | 10 221 | 26 min 32 | 1 | 6 min 20 | 1 h 35 | 6 | 221 |
-| Pressé, gardes pleines | 10 s | 1 h 23 | 38,4 | 38,4 | 8 030 | 32 min 20 | 0 | — | dès l'acte IV | 18 | 130 |
+| Prudent | 10 s | 1 h 26 | 67,3 | 2,4 | 15 611 | 22 min 01 | 1 | 12 min 16 | 1 h 45 | 0 | 211 |
+| Prudent | 30 s | 1 h 28 | 68,6 | 2,4 | 15 611 | 31 min 01 | 1 | 17 min 36 | 1 h 56 | 0 | 211 |
+| Prudent | 45 s | 1 h 28 | 69,8 | 2,4 | 15 521 | 37 min 46 | 1 | 21 min 36 | 2 h 03 | 0 | 121 |
+| Pressé | 10 s | 1 h 24 | 100 | 38,4 | 12 330 | 27 min 15 | 1 | 5 min 14 | 1 h 30 | 10 | 230 |
+| Pressé | 30 s | 1 h 28 | 96,8 | 19,2 | 12 430 | 32 min 31 | 0 | — | 1 h 40 | 3 | 30 |
+| Pressé | 45 s | 1 h 30 | 97,7 | 19,2 | 13 930 | 40 min 15 | 0 | — | 1 h 44 | 5 | 30 |
+| Vite | 10 s | 1 h 23 | 32,8 | 2,4 | 15 521 | 22 min 01 | 1 | 8 min 15 | 1 h 39 | 0 | 121 |
+| Vite | 30 s | 1 h 25 | 33,4 | 2,4 | 15 611 | 31 min 01 | 1 | 11 min 55 | 1 h 49 | 0 | 211 |
+| Vite | 45 s | 1 h 23 | 33,7 | 2,4 | 15 521 | 37 min 46 | 1 | 14 min 40 | 1 h 51 | 0 | 121 |
+| Relance devant le mur | 10 s | 1 h 16 | 73,7 | 9,6 | 15 791 | 22 min 01 | 2 | 9 min 49, 12 min 16 | 1 h 29 | 0 | 391 |
+| Relance devant le mur | 30 s | 1 h 22 | 72,9 | 4,8 | 15 971 | 31 min 01 | 1 | 17 min 36 | 1 h 46 | 0 | 571 |
+| Relance devant le mur | 45 s | 1 h 20 | 77,0 | 9,6 | 15 611 | 37 min 46 | 1 | 23 min 01 | 1 h 43 | 0 | 211 |
+| Prudent, gardes pleines | 10 s | 1 h 26 | 67,3 | 2,4 | 10 311 | 26 min 32 | 1 | 12 min 16 | 1 h 47 | 6 | 311 |
+| Pressé, gardes pleines | 10 s | 1 h 24 | 100 | 38,4 | 7 030 | 32 min 26 | 1 | 5 min 14 | 1 h 30 | 20 | 130 |
 
-Mesures faites avec le mur de Capacité de l'acte II ([acte-2.md](acte-2.md)), les décisions des bots et le bot corrigé ([decisions.md](decisions.md)), après le réglage du quatrième playtest ([acte-3.md](acte-3.md)). Le Retour à la terre, à l'acte IV, a pris 30 % des Mains des prudents et des rapides : ils ouvrent l'acte V avec 15 500 Mains environ.
+Mesures faites avec le mur de Capacité de l'acte II et l'acte II en parts ([acte-2.md](acte-2.md)), les décisions des bots et le bot corrigé ([decisions.md](decisions.md)), après le réglage du quatrième playtest ([acte-3.md](acte-3.md)). Depuis que l'acte II est en parts ([#31](https://github.com/DavidGiangiacomo/decroissance/issues/31)), les bots ouvrent l'acte V entre 30 et 100, au lieu de 5 à 70, et chaque geste retire un ou deux points de plus pour que le compteur descende encore jusqu'au plancher. Le Retour à la terre, à l'acte IV, a pris 30 % des Mains des prudents et des rapides : ils ouvrent l'acte V avec 15 500 Mains environ.
 
-- L'acte dure 22 à 26 min à 10 s de réaction, 31 à 33 min à 30 s, 38 min à 45 s. Le §9 en prévoit 35.
-- Aucun écart ne dépasse 18 min, à toutes les réactions.
-- Tous finissent sur leur plancher, le pressé aux gardes pleines compris : ses dix-huit gestes faits par les habitants ne lui valent pas de relance du Conseil.
-- Les actes I à V se jouent en 1 h 45 pour le bot prudent à 10 s ; le §9 en prévoit 3 h 25. La Terre rendue est à 98 % à la fin de l'acte, à 100 % quatre minutes plus tard.
+- L'acte dure 22 à 27 min à 10 s de réaction (32 min pour le pressé aux gardes pleines), 31 à 33 min à 30 s, 38 à 40 min à 45 s. Le §9 en prévoit 35.
+- Aucun écart ne dépasse 23 min 01, celui du bot qui relance devant le mur à 45 s : I1 tient, à toutes les réactions.
+- Tous finissent sur leur plancher. Le pressé aux gardes pleines fait vingt gestes par les habitants : ils lui valent une relance du Conseil en fin d'acte, qui double son plancher à 76,8.
+- Les actes I à V se jouent en 1 h 48 pour le bot prudent à 10 s ; le §9 en prévoit 3 h 25. La Terre rendue est à 98 % à la fin de l'acte, à 100 % quatre minutes plus tard.
 - `node tools/check.js` passe : le coût d'un point d'Empreinte monte encore (I3), et la Terre rendue reste à moins de 20 % d'une droite pour les treize parties qui démantèlent (I5).
 
 ## Points ouverts
 
-1. **Le dernier tiers de l'acte se joue compteur figé.** La plupart des joueurs atteignent le plancher avant la fin : il leur reste de 4 à 38 min de gestes qui ne rendent que de la terre. C'est voulu, mais un playtest dira si ces gestes sont encore faits, et pourquoi. Le cinquième playtest ne tranche pas : le testeur a laissé le jeu ouvert sans être devant l'écran juste après le plancher, puis a fini les quatorze gestes restants, douze par les habitants. Le Retour à la terre, les gardes pleines et le réseau national fait à bras ne lui avaient laissé que 1 391 Mains.
-2. **Les Mains ne manquent presque jamais aux prudents.** Avec des gardes réduites, ils ont de quoi faire les vingt-huit gestes, même après le Retour à la terre, mais il ne leur en reste que 121 à 571 à la fin : plus assez pour renforcer une garde ([fins.md](fins.md)). Les pressés en laissent jusqu'à 7 aux habitants. Le repli sur les habitants ne mord qu'avec des gardes pleines.
+1. **La fin de l'acte se joue compteur figé.** Tous les joueurs atteignent le plancher avant la fin : il reste aux prudents 3 à 4 min de gestes qui ne rendent que de la terre, 6 à 15 min aux rapides et à ceux qui relancent devant le mur, 21 à 27 min aux pressés, dont le plancher est haut. Avant l'acte II en parts, c'était de 4 à 38 min. C'est voulu, mais un playtest dira si ces gestes sont encore faits, et pourquoi. Le cinquième playtest ne tranche pas : le testeur a laissé le jeu ouvert sans être devant l'écran juste après le plancher, puis a fini les quatorze gestes restants, douze par les habitants. Le Retour à la terre, les gardes pleines et le réseau national fait à bras ne lui avaient laissé que 1 391 Mains.
+2. **Les Mains ne manquent presque jamais aux prudents.** Avec des gardes réduites, ils ont de quoi faire les vingt-huit gestes, même après le Retour à la terre, mais il ne leur en reste que 121 à 571 à la fin : plus assez pour renforcer une garde ([fins.md](fins.md)). Les pressés en laissent jusqu'à 10 aux habitants. Le repli sur les habitants ne mord qu'avec des gardes pleines.
 3. **Une relance après le dernier geste ne laisse plus l'Empreinte au-dessus du plancher.** Réglé avec les fins : quand tout est rendu, ce qu'une relance ajoute reste, et le plancher monte jusqu'à l'Empreinte ([fins.md](fins.md)).
 4. **Les gestes sont les mêmes partout.** Rien ne distingue Méraud de Morvel. Des lieux nommés viendront avec la carte complète ([#21](https://github.com/DavidGiangiacomo/decroissance/issues/21)) et les textes ([#23](https://github.com/DavidGiangiacomo/decroissance/issues/23)).
 5. **Le son** n'a qu'un bruit nouveau, à affiner avec le reste ([#22](https://github.com/DavidGiangiacomo/decroissance/issues/22)).

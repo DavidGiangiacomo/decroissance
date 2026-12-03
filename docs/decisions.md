@@ -106,14 +106,14 @@ Réquisition et Volontariat ajoutent des Mains une seule fois, sur le stock. Ce 
 - le pressé prend le Marché, l'Amnistie, la Réquisition, Tout publier et le Rewilding ;
 - le prudent attend, pour décider, d'avoir la marge de Consentement que la décision coûte.
 
-`DECISIONS=aucune` rejoue la même partie sans décision. Les mesures ci-dessous sont faites avec le mur de Capacité de l'acte II ([acte-2.md](acte-2.md)).
+`DECISIONS=aucune` rejoue la même partie sans décision. Les mesures ci-dessous sont faites avec le mur de Capacité de l'acte II et l'acte II en parts ([acte-2.md](acte-2.md)).
 
 | Joueur | Réaction | Sans décision : fin, relances du Conseil, Casse | Avec ses décisions : fin, relances du Conseil, Casse | Consentement des décisions | Consentement de la terre | Plancher |
 |---|---|---|---|---|---|---|
-| Prudent | 10 s | 1 h 48, 1, 0 | 1 h 45, 0, 0 | 0 | +28,8 | 2,4 |
-| Prudent | 30 s | 1 h 58, 1, 0 | 1 h 57, 0, 0 | 0 | +29,1 | 2,4 |
-| Pressé | 10 s | 1 h 47, 4, 4 917 | 1 h 48, 4, 6 211 | −40 | — | 38,4 |
-| Pressé | 30 s | 2 h 00, 4, 4 917 | 1 h 59, 3, 6 601 | −40 | — | 19,2 |
+| Prudent | 10 s | 1 h 49, 1, 0 | 1 h 48, 0, 0 | 0 | +29,0 | 2,4 |
+| Prudent | 30 s | 2 h 01, 1, 0 | 1 h 59, 0, 0 | 0 | +29,1 | 2,4 |
+| Pressé | 10 s | 1 h 47, 4, 4 917 | 1 h 52, 4, 6 645 | −40 | — | 38,4 |
+| Pressé | 30 s | 2 h 00, 4, 4 917 | 2 h 00, 3, 6 601 | −40 | — | 19,2 |
 
 La Casse est celle de la clôture, sans les gardes réduites.
 
@@ -131,8 +131,8 @@ Décision par décision, prise seule par le bot à 10 s :
   - Tout publier fait tomber le Consentement à 6 % à l'acte III.
 
 Les décisions se répondent d'un acte à l'autre :
-- **Le Retour à la terre prend les Mains du renfort.** Les bots prudents finissent avec 121 Mains : aucune garde réduite ne peut plus devenir pleine, et l'épilogue leur compte 2 100 personnes. Sans décision, le prudent à 10 s pouvait encore renforcer les combustibles, et n'en payait que 900.
-- **Le Marché fait la Casse du pressé :** 6 211 personnes à la clôture, contre 4 917 sans décision.
+- **Le Retour à la terre prend les Mains du renfort.** Les bots prudents finissent avec 121 à 211 Mains : aucune garde réduite ne peut plus devenir pleine, et l'épilogue leur compte 2 100 personnes. Sans décision, le prudent à 10 s pouvait encore renforcer les combustibles, et n'en payait que 900.
+- **Le Marché fait la Casse du pressé :** 6 645 personnes à la clôture, contre 4 917 sans décision.
 
 ## Vérification
 
@@ -142,7 +142,7 @@ Les décisions se répondent d'un acte à l'autre :
   - le retour de bâton, le scandale et l'avance au-delà du plafond ;
   - la sauvegarde ;
   - le rapport et l'inventaire.
-- `node tools/check.js` mesure I2 par ressource, et fait jouer ses quatorze parties avec les décisions des bots. Deux écarts connus restent sur I1, de moins de 2 min : le pressé à 30 s (25 min 45) et à 45 s (26 min 39), au passage de l'acte III à l'acte IV. Celui qui relance une fois, à 45 s, qui dépassait aussi, n'est plus joué par la vérification : depuis #9, celui qui relance devant le mur de Capacité le remplace ([acte-2.md](acte-2.md)).
+- `node tools/check.js` mesure I2 par ressource, et fait jouer ses quatorze parties avec les décisions des bots. Elle n'a plus d'écart connu sur I1 : ceux du pressé à 30 et 45 s, au passage de l'acte III à l'acte IV, ont disparu avec l'acte II en parts ([acte-2.md](acte-2.md)). Celui qui relance une fois, à 45 s, qui dépassait aussi, n'est plus joué par la vérification : depuis #9, celui qui relance devant le mur de Capacité le remplace.
 
 ## Points ouverts
 

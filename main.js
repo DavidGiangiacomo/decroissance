@@ -327,7 +327,7 @@
       cm.className = 'cm' + (st.state === 'actif' && s.M < coutM ? ' manque' : '');
       if (st.state === 'actif') cm.textContent = coutM;
       const ret = c.querySelector('.retrait'), iso = c.querySelector('.isole-note'), ab = c.querySelector('.abras-note');
-      if (ret) ret.textContent = st.state === 'eteint' ? (Number.isFinite(st.Eretire) ? `retiré : −${E.fmt(st.Eretire)}` : '') : `≈ −${E.fmt(E.retrait(s, d))} aujourd'hui`;
+      if (ret) ret.textContent = st.state === 'eteint' ? (Number.isFinite(st.Eretire) ? `retiré : −${E.fmt(st.Eretire)}` : '') : `≈ −${E.fmt(E.retraitPrevu(s, d))} aujourd'hui${st.state === 'coupe' || (st.state === 'chantier' && st.restes) ? ', ses restes' : ''}`;
       if (iso) iso.hidden = !(st.state === 'actif' && can.isole);
       if (ab) ab.hidden = !(st.state === 'actif' && can.aBras);
       if (st.state === 'actif' || (st.state === 'coupe' && !d.mesure)) {
