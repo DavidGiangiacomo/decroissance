@@ -37,7 +37,7 @@
 
   <main class="corps">
     <section class="carte-zone">
-      <svg id="carte" viewBox="0 0 600 520" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Carte de l'Ostrane">
+      <svg id="carte" viewBox="0 0 600 520" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Carte de l'Ostrane">
         <defs>
           <pattern id="hachures" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
             <line x1="0" y1="0" x2="0" y2="6" stroke="#4a4235" stroke-width="1.2"/>
@@ -74,6 +74,7 @@
         <g id="liens"></g>
         <g id="sites"></g>
       </svg>
+      <div id="legende-son" class="legende-son" hidden aria-live="polite"></div>
       <div class="legende">
         <span><i class="pastille actif"></i> actif</span>
         <span><i class="pastille chantier"></i> en chantier</span>
@@ -250,6 +251,7 @@
       <footer class="pied">
         <span id="horloge" class="muted">0 s</span>
         <button id="btn-son" class="lien">son : oui</button>
+        <button id="btn-sous-titres" class="lien">sous-titres : non</button>
         <button id="btn-reset" class="lien">recommencer</button>
         <button id="btn-rapport" class="lien">rapport</button>
         <button id="btn-inventaire" class="lien" hidden>l'inventaire</button>

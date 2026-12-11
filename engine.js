@@ -81,6 +81,7 @@
       savedAt: Date.now(),
       started: false,
       son: true,
+      sousTitres: false,    // les sous-titres du son (#24), désactivés par défaut
       debut: Date.now(),    // début réel de la partie (null : inconnu, partie antérieure au rapport)
       chrono: [],           // chronologie complète des actions et jalons, sans limite (rapport, épilogue)
       coMin: 100,           // Consentement le plus bas atteint

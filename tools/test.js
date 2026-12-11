@@ -42,6 +42,14 @@ test('un site retiré depuis la sauvegarde est ignoré', () => {
   assert.doesNotThrow(() => E.T(s));
 });
 
+test('le réglage des sous-titres du son se sauvegarde, et une sauvegarde plus ancienne les laisse désactivés (#24)', () => {
+  assert.strictEqual(E.create().sousTitres, false);
+  assert.strictEqual(E.migrer(allerRetour(Object.assign(E.create(), { sousTitres: true }))).sousTitres, true);
+  const ancienne = allerRetour(E.create());
+  delete ancienne.sousTitres;
+  assert.strictEqual(E.migrer(ancienne).sousTitres, false);
+});
+
 test('une sauvegarde illisible renvoie null', () => {
   const bonne = allerRetour(E.create());
   for (const mauvaise of [null, 'texte', {}, { ...bonne, v: 2 }, { ...bonne, E: null }, { ...bonne, sites: null }]) {

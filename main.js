@@ -113,8 +113,11 @@
       // Une charge de l'acte IV porte un repère à part, avec la durée de sa garde.
       const disque = d.garde ? '<path class="disque" d="M10,0 L5,8.7 L-5,8.7 L-10,0 L-5,-8.7 L5,-8.7 Z"/>' : '<circle class="disque" r="9"/>';
       const duree = d.garde ? `<text class="duree" y="35" text-anchor="middle">${E.fmt(d.ans)} ans</text>` : '';
-      g.innerHTML = `<circle class="halo" r="16"/><circle class="vegetal" r="0"/>${disque}<path class="arc" d=""/><text class="etiquette" y="24" text-anchor="middle">${d.court || d.nom}</text>${duree}<title>${d.nom}</title>`;
+      g.innerHTML = `<circle class="halo" r="16"/><circle class="vegetal" r="0"/>${disque}<path class="arc" d=""/><circle class="focus" r="19"/><text class="etiquette" y="24" text-anchor="middle">${d.court || d.nom}</text>${duree}<title>${d.nom}</title>`;
+      // Au clavier (#24) : chaque site est un bouton, que Tab atteint et qu'Entrée ou Espace sélectionnent, comme un clic.
+      g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button'); g.setAttribute('aria-pressed', 'false');
       g.addEventListener('click', () => selectionner(d.id));
+      g.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); selectionner(d.id); } });
       el['site-' + d.id] = g;
     }
   }
@@ -134,6 +137,27 @@
     return m;
   }
 
+  // Ce qu'un lecteur d'écran dit d'un site de la carte (#24) : son nom, puis son état, en mots sans accord.
+  function etatLu(d, st, o) {
+    if (st.state === 'chantier') {
+      const p = `${Math.round(st.progress * 100)} %`;
+      if (d.garde) return o.attend ? 'garde demandée, en attente d\'une place de formation' : `gardiens en formation, ${p}`;
+      return `${st.vite ? 'démolition rapide' : st.restes ? 'restes en chantier' : d.sol ? 'dépollution en cours' : 'en chantier'}, ${p}`;
+    }
+    if (st.state === 'coupe') return 'coupure : à l\'arrêt, restes à démanteler';
+    if (st.state === 'eteint') {
+      if (d.garde) return 'sous garde';
+      if (st.pollue) return 'démolition rapide : sol pollué';
+      return `${d.sol ? 'dépollution achevée' : 'démantèlement achevé'}${d.regen > 0 ? `, terre rendue ${Math.round(st.regen * 100)} %` : ''}`;
+    }
+    if (st.state === 'fait') return 'fait';
+    const morceaux = [d.garde ? 'fuite en cours, à garder' : d.sol ? 'sol pollué, à dépolluer' : 'en activité'];
+    if (o.sansApport) morceaux.push(`à l'arrêt, faute de ${d.besoin.quoi}`);
+    if (o.isole) morceaux.push('isolé : tout se fait à bras');
+    if (o.menace) morceaux.push('menacé par le chantier sélectionné');
+    return morceaux.join(', ');
+  }
+
   function rendreCarte() {
     // En mode Croissance, la carte se rejoue à l'envers : les actes s'ouvrent avec les paliers.
     const mode = s.croissanceDepuis >= 0;
@@ -146,6 +170,10 @@
       const attend = d.garde && st.state === 'chantier' && st.attentePlace;
       g.setAttribute('class', `site ${st.state}${d.garde ? ' garde' : ''}${d.sol ? ' sol' : ''}${attend ? ' attend' : ''}${st.pollue ? ' pollue' : ''}${sansApport ? ' sans-apport' : ''}${isole ? ' isole' : ''}` +
         `${menace.has(d.id) ? ' menace' : ''}${selection === d.id ? ' selection' : ''}${E.acteDe(d) > s.acte && !(mode && E.tierOuvert(s, d)) ? ' futur' : ''}`);
+      const lu = `${d.nom}, ${etatLu(d, st, { sansApport, isole, attend, menace: menace.has(d.id) })}`;
+      if (g.getAttribute('aria-label') !== lu) g.setAttribute('aria-label', lu);
+      const presse = String(selection === d.id);
+      if (g.getAttribute('aria-pressed') !== presse) g.setAttribute('aria-pressed', presse);
       g.querySelector('.halo').setAttribute('r', mode ? (16 + 2 * Math.sqrt(E.niveauDe(s, d))).toFixed(1) : 16);   // un site agrandi rayonne plus loin
       g.querySelector('.arc').setAttribute('d', st.state === 'chantier' && !attend ? arcPath(st.progress) : '');
       const v = g.querySelector('.vegetal');
@@ -260,6 +288,7 @@
       c.querySelector('.engager').addEventListener('click', (ev) => { ev.stopPropagation(); engager(d.id); });
       if (d.rapide) c.querySelector('.vite').addEventListener('click', (ev) => { ev.stopPropagation(); engager(d.id, { vite: true }); });
       c.addEventListener('click', () => selectionner(d.id));
+      c.addEventListener('focusin', () => choisir(d.id));   // au clavier, la carte qui a le focus montre son site (#24)
       box.appendChild(c); el['ch-' + d.id] = c;
     }
   }
@@ -399,6 +428,7 @@
       c.querySelector('.reduite').addEventListener('click', (ev) => { ev.stopPropagation(); engager(d.id, { dosage: 'reduite' }); });
       c.querySelector('.pleine').addEventListener('click', (ev) => { ev.stopPropagation(); engager(d.id, { dosage: 'pleine' }); });
       c.addEventListener('click', () => selectionner(d.id));
+      c.addEventListener('focusin', () => choisir(d.id));
       box.appendChild(c); el['garde-' + d.id] = c;
     }
   }
@@ -611,6 +641,7 @@
   }
 
   function selectionner(id) { selection = selection === id ? null : id; rendreCarte(); rendreChantiers(); }
+  function choisir(id) { if (selection !== id) selectionner(id); }   // sélectionne sans jamais désélectionner
 
   function rendreJournal() {
     const ol = $('journal'); ol.innerHTML = '';
@@ -779,6 +810,55 @@
   function majSon(fade) {
     if (s && s.croissanceDepuis < 0 && E.relanceActive(s)) son.tempo(TEMPO_RELANCE);
     const n = niveauxSon(); const j = JSON.stringify(n); if (j !== dernierNiv || fade != null) { dernierNiv = j; son.applique(n, fade); }
+    sousTitrer(n);
+  }
+
+  // ---------- sous-titres du son (#24) ----------
+  // Le son est la vraie barre de progression (§12). Pour qui ne l'entend pas, une ligne sous le compteur dit quand une
+  // couche arrive ou s'en va. Désactivés par défaut : à qui entend, ils annonceraient ce que le son doit faire remarquer.
+  // Les bruits ponctuels (coupure, région éteinte, chiffre perdu) ne sont pas sous-titrés : un message ou l'écran les dit.
+  const SOUS_TITRES = {   // [arrive, s'en va]
+    trafic: ['la rumeur du trafic', 'le trafic s\'est tu'], turbines: ['les turbines tournent', 'les turbines se sont arrêtées'],
+    reseau: ['le réseau bourdonne', 'le bourdonnement du réseau s\'arrête'], fret: ['des camions, une corne de navire au loin', 'le fret s\'est tu'],
+    poste: ['le poste de la Sère bourdonne, plus grave', 'le poste de la Sère s\'est tu'],
+    vent: ['le vent se lève', 'le vent tombe'], oiseaux: ['des oiseaux', 'les oiseaux se taisent'], eau: ['la rivière arrive', 'la rivière s\'éloigne'],
+    insectes: ['des grillons', 'les grillons se taisent'], voix: ['des voix, au loin', 'les voix se taisent'], pluie: ['il pleut', 'la pluie s\'éloigne'],
+  };
+  const INDUSTRIE = ['trafic', 'turbines', 'reseau', 'fret', 'poste'];
+  const NOMS_COUCHES = { vent: 'le vent', oiseaux: 'les oiseaux', eau: 'la rivière', insectes: 'les grillons', voix: 'les voix', pluie: 'la pluie' };
+  const liste = (noms) => (noms.length > 1 ? `${noms.slice(0, -1).join(', ')} et ${noms[noms.length - 1]}` : noms[0]);
+  let nivDits = null, finLegende = null;   // les niveaux déjà sous-titrés ; null : le prochain état sert de départ
+  function sousTitrer(n) {
+    const avant = nivDits; nivDits = n;
+    if (!avant) return;                                         // l'état de départ ne se sous-titre pas
+    if (s.issue === 'croissance') { montrerLegende(''); return; }   // l'écran figé : sans un mot (§11)
+    const sens = (k) => ((avant[k] || 0) > 0) === ((n[k] || 0) > 0) ? 0 : (n[k] > 0 ? 1 : -1);
+    const morceaux = [];
+    // Quand l'industrie revient ou se tait d'un bloc (une relance, le mode Croissance), une seule ligne pour elle.
+    for (const dir of [1, -1]) {
+      const ind = INDUSTRIE.filter(k => sens(k) === dir);
+      if (ind.length >= 2) morceaux.push(dir > 0 ? 'l\'industrie revient' : 'l\'industrie se tait');
+      else if (ind.length) morceaux.push(SOUS_TITRES[ind[0]][dir > 0 ? 0 : 1]);
+    }
+    // La nature aussi : plusieurs couches qui se taisent ou reviennent ensemble tiennent en une phrase.
+    for (const dir of [1, -1]) {
+      const nat = Object.keys(SOUS_TITRES).filter(k => !INDUSTRIE.includes(k) && sens(k) === dir);
+      if (nat.length >= 2) morceaux.push(`${liste(nat.map(k => NOMS_COUCHES[k]))} ${dir > 0 ? 'reviennent' : 'se taisent'}`);
+      else if (nat.length) morceaux.push(SOUS_TITRES[nat[0]][dir > 0 ? 0 : 1]);
+    }
+    if (sens('musique')) morceaux.push(sens('musique') > 0 ? (s.croissanceDepuis >= 0 ? 'la musique reprend' : 'une musique, lente et douce') : 'la musique s\'arrête');
+    if (morceaux.length && s.sousTitres) montrerLegende(morceaux.join(' · '));
+  }
+  function montrerLegende(texte) {
+    const l = $('legende-son');
+    clearTimeout(finLegende);
+    l.textContent = texte; l.classList.remove('visible'); void l.offsetWidth; if (texte) l.classList.add('visible');
+    finLegende = setTimeout(() => { l.textContent = ''; l.classList.remove('visible'); }, 6500);
+  }
+  function majSousTitres() {
+    $('btn-sous-titres').textContent = `sous-titres : ${s.sousTitres ? 'oui' : 'non'}`;
+    $('legende-son').hidden = !s.sousTitres;
+    if (!s.sousTitres) montrerLegende('');
   }
   const TEMPO_RELANCE = 84;   // la musique de la relance : plus lente que celle du mode Croissance, qui part de 100
 
@@ -1260,8 +1340,8 @@
     construireCarte(); construireChantiers(); construireGardes(); construireGestes(); construireGenerateurs();
     $('fin').hidden = true; arreterInventaire(); dernierIssue = '';
     dernierNb = ''; rendre(); rendreJournal();
-    son.init(); son.setMute(!s.son); majSon(0.1);
-    $('btn-son').textContent = `son : ${s.son ? 'oui' : 'non'}`;
+    nivDits = null; son.init(); son.setMute(!s.son); majSon(0.1);
+    $('btn-son').textContent = `son : ${s.son ? 'oui' : 'non'}`; majSousTitres();
     $('intro').hidden = true;
     last = performance.now();
     if (timer) clearInterval(timer);
@@ -1358,6 +1438,7 @@
     $('btn-inventaire').addEventListener('click', () => ouvrirInventaire());
     $('continu').addEventListener('change', (ev) => { E.formerEnContinu(s, ev.target.checked); rendre(); sauver(); });
     $('btn-son').addEventListener('click', () => { s.son = !s.son; son.setMute(!s.son); $('btn-son').textContent = `son : ${s.son ? 'oui' : 'non'}`; sauver(); });
+    $('btn-sous-titres').addEventListener('click', () => { s.sousTitres = !s.sousTitres; majSousTitres(); sauver(); });
     $('btn-reset').addEventListener('click', () => { if (confirm('Recommencer depuis le début ? La partie en cours sera effacée.')) { effacer(); demarrer(E.create()); } });
     $('btn-rapport').addEventListener('click', ouvrirRapport);
     $('btn-copier').addEventListener('click', copierRapport);
@@ -1395,7 +1476,11 @@
   // Accès de débogage / test (pas d'interface) : window.Jeu.avancer(secondes)
   window.Jeu = {
     get etat() { return s; },
-    avancer(sec) { const n = Math.round(sec / D.TICK); for (let i = 0; i < n; i++) { const evs = E.tick(s, D.TICK); if (evs.length) traiter(evs); } rendre(); },
+    avancer(sec) {   // comme la boucle : la fin d'une relance met aussi le son à jour
+      const n = Math.round(sec / D.TICK);
+      for (let i = 0; i < n; i++) { const rel = E.relanceActive(s), evs = E.tick(s, D.TICK); if (evs.length) traiter(evs); if (rel !== E.relanceActive(s)) majSon(); }
+      rendre();
+    },
     engager, reconvertir, relancer, sauver, gel: false, version: VERSION,
     inventaire: () => E.inventaire(s), basculer: () => { if (E.basculer(s)) { cartonCroissance(); majSon(1.2); rendre(); } }, toutAcheter,
     rapport: () => E.rapportTexte(s, VERSION),
