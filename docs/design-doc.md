@@ -196,7 +196,7 @@ I5 est l'invariant maître, comme dans *La langue morte* : la vraie barre de pro
 
 - Compter la croissance arrêtée ne tranche rien : il faudrait fixer sur combien de minutes on la compte, et ce nombre déciderait du résultat.
 - N'appliquer I3 qu'à partir de l'acte II ne suffit pas : site par site, l'acte II et l'acte IV ne sont pas monotones non plus.
-- La moyenne par acte, elle, monte toujours : 12 par million de points à l'acte I, 17 à 22 à l'acte II, de 4 400 à 45 000 à l'acte III, de 170 000 à 1,4 million à l'acte IV, de 250 millions à 7 milliards à l'acte V. À partir de l'acte III, chaque site retire une part de ce qui reste : le coût par point monte de lui-même. Au plancher, plus rien ne se retire : le coût d'un point n'a plus de borne.
+- La moyenne par acte, elle, monte toujours : 12 par million de points à l'acte I, 17 à 23 à l'acte II, de 3 200 à 4 500 à l'acte III, de 94 000 à 144 000 à l'acte IV, de 196 à 507 millions à l'acte V. À partir de l'acte II, chaque site retire une part de ce qui reste : le coût par point monte de lui-même. Au plancher, plus rien ne se retire : le coût d'un point n'a plus de borne.
 
 ### Vérification automatique
 
@@ -222,9 +222,9 @@ Ce que la vérification ne couvre pas :
 
 Le seuil d'I5 est une garde contre les régressions, pas une cible. La courbe du tableau de rythme s'écarte elle-même de 4 % d'une droite ; celles des bots, de 9 à 17 %.
 
-**Écarts connus.** Le réglage actuel casse déjà I1 pour quelques joueurs. Le script les tient dans une liste, chacun avec un plafond : il échoue si l'un d'eux s'aggrave, et aussi s'il se résorbe, pour que sa ligne soit retirée.
+**Écarts connus.** Quand un réglage casse I1 pour quelques joueurs, le script les tient dans une liste, chacun avec un plafond : il échoue si l'un d'eux s'aggrave, et aussi s'il se résorbe, pour que sa ligne soit retirée. La liste est vide depuis que l'acte II est en parts ([#31](https://github.com/DavidGiangiacomo/decroissance/issues/31), [acte-2.md](acte-2.md)).
 
-- Les pressés à 30 et 45 s passent 25 min 45 et 26 min 39 sans chiffre perdu, à l'ouverture de l'acte IV ([acte-4.md](acte-4.md)). Avant les décisions, le même écart touchait le prudent, puis le rapide à 30 s.
+- Les pressés à 30 et 45 s passaient 25 min 45 et 26 min 39 sans chiffre perdu, à l'ouverture de l'acte IV ([acte-4.md](acte-4.md)). Avant les décisions, le même écart touchait le prudent, puis le rapide à 30 s. L'acte II en parts leur fait finir l'acte III loin d'une puissance de dix : ils n'y passent plus que 17 min au plus.
 - Les écarts des joueurs à 45 s aux actes II et III, de 30 à 37 min, ont disparu avec la correction du bot : chaque lot de formation repoussait son chantier suivant d'un temps de réaction ([decisions.md](decisions.md)).
 
 ### Hors-ligne

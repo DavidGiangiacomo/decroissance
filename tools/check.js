@@ -24,10 +24,8 @@ const nomPartie = (p) => (p.reaction ? `${p.profil} ${p.reaction} s` : p.profil)
 // Écarts connus : des invariants déjà cassés par le réglage actuel, et documentés. Ils ne font pas échouer la
 // vérification tant que la mesure reste sous `plafond`. Elle échoue si l'un d'eux s'aggrave, et aussi s'il se
 // résorbe : il faut alors retirer sa ligne, pour que le seuil normal s'applique de nouveau.
-const ECARTS_CONNUS = [
-  { inv: 'I1', partie: 'pressé 30 s', plafond: 27 * 60, ref: "transition vers l'acte IV, docs/acte-4.md" },
-  { inv: 'I1', partie: 'pressé 45 s', plafond: 28 * 60, ref: "transition vers l'acte IV, docs/acte-4.md" },
-];
+// Les deux derniers, ceux des pressés à 30 et 45 s à l'entrée de l'acte IV, ont disparu avec l'acte II en parts (#31).
+const ECARTS_CONNUS = [];
 
 // ---- mesures ----
 
@@ -72,10 +70,19 @@ function mesurer(partie) {
     if (!r || !E.relanceActive(c) || !(E.gEff(c) > 0)) relance.echecs.push(s.t);
     if (c.X < s.X) baisses.push(s.t);
   }
+  // Un site coupé ou délesté perd une part de son Empreinte sans rien coûter : elle compte dans son acte, que la
+  // coupure vienne d'un lancement ou d'une fermeture.
+  function compterCoupures(evs) {
+    for (const ev of evs) {
+      const coupe = ev.type === 'coupure' ? ev.dep : ev.type === 'delestage' ? ev.id : null;
+      if (coupe && E.defs[coupe]) ajouter(retire, acteDuSite(coupe), ev.E || 0);
+    }
+  }
   const suivi = {
-    engage(s, id, c) {
+    engage(s, id, c, evs) {
       // Un geste de l'acte V demande son équipe, que ce soient des Mains ou, faute de Mains, les habitants.
       ajouter(cout, acteDuSite(id), c.K + (E.defs[id].geste ? E.defs[id].M : c.M));
+      compterCoupures(evs || []);
       suivreCasse(s);
     },
     pas(s, evs) {
@@ -84,12 +91,8 @@ function mesurer(partie) {
       if (E.digitsOf(s.E) > E.digitsOf(s.plancher)) finChiffres = s.t;   // au plancher, plus rien ne peut tomber
       if (ticks % 100 === 0) terre.push([ticks * dt, E.T(s)]);
       if (ticks === 1 || ticks % 150 === 0 || evs.length) essayerRelance(s);
-      for (const ev of evs) {
-        if (ev.type === 'ferme' || ev.type === 'garde') ajouter(retire, acteDuSite(ev.id), s.sites[ev.id].Eretire || 0);
-        // Un site coupé ou délesté perd une part de son Empreinte sans rien coûter : elle compte dans son acte.
-        const coupe = ev.type === 'coupure' ? ev.dep : ev.type === 'delestage' ? ev.id : null;
-        if (coupe && E.defs[coupe]) ajouter(retire, acteDuSite(coupe), E.defs[coupe].E * D.COUPURE_SITE_E);
-      }
+      for (const ev of evs) if (ev.type === 'ferme' || ev.type === 'garde') ajouter(retire, acteDuSite(ev.id), s.sites[ev.id].Eretire || 0);
+      compterCoupures(evs);
     },
   };
   const { s } = simuler({ profil: partie.profil, reaction: partie.reaction, suivi });

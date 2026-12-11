@@ -205,20 +205,41 @@ test('démolir vite coûte deux fois moins et va deux fois plus vite, mais pollu
 
 test('un site délesté se démantèle encore, sans compter deux fois ses gens', () => {
   const s = etatActe2();
+  const Ea = s.E, d = E.defs.acierie, c = E.D.COUPURE_SITE_E;
   E.engage(s, 'raffinerie');                       // déleste l'aciérie
+  assert.ok(Math.abs(s.sites.acierie.Ecoupe - Ea * d.part * c) < 1, 'la coupure retire la moitié de sa part');
   s.K = E.D.KCAP;
-  const E0 = s.E, dep0 = s.deplaces, d = E.defs.acierie;
+  const dep0 = s.deplaces;
   assert.ok(E.canEngage(s, 'acierie').ok && E.canEngage(s, 'acierie').restes);
   E.engage(s, 'acierie');
-  for (let i = 0; i < d.dur * 10 + 5; i++) E.tick(s, 0.1);
+  const prevu = E.retraitPrevu(s, d), E0restes = s.E;   // la raffinerie fermera avant : la carte dit « aujourd'hui »
+  for (let i = 0; i < d.dur * 10 + 5 && s.sites.acierie.state !== 'eteint'; i++) E.tick(s, 0.1);
   assert.strictEqual(s.sites.acierie.state, 'eteint');
-  assert.ok(s.E < E0 - d.E * (1 - E.D.COUPURE_SITE_E) * 0.99, 'les restes retirent le reste de son Empreinte');
+  const r = s.sites.acierie.Eretire, part = r / (s.E + r);   // ce que les restes ont retiré, rapporté à ce qui restait
+  assert.ok(Math.abs((1 - d.part * c) * (1 - part) - (1 - d.part)) < 1e-4, 'coupure et restes retirent ensemble la part entière');
+  assert.ok(Math.abs(prevu / E0restes - part) < 1e-6, 'la carte annonce ce que retireront les restes');
   assert.ok(s.deplaces - dep0 < d.deplaces, 'ses gens sont déjà dans la Casse, pas à reconvertir');
+});
+
+test('à l\'acte II, chaque site retire une part de ce qui reste : la fin de l\'acte ne tient plus à quelques pour cent', () => {
+  let reste = 1;
+  for (const d of E.D.sites) if (E.acteDe(d) === 2 && !d.mesure) { assert.ok(d.part > 0 && d.part < 1, d.id); reste *= 1 - d.part; }
+  // §9 : l'acte II va de 6·10⁸ à 1,1·10⁷ et fait perdre un chiffre, un seul. Même un joueur qui sort de l'acte I
+  // très bas, à 4,6·10⁸, le finit au-dessus de 10⁷ ; à 6·10⁸, il le finit sous 2·10⁷.
+  assert.ok(4.6e8 * reste > 1e7 && 6e8 * reste < 2e7, `reste ${reste}`);
+  // Deux joueurs à 6 % l'un de l'autre restent à 6 % l'un de l'autre.
+  const a = etatActe2(), b = etatActe2();
+  b.E *= 1.06;
+  for (const s of [a, b]) {
+    E.engage(s, 'ecrans');
+    for (let i = 0; i < E.defs.ecrans.dur * 10 + 5; i++) E.tick(s, 0.1);
+  }
+  assert.ok(Math.abs(b.E / a.E - 1.06) < 0.001);
 });
 
 test('au deuxième chiffre perdu, la région la plus démantelée s\'éteint', () => {
   const s = etatActe2();
-  s.E = E.defs.acierie.E + 2e7;   // la fermeture fait passer sous 10⁸, sans descendre sous 10⁷
+  s.E = 1.2e8;   // la fermeture, 70 % de ce qui reste, fait passer sous 10⁸, sans descendre sous 10⁷
   E.engage(s, 'acierie');
   let ev = [];
   for (let i = 0; i < E.defs.acierie.dur * 10 + 5; i++) ev = ev.concat(E.tick(s, 0.1));
@@ -227,12 +248,16 @@ test('au deuxième chiffre perdu, la région la plus démantelée s\'éteint', (
 });
 
 test('une fermeture ne fait jamais passer l\'Empreinte sous zéro, et deux chiffres perdus d\'un coup comptent deux fois', () => {
-  const s = etatActe2();
-  s.E = 1.02e8;                                    // moins que l'aciérie elle-même
-  E.engage(s, 'acierie');
-  let ev = [];
-  for (let i = 0; i < E.defs.acierie.dur * 10 + 5; i++) ev = ev.concat(E.tick(s, 0.1));
-  assert.ok(s.E > 0 && s.E >= 1.02e8 * (1 - E.D.RETRAIT_MAX) * 0.99);
+  // À l'acte I, les valeurs sont fixes : la centrale à charbon retire plus que ce qui reste. Elle coupe l'usine de SUV,
+  // qui retire la moitié de sa valeur : il reste un peu plus de 10⁸.
+  const s = Object.assign(E.create(), { started: true, E: 1.05e8, digits: 9, digitsMin: 9, K: E.D.KCAP, M: 5000 });
+  Object.assign(s.ms, { stabilise: 1, chiffre: 2 });
+  assert.ok(E.canEngage(s, 'charbon').ok);
+  let ev = E.engage(s, 'charbon');
+  const avant = s.E;
+  for (let i = 0; i < E.defs.charbon.dur * 10 + 5; i++) ev = ev.concat(E.tick(s, 0.1));
+  assert.strictEqual(s.sites.charbon.state, 'eteint');
+  assert.ok(s.E > 0 && s.E >= avant * (1 - E.D.RETRAIT_MAX) * 0.99);
   assert.deepStrictEqual(ev.filter(e => e.type === 'chiffre').map(e => e.digits), [8, 7]);
   assert.strictEqual(s.regionsEteintes.length, 2);
 });
@@ -765,7 +790,7 @@ test('un geste à la fois ; la relance le fait aller deux fois plus vite', () =>
 test('un geste retire sa part de ce qui reste, et son équipe reste sur la terre rendue', () => {
   const s = etatActe5();
   const ev = faire(s, 'debitumer-cherbaix');
-  assert.ok(Math.abs(s.E - 60 * 0.85) < 1e-9, `−15 % : ${s.E}`);
+  assert.ok(Math.abs(s.E - 60 * 0.83) < 1e-9, `−17 % : ${s.E}`);
   assert.ok(s.M === 19100 && s.Meng === 0 && s.installes === 900, 'les 900 ne reviennent pas');
   assert.ok(ev.some(e => e.type === 'ferme' && e.id === 'debitumer-cherbaix'));
   assert.ok(s.log.some(l => l.msg.includes('900 personnes restent sur place')));
@@ -783,7 +808,7 @@ test('sans assez de Mains, les habitants font le geste : deux fois plus long, et
   assert.ok(Math.abs(s.Co - 57) < 1e-9 && s.M === 500 && s.Meng === 0, 'consentement −3, aucune Main engagée');
   jusquA(s, () => s.sites['rouvrir-meraud'].state === 'eteint', 3000);
   assert.ok(Math.abs(s.t - t0 - 80) < 0.3, `80 s au lieu de 40 : ${s.t - t0}`);
-  assert.ok(s.M === 500 && s.installes === 0 && Math.abs(s.E - 60 * 0.88) < 1e-9, 'la part est retirée, personne ne s\'installe');
+  assert.ok(s.M === 500 && s.installes === 0 && Math.abs(s.E - 60 * 0.86) < 1e-9, 'la part est retirée, personne ne s\'installe');
   assert.ok(s.chrono.some(e => e.type === 'engage' && e.id === 'rouvrir-meraud' && e.habitants));
   assert.ok(E.rapportTexte(s, 'test').includes('Geste lancé par les habitants : Rouvrir, Méraud'));
 });
