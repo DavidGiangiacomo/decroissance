@@ -107,6 +107,10 @@ h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: v
 .site.eteint .etiquette, .site.coupe .etiquette { fill: #8d9199; }
 .site .arc { fill: none; stroke: var(--chaud-2); stroke-width: 3; stroke-linecap: round; }
 .site.selection .disque { stroke: #fff; }
+/* Au clavier (#24) : un anneau autour du site qui a le focus, à la place du contour du navigateur. */
+.site:focus { outline: none; }
+.site .focus { fill: none; stroke: none; pointer-events: none; }
+.site:focus-visible .focus { stroke: #fff; stroke-width: 1.6; stroke-dasharray: 3 2; }
 .noeud .croix { fill: #d8d3c8; }
 .noeud .fond { fill: #2f3238; stroke: #6b6f76; stroke-width: 1.5; }
 .noeud.coupe .fond { fill: #5a1f19; stroke: var(--rouge); }
@@ -472,3 +476,32 @@ h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: v
 .co-detail td.nul { color: var(--muted); }
 .co-explication { margin: 6px 0 0; font-size: 11.5px; color: var(--muted); line-height: 1.35; }
 .co-explication:empty { display: none; }
+
+/* ---- sous-titres du son (#24) ---- */
+/* En haut de la carte, juste sous le compteur, en surimpression : une ligne longue passe sur deux, sans rien déplacer. */
+.legende-son { position: absolute; left: 5%; right: 5%; top: 10px; margin: 0 auto; width: fit-content; max-width: 90%; text-align: center;
+  padding: 4px 12px; border-radius: 4px; background: rgba(10, 11, 14, .78); color: #e6e1d6; font-size: 13px; font-style: italic; line-height: 1.35;
+  pointer-events: none; opacity: 0; z-index: 2; }
+.legende-son:empty { display: none; }
+.legende-son.visible { animation: legende 6.5s ease forwards; }
+@keyframes legende { 0% { opacity: 0; } 6% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; } }
+
+/* ---- mouvements réduits (#24) ---- */
+/* Le réglage du système : ce qui tourne en boucle s'arrête sur un état fixe, ce qui bouge garde son effet sans bouger.
+   Les fondus restent : le carton d'acte, les lignes de l'inventaire, la végétation qui revient. */
+@media (prefers-reduced-motion: reduce) {
+  .site.actif .halo, .site.garde.actif .halo, .site.chantier .disque, .lien.menace, .ligne.menace { animation: none; }
+  .btn-relancer.actif { animation: none; box-shadow: 0 2px 0 #8a5d1f, 0 6px 26px rgba(240,192,120,.5); }
+  .btn-relancer:active { transform: none; }
+  /* La perte d'un chiffre : le chiffre s'efface sur place, le compteur pâlit, l'écran se resserre d'un coup. */
+  .compteur.perte { animation: perte-fixe 2.2s ease-out; }
+  .compteur .digit-perdu { animation: efface 1.6s ease-in forwards; }
+  .app, .corps { transition: none; }
+  .app.pause-chiffre .corps { transform: none; }
+  .casse-val.coup { animation: coup-fixe .8s ease-out; }
+  .toast { animation: toast-fixe 6s forwards; }
+  @keyframes perte-fixe { 50% { opacity: .55; } }
+  @keyframes efface { to { opacity: 0; } }
+  @keyframes coup-fixe { 0% { color: #fff; } }
+  @keyframes toast-fixe { 0% { opacity: 0; } 8% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; } }
+}

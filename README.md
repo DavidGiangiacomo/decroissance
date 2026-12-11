@@ -110,6 +110,14 @@ Détail, contenu, réglage et points ouverts dans [docs/croissance.md](docs/croi
 - **La fin** : dix minutes après le basculement, l'écran se fige et le son se coupe. Ni texte, ni épilogue.
 - Le son ramène les couches industrielles une à une, et une musique dont le tempo monte avec les chiffres gagnés.
 
+## Accessibilité
+
+Détail dans [#24](https://github.com/DavidGiangiacomo/decroissance/issues/24).
+
+- **La carte au clavier.** Chaque site visible est un bouton : Tab y mène, Entrée ou Espace le sélectionnent, comme un clic, et un anneau marque celui qui a le focus. Un lecteur d'écran lit son nom et son état (« Raffinerie de Méraud, en chantier, 40 % »), et dit quand le chantier sélectionné le menace. Le focus sur une carte de chantier sélectionne son site : la carte montre ce que son lancement couperait, sans avoir à la parcourir.
+- **Les mouvements réduits**, quand le système les demande. Ce qui tourne en boucle s'arrête sur un état fixe : les halos, la pulsation de Relancer, les pointillés des chantiers et des liens menacés. Un chiffre perdu s'efface sur place, le compteur pâlit, l'écran se resserre d'un coup, sans zoom. Les fondus restent.
+- **Les sous-titres du son**, « sous-titres : non / oui » dans le pied de page, désactivés par défaut. Quand une couche arrive ou s'en va, une ligne s'affiche en haut de la carte pendant 6 s : « le trafic s'est tu · le vent se lève ». L'industrie qui revient ou se tait d'un bloc, pendant une relance par exemple, tient en une ligne. Les bruits ponctuels, comme l'alarme d'une coupure, ne sont pas sous-titrés : un message les dit déjà. L'écran figé reste sans un mot (§11).
+
 ## Fichiers
 
 | Fichier | Rôle |
@@ -186,6 +194,7 @@ Sans `?test`, rien de tout cela n'apparaît : le lien normal reste celui à envo
 - **Le site s'arrête à l'ouverture du chantier**, pas à sa clôture : sa contribution à la croissance cesse et les coupures sont évaluées immédiatement (la centrale est éteinte pour être démontée). L'Empreinte, la récupération de Capacité et les déplacés restent appliqués à la clôture.
 - **Une mesure** (autonomie de l'hôpital) a été ajoutée pour qu'il existe une bonne séquence, plus lente que la séquence intuitive, permettant de fermer les deux centrales sans coupure.
 - Le plancher irréductible est affiché dans le panneau de fin d'acte, pas dans l'interface courante (il n'est révélé qu'à l'acte IV).
+- **Le son a des sous-titres**, désactivés par défaut. Le §12 assume qu'un joueur qui coupe le son perd la moitié du jeu ; pour un joueur sourd, ce n'est pas un choix (#24). Désactivés, ils laissent au son le soin de se faire remarquer.
 - Pour l'acte II, les écarts avec la proposition validée et le rythme mesuré sont dans [docs/acte-2.md](docs/acte-2.md).
 - Pour l'acte III, le design, ses écarts avec le §9 et les points à trancher sont dans [docs/acte-3.md](docs/acte-3.md).
 - Pour les actes IV et V, les écarts avec les propositions validées sont dans [docs/acte-4.md](docs/acte-4.md) et [docs/acte-5.md](docs/acte-5.md).
