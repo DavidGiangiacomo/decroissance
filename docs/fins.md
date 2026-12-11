@@ -105,7 +105,7 @@ Mesures faites avec le mur de Capacité de l'acte II, l'acte II en parts ([acte-
 2. **Renforcer reste un pari.** La carte dit ce que fait une garde pleine, pas ce qu'elle évite. Un joueur qui rejoue le saura : à voir si la deuxième partie y gagne ou y perd.
 3. **Poursuivre n'a pas d'autre contenu que l'attente.** Un pas par clic, de plus en plus long. Le §11 le veut ainsi ; un playtest dira si quelqu'un va au-delà du cinquième pas. Au cinquième playtest, le testeur a enchaîné les quatre premiers, chacun dès que le précédent finissait, puis a relancé trois fois et basculé dans la croissance, avec « l'impression de n'avoir rien eu à faire de plus » dans Poursuivre ([croissance.md](croissance.md)).
 4. **L'ordre réparé dépend de l'ordre du joueur.** Deux joueurs qui font la même Casse ne lisent pas le même ordre. Il ne dit pas non plus si un autre ordre aurait été plus rapide.
-5. **Les textes** des trois incidents et de l'inventaire sont provisoires ([#23](https://github.com/DavidGiangiacomo/decroissance/issues/23)).
+5. **Les textes des trois incidents et de l'inventaire étaient provisoires. Résolu** par la relecture R1 ([#23](https://github.com/DavidGiangiacomo/decroissance/issues/23)) : ils restent tels quels, ils énumèrent sans juger.
 6. **Hors de ces deux fins :**
    - la fin Croissance et le mode qui y mène, décrits dans [croissance.md](croissance.md) ;
    - les décisions, décrites dans [decisions.md](decisions.md) : elles entrent dans l'inventaire, à leur place dans chaque acte.

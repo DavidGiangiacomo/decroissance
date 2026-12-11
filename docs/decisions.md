@@ -59,7 +59,7 @@ Les cinq points validés :
 | Branche | Acte | Décision | Effets | Texte de la carte |
 |---|---|---|---|---|
 | Énergie | II | Rationnement | Capacité +35 % jusqu'à la fin de la partie ; Consentement −10 tout de suite | Des quotas d'électricité par foyer et par entreprise, fixés par l'État. |
-| | | Marché | Les délestages et les privations ne coûtent plus de Consentement ; leur Casse est 1,5 fois plus lourde | Le prix de l'électricité suit la rareté. Qui ne peut plus payer se coupe lui-même. |
+| | | Marché | Les délestages et les privations ne coûtent plus de Consentement ; leur Casse est 1,5 fois plus lourde | Le prix de l'électricité suit la rareté. Les foyers qui ne peuvent plus payer sont coupés par leur fournisseur, et non par l'État. |
 | Dette | II | Amnistie | Capacité +25 % jusqu'à la fin de la partie ; plus aucun financement extérieur : à l'acte IV, personne n'avancera de Capacité | L'Ostrane cesse de rembourser ses créanciers. |
 | | | Honorer | Capacité −25 % pendant 40 min ; à l'ouverture de l'acte IV, 500 de Capacité, au-delà du plafond | L'Ostrane rembourse, à chaque échéance. |
 | Travail | III | Réquisition | Mains ×1,8 tout de suite, prises parmi ceux qui attendent une formation ; 10 min plus tard, Consentement −20 | Ceux qui attendent une formation sont affectés aux chantiers, sans formation. |
@@ -150,4 +150,4 @@ Les décisions se répondent d'un acte à l'autre :
 2. **Prise seule, le Rationnement fait dépasser I1 au bot prudent** : 30 min 59 sans chiffre perdu. Le Consentement plus bas le fait attendre. C'est la même attente que dans le réglage du quatrième playtest ([acte-3.md](acte-3.md)) : un humain peut choisir de ne pas attendre.
 3. **Plus de Capacité ne raccourcit pas toujours l'acte II.** Au banc, un bot qui a plus de Capacité ferme plus tôt la centrale thermique, et attend ensuite la chimie.
 4. **Le Retour à la terre rend le dosage plus cher.** C'est un lien entre l'acte IV et l'épilogue que le jeu ne dit pas. À voir si c'est voulu.
-5. **Les textes** sont provisoires ([#23](https://github.com/DavidGiangiacomo/decroissance/issues/23)).
+5. **Les textes étaient provisoires. Résolu** par la relecture R1 ([#23](https://github.com/DavidGiangiacomo/decroissance/issues/23)) : seul celui du Marché a changé. « Qui ne peut plus payer se coupe lui-même » prenait parti ; il dit maintenant qui coupe, ce qui explique pourquoi le Consentement n'en souffre pas.

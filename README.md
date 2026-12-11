@@ -187,6 +187,7 @@ Sans `?test`, rien de tout cela n'apparaît : le lien normal reste celui à envo
 7. Pour l'acte V, noter la réaction quand le compteur s'arrête sur le plancher, et si le testeur fait encore les gestes qui restent une fois le compteur figé.
 8. Pour les fins, noter laquelle le testeur choisit et pourquoi, s'il lit l'inventaire ou l'affiche d'un coup, et sa réaction à la Casse des gardes réduites.
 9. Pour le mode Croissance, le faire jouer à part, à quelqu'un qui ne joue que lui : noter s'il le trouve agréable, s'il achète encore une fois l'achat automatique offert, et sa réaction quand l'écran se fige.
+10. Pour l'accessibilité, faire jouer l'acte I au clavier seul, et si possible avec un lecteur d'écran (VoiceOver, NVDA) : noter si le testeur trouve les sites sur la carte, si l'état lu de chaque site lui suffit pour choisir, et, sous-titres activés, si les légendes disent ce que le son aurait dit.
 
 ## Écarts avec le design doc, et pourquoi
 
