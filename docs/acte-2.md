@@ -1,5 +1,7 @@
 # Acte II — Le réseau
 
+> **Carte complète ([#21](https://github.com/DavidGiangiacomo/decroissance/issues/21)).** Ce document décrit l'acte II tel qu'il a été validé. La carte complète lui a ajouté des sites et a réparti ses parts et ses coûts sur eux : voir [carte.md](carte.md). Les valeurs à jour sont dans `data.js`.
+
 Design validé dans [l'issue #14](https://github.com/DavidGiangiacomo/decroissance/issues/14), puis réglé dans le moteur avec le simulateur. Cette page décrit ce que le prototype fait, et ce qui a changé par rapport à la proposition.
 
 ## L'idée

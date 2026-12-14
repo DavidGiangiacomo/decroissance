@@ -15,7 +15,7 @@ Prérequis, une seule fois : dans les réglages du dépôt, *Pages → Build and
 ## L'acte I : ce que le MVP contient
 
 - **L'Empreinte en chiffres pleins, en hausse au lancement** (+2,4 %/min). Elle a son propre taux de croissance `g`, somme des contributions des sites encore actifs. L'objectif de l'acte I est de la faire *s'arrêter*, pas de la faire baisser.
-- **8 sites** démantelables une fois chacun, plus une **mesure** (autonomie de l'hôpital) qui ne retire rien : elle coûte du temps, de la Capacité et des Mains.
+- **12 sites** démantelables une fois chacun (8 dans le MVP), plus une **mesure** (autonomie de l'hôpital) qui ne retire rien : elle coûte du temps, de la Capacité et des Mains.
 - **Graphe minimal, 3 dépendances** : la centrale à charbon alimente l'usine de SUV et l'hôpital régional ; la centrale au gaz est le secours de l'hôpital. Le graphe est dessiné sur la carte ; sélectionner un site fait clignoter en rouge ce qu'il couperait maintenant.
 - **Coupure → Casse** : fermer une centrale alors que quelque chose en dépend encore coupe le dépendant. La Casse compte les personnes touchées pour de bon. Elle est en haut à droite, en permanence, et ne redescend jamais. Chaque carte en donne le prix avant le lancement, et le journal la définit à sa première apparition.
 - **Capacité** dérivée de l'Empreinte : `K/s = K₀ × (E/E₀)^0,6`. **Mains** jamais exponentielles : elles viennent des gens déplacés par les fermetures, à reconvertir par lots de 300 en 45 s réelles, contre un peu de Consentement.
@@ -30,12 +30,12 @@ Prérequis, une seule fois : dans les réglages du dépôt, *Pages → Build and
 
 Détail, contenu et réglages dans [docs/acte-2.md](docs/acte-2.md).
 
-- **Le réseau électrique devient une jauge** : production, demande et marge, sous les ressources. Sept nouveaux sites, deux mesures, et des nœuds qui ne se démantèlent pas (le barrage, les deux villes, l'eau, le pompage, l'hôpital d'Orvenne), tous reliés au poste de la Sère sur la même carte. Chaque site retire une part de l'Empreinte qui reste quand il ferme, de 5 à 70 % : sa carte dit ce qu'elle vaut aujourd'hui.
+- **Le réseau électrique devient une jauge** : production, demande et marge, sous les ressources. Treize nouveaux sites, deux mesures, et des nœuds qui ne se démantèlent pas (le barrage, les deux villes, l'eau, le pompage, l'hôpital d'Orvenne), tous reliés au poste de la Sère sur la même carte. Chaque site retire une part de l'Empreinte qui reste quand il ferme, de 4 à 57 % : sa carte dit ce qu'elle vaut aujourd'hui.
 - **Marge positive : rebond.** L'électricité en trop relance la croissance, jusqu'à 1 %/min quand toute la production est en trop. Le compteur remonte dès l'ouverture de l'acte.
 - **Marge négative : délestage**, dans un ordre fixe et affiché : industrie, commerces, villes, puis eau et santé. Un site délesté retire tout de suite la moitié de sa part, ses employés passent dans la Casse, et ses restes se démantèlent ensuite au coût normal, pour l'autre moitié.
-- **Approvisionnements** : la raffinerie fournit le fioul de la centrale thermique, la chimie le chlore de l'eau potable d'Orvenne, sauf si la filtration UV est faite. Chaque carte dit, avant le lancement, ce qu'il ferait au réseau, et ce que cela coûterait en Casse et en Consentement. Sous la jauge, une ligne réunit ce qui peut se lancer tout de suite sans délester personne.
+- **Approvisionnements** : la raffinerie fournit le fioul de la centrale thermique, le terminal méthanier le gaz des turbines, la cokerie le coke de l'aciérie, la chimie le chlore de l'eau potable d'Orvenne, sauf si la filtration UV est faite. Chaque carte dit, avant le lancement, ce qu'il ferait au réseau, et ce que cela coûterait en Casse et en Consentement. Sous la jauge, une ligne réunit ce qui peut se lancer tout de suite sans délester personne.
 - **Démolir vite** : l'aciérie et la chimie peuvent se démolir en deux fois moins de temps, de Capacité et de Mains, au prix d'une pollution (de la Casse et un sol qui ne se régénère pas).
-- **Le mur de Capacité** : les quatre gros chantiers coûtent de 590 à 910 de Capacité, pour un stock de 1 150. Leur carte dit combien de temps il faut l'attendre, et combien avec une relance : c'est là que relancer devient un bon calcul (§8, #9).
+- **Le mur de Capacité** : les quatre gros chantiers coûtent de 500 à 800 de Capacité, pour un stock de 1 150. Leur carte dit combien de temps il faut l'attendre, et combien avec une relance : c'est là que relancer devient un bon calcul (§8, #9).
 - **Deuxième chiffre perdu** : la région la plus démantelée s'éteint sur la carte, le bourdonnement du réseau s'arrête, la rivière arrive. Chaque chiffre suivant éteint une autre région.
 - À côté du Consentement s'affiche ce qu'il a gagné ou perdu pendant la dernière minute de jeu, tout compris.
 - **Ce qui le fait bouger** : un lien sous la jauge ouvre le détail, cause par cause, pour la dernière minute et pour toute la partie. On y voit ce qui ne se voit nulle part ailleurs : sans rien faire, il revient de lui-même vers 70 %, de 0,6 point par minute. Les fermetures, les coupures, les relances et les formations achevées le disent aussi dans le journal. Le rapport de session reprend les totaux par cause.
@@ -45,9 +45,9 @@ Détail, contenu et réglages dans [docs/acte-2.md](docs/acte-2.md).
 
 Détail, contenu, réglages et points à trancher dans [docs/acte-3.md](docs/acte-3.md).
 
-- **Les Mains deviennent le goulot.** Huit sites (le port, l'autoroute, deux sites logistiques, quatre exploitations agricoles) coûtent beaucoup de Mains et peu de Capacité, qui ne se renouvelle presque plus. Chacun retire une part de l'Empreinte qui reste : 35 à 60 %.
+- **Les Mains deviennent le goulot.** Quatorze sites (sept de logistique, dont le port, l'autoroute, la rocade et le canal ; sept exploitations agricoles et piscicoles) coûtent beaucoup de Mains et peu de Capacité, qui ne se renouvelle presque plus. Chacun retire une part de l'Empreinte qui reste : 20 à 45 %.
 - **Les gens attendent, par origine**, en semaines fictives. À l'acte III, attendre use le Consentement, même pendant une absence : elle ne le répare plus tant que des gens attendent ; un lot de 300 qui finit sa formation en rend. Chaque lot en formation montre trois noms et leurs anciens métiers. Les centres de formation ouvrent une deuxième place. Un clic remplit toutes les places libres ; l'option « former en continu » relance les lots sans clic.
-- **La desserte** : le port et l'autoroute desservent six sites. Un site isolé se démantèle à bras, pour deux fois plus de Mains.
+- **La desserte** : le port, l'autoroute, le canal et la rocade desservent neuf sites. Un site isolé se démantèle à bras, pour deux fois plus de Mains.
 - **Les vivres** : une jauge de 100 points. Une exploitation qu'on démantèle cesse de produire ; sa terre convertie rend 90 % en cinq minutes. Sous 100, la pénurie fait de la Casse chaque minute. Les ceintures maraîchères ajoutent 30 points.
 - **La relance devient raisonnable** : elle importe les vivres qui manquent, et réembauche les gens en attente, qui ne deviendront jamais des Mains.
 - Le son ajoute le fret, puis les insectes et des voix. Le rapport de session reprend les données de l'acte : chiffres perdus, pénuries, réembauchés, chantiers lancés à bras.
@@ -103,18 +103,27 @@ Détail, contenu et points ouverts dans [docs/fins.md](docs/fins.md). La troisi�
 Détail, contenu, réglage et points ouverts dans [docs/croissance.md](docs/croissance.md).
 
 - **« Ne plus arrêter »** : à la troisième relance enchaînée, un second bouton apparaît à côté de Relancer. Il fait basculer la partie, sans retour, à n'importe quel acte.
-- **La carte se rejoue à l'envers** : les trente sites deviennent des générateurs. Un site fermé se rouvre, un site ouvert s'agrandit, et chaque niveau ajoute de la croissance. Tout se paie en Capacité, qui n'a plus de plafond.
+- **La carte se rejoue à l'envers** : les quarante-neuf sites deviennent des générateurs. Un site fermé se rouvre, un site ouvert s'agrandit, et chaque niveau ajoute de la croissance. Tout se paie en Capacité, qui n'a plus de plafond.
 - **L'Empreinte s'emballe** : +500 % par minute dès le basculement, plus de 30 chiffres gagnés en dix minutes, en notation scientifique.
 - **Des paliers** tous les trois chiffres gagnés : la Capacité reçue double, les sites de l'acte suivant s'ouvrent, puis l'achat devient automatique.
 - **Aucun frottement** : le Consentement monte à 100, tout le monde est réembauché, aucune Casse nouvelle. La Terre rendue retombe.
 - **La fin** : dix minutes après le basculement, l'écran se fige et le son se coupe. Ni texte, ni épilogue.
 - Le son ramène les couches industrielles une à une, et une musique dont le tempo monte avec les chiffres gagnés.
 
+## La carte complète
+
+Détail, répartition par région et réglage dans [docs/carte.md](docs/carte.md).
+
+- **49 sites et 7 nœuds**, répartis sur les sept régions de l'Ostrane, les neuf types du §5 représentés : 12 à l'acte I, 13 à l'acte II, 14 à l'acte III, 10 à l'acte IV. Chaque acte garde son rythme : ce qu'il retire, sa Terre rendue et ses vivres sont répartis sur plus de sites.
+- **Les liens du site regardé** : les liens de l'acte en cours restent dessinés, ceux des actes passés s'effacent, et les lignes du réseau sont discrètes. Survoler ou sélectionner un site ramène tous ses liens ; un lien menacé reste rouge.
+- **Les noms** des sites éteints des actes passés n'apparaissent qu'au survol, à la sélection ou au clavier.
+- **Trois états**, actif, éteint, rendu, et la végétation qui revient en trois étapes : l'herbe, les arbustes, puis le site rendu.
+
 ## Accessibilité
 
 Détail dans [#24](https://github.com/DavidGiangiacomo/decroissance/issues/24).
 
-- **La carte au clavier.** Chaque site visible est un bouton : Tab y mène, Entrée ou Espace le sélectionnent, comme un clic, et un anneau marque celui qui a le focus. Un lecteur d'écran lit son nom et son état (« Raffinerie de Méraud, en chantier, 40 % »), et dit quand le chantier sélectionné le menace. Le focus sur une carte de chantier sélectionne son site : la carte montre ce que son lancement couperait, sans avoir à la parcourir.
+- **La carte au clavier.** Chaque site visible est un bouton : Tab y mène, sauf aux sites des actes passés, qui n'ont plus rien à lancer ; Entrée ou Espace le sélectionnent, comme un clic, et un anneau marque celui qui a le focus. Un lecteur d'écran lit son nom et son état (« Raffinerie de Méraud, en chantier, 40 % »), et dit quand le chantier sélectionné le menace. Le focus sur une carte de chantier sélectionne son site : la carte montre ce que son lancement couperait, sans avoir à la parcourir.
 - **Les mouvements réduits**, quand le système les demande. Ce qui tourne en boucle s'arrête sur un état fixe : les halos, la pulsation de Relancer, les pointillés des chantiers et des liens menacés. Un chiffre perdu s'efface sur place, le compteur pâlit, l'écran se resserre d'un coup, sans zoom. Les fondus restent.
 - **Les sous-titres du son**, « sous-titres : non / oui » dans le pied de page, désactivés par défaut. Quand une couche arrive ou s'en va, une ligne s'affiche en haut de la carte pendant 6 s : « le trafic s'est tu · le vent se lève ». L'industrie qui revient ou se tait d'un bloc, pendant une relance par exemple, tient en une ligne. Les bruits ponctuels, comme l'alarme d'une coupure, ne sont pas sous-titrés : un message les dit déjà. L'écran figé reste sans un mot (§11).
 
@@ -129,6 +138,7 @@ Détail dans [#24](https://github.com/DavidGiangiacomo/decroissance/issues/24).
 | `docs/acte-5.md` | l'acte V tel que validé et réglé : règles, contenu, arbitrages, écarts, rythme mesuré, points ouverts |
 | `docs/fins.md` | Clore, Poursuivre et l'épilogue tels que validés : règles, contenu, écarts, ce que disent les bots, points ouverts |
 | `docs/croissance.md` | le mode Croissance et la troisième fin tels que validés : règles, contenu, écarts, rythme mesuré, points ouverts |
+| `docs/carte.md` | la carte complète : les sites par acte et par région, les nouveaux liens, le réglage qui garde le rythme, la lisibilité |
 | `docs/decisions.md` | les cinq branches de décisions telles que validées et réglées : règles, contenu, plafond ×2, écarts, ce que disent les bots, points ouverts |
 | `data.js` | toutes les valeurs de réglage : sites, graphe, réseau, vivres, gardes et sols, gestes, régions, noms et métiers, constantes |
 | `engine.js` | moteur pur (création, tick, engagement, coupures, réseau, gens et formations, vivres, gardes, sols, gestes, plancher, décisions, fins et inventaire de l'épilogue, mode Croissance, relance, hors-ligne, formats) |
@@ -158,7 +168,7 @@ node tools/check.js                   # invariants I1 à I6 du §9, sur quatorze
 
 Les deux dernières commandes tournent sur chaque pull request. Ce que `tools/check.js` mesure, ses seuils et sa liste d'écarts connus, vide aujourd'hui, sont décrits au §9 du [design doc](docs/design-doc.md), « Vérification automatique ».
 
-Avec un bot prudent à 10 s de réaction, qui prend les décisions de son profil : stabilisation vers 3 min, premier chiffre vers 6 min 30, carte vidée vers 12 min, deuxième chiffre vers 28 min, réseau démantelé vers 33 min, deux chiffres de plus vers 39 et 51 min, un autre à la fin de l'acte III vers 1 h, trois chiffres et la fin de l'acte IV vers 1 h 26, le dernier chiffre vers 1 h 38, puis le plancher vers 1 h 45 et la fin de l'acte V vers 1 h 48. Sans décision, il finit vers 1 h 49 ; celui qui relance devant le mur de l'acte II, vers 1 h 38. Au quatrième playtest, un humain a joué les cinq actes en 2 h 02, avant les décisions et le réglage qui a suivi.
+Avec un bot prudent à 10 s de réaction, qui prend les décisions de son profil : stabilisation vers 3 min, premier chiffre vers 6 min 30, carte vidée vers 12 min, deuxième chiffre vers 23 min, réseau démantelé vers 39 min, deux chiffres de plus vers 45 et 51 min, un autre à la fin de l'acte III vers 1 h 02, trois chiffres et la fin de l'acte IV vers 1 h 27, le dernier chiffre vers 1 h 40, puis le plancher vers 1 h 48 et la fin de l'acte V vers 1 h 49. Sans décision, il finit vers 1 h 57 ; celui qui relance devant le mur de l'acte II, vers 1 h 34. Au quatrième playtest, un humain a joué les cinq actes en 2 h 02, avant les décisions et le réglage qui a suivi.
 
 Crochet de test dans la console : `Jeu.avancer(secondes)`, `Jeu.etat`, `Jeu.engager(id)`, `Jeu.relancer()`, `Jeu.inventaire()`, `Jeu.basculer()`, `Jeu.toutAcheter()`, `Jeu.decider(id)`, par exemple `Jeu.decider('marche')`.
 

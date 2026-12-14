@@ -1,5 +1,7 @@
 # Acte IV — Le legs
 
+> **Carte complète ([#21](https://github.com/DavidGiangiacomo/decroissance/issues/21)).** Ce document décrit l'acte IV tel qu'il a été validé. La carte complète lui a ajouté des sites et a réparti ses parts et ses coûts sur eux : voir [carte.md](carte.md). Les valeurs à jour sont dans `data.js`.
+
 Design proposé et validé dans [l'issue #16](https://github.com/DavidGiangiacomo/decroissance/issues/16), puis réglé au simulateur. Cette page décrit ce que le prototype fait, et ce qui a changé par rapport à la proposition.
 
 ## L'idée

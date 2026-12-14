@@ -12,7 +12,7 @@
 
   let s = null;            // état du jeu (objet plat, sérialisable)
   let son = new Son();
-  let last = 0, timer = null, selection = null, dernierSave = 0;
+  let last = 0, timer = null, selection = null, survol = null, dernierSave = 0;
   let animPerte = 0;       // fin d'animation de perte de chiffre (t réel)
   let cacheDepuis = null;  // instant (ms) où l'onglet a été caché, ou null
   const el = {};
@@ -91,7 +91,7 @@
       const a = pos(x.besoin.de);
       el['besoin-' + x.id] = fleche(a, x, `${a.nom} → ${x.nom} (${x.besoin.quoi})`, $('liens'));
     }
-    for (const x of D.sites) {   // acte III : le port et l'autoroute vers ce qu'ils desservent
+    for (const x of D.sites) {   // acte III : le port, l'autoroute, la rocade et le canal vers ce qu'ils desservent
       if (!x.desservi) continue;
       for (const h of x.desservi) el['desserte-' + x.id + '-' + h] = fleche(pos(h), x, `${nomDe(h)} → ${x.nom} (desserte)`, $('liens'));
     }
@@ -104,6 +104,7 @@
         g.innerHTML = `<rect class="fond" x="-9" y="-9" width="18" height="18" rx="3"/>${GLYPHES[n.type || 'hopital']}<text class="etiquette" x="0" y="24" text-anchor="middle">${n.court || n.nom}</text>`;
       }
       svgEl('title', {}, g).textContent = n.nom + (n.cons ? ` · consomme ${E.fmt(n.cons)} MW` : n.prod ? ` · produit ${E.fmt(n.prod)} MW` : '');
+      survoler(g, n.id);
       el['noeud-' + n.id] = g;
     }
     for (const d of D.sites) {
@@ -113,14 +114,32 @@
       // Une charge de l'acte IV porte un repère à part, avec la durée de sa garde.
       const disque = d.garde ? '<path class="disque" d="M10,0 L5,8.7 L-5,8.7 L-10,0 L-5,-8.7 L5,-8.7 Z"/>' : '<circle class="disque" r="9"/>';
       const duree = d.garde ? `<text class="duree" y="35" text-anchor="middle">${E.fmt(d.ans)} ans</text>` : '';
-      g.innerHTML = `<circle class="halo" r="16"/><circle class="vegetal" r="0"/>${disque}<path class="arc" d=""/><circle class="focus" r="19"/><text class="etiquette" y="24" text-anchor="middle">${d.court || d.nom}</text>${duree}<title>${d.nom}</title>`;
+      g.innerHTML = `<circle class="halo" r="16"/><circle class="vegetal" r="0"/>${POUSSES}${disque}<path class="arc" d=""/><circle class="focus" r="19"/><text class="etiquette" y="24" text-anchor="middle">${d.court || d.nom}</text>${duree}<title>${d.nom}</title>`;
       // Au clavier (#24) : chaque site est un bouton, que Tab atteint et qu'Entrée ou Espace sélectionnent, comme un clic.
       g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button'); g.setAttribute('aria-pressed', 'false');
       g.addEventListener('click', () => selectionner(d.id));
       g.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); selectionner(d.id); } });
+      survoler(g, d.id);
+      g.addEventListener('focus', () => montrerLiens(d.id));
+      g.addEventListener('blur', () => { if (survol === d.id) montrerLiens(null); });
       el['site-' + d.id] = g;
     }
   }
+
+  // Soixante sites (#21) : la carte ne dessine en entier que les liens du site survolé ou sélectionné, ceux de l'acte
+  // en cours et ceux que le chantier sélectionné menace. Les autres s'effacent, sans disparaître.
+  function montrerLiens(id) { if (survol !== id) { survol = id; rendreCarte(); } }
+  function survoler(g, id) {
+    g.addEventListener('mouseenter', () => montrerLiens(id));
+    g.addEventListener('mouseleave', () => { if (survol === id) montrerLiens(null); });
+  }
+  const regarde = (...ids) => ids.some(id => id && (id === selection || id === survol));
+
+  // La végétation revient par étapes visibles (§12) : l'herbe, puis les arbustes, puis le site rendu.
+  const POUSSES = [[0, -15], [13, -7.5], [13, 7.5], [0, 15], [-13, 7.5], [-13, -7.5]]
+    .map(([x, y], i) => `<circle class="pousse p${i + 1}" cx="${(x * 0.85).toFixed(1)}" cy="${(y * 0.85).toFixed(1)}" r="2"/>`).join('');
+  const ETAPES = [0.25, 0.6, 1];   // part de la terre repoussée à laquelle chaque étape apparaît
+  const etapeVerte = (st) => ETAPES.filter(x => st.regen >= x - 1e-9).length;
 
   function arcPath(p) { // arc de progression autour du disque
     if (p <= 0) return ''; if (p >= 1) p = 0.9999;
@@ -148,6 +167,7 @@
     if (st.state === 'eteint') {
       if (d.garde) return 'sous garde';
       if (st.pollue) return 'démolition rapide : sol pollué';
+      if (d.regen > 0 && etapeVerte(st) === ETAPES.length) return 'rendu';
       return `${d.sol ? 'dépollution achevée' : 'démantèlement achevé'}${d.regen > 0 ? `, terre rendue ${Math.round(st.regen * 100)} %` : ''}`;
     }
     if (st.state === 'fait') return 'fait';
@@ -168,16 +188,22 @@
       const sansApport = st.state === 'actif' && st.sansApport;
       const isole = acte3 && st.state === 'actif' && E.isole(s, d);
       const attend = d.garde && st.state === 'chantier' && st.attentePlace;
-      g.setAttribute('class', `site ${st.state}${d.garde ? ' garde' : ''}${d.sol ? ' sol' : ''}${attend ? ' attend' : ''}${st.pollue ? ' pollue' : ''}${sansApport ? ' sans-apport' : ''}${isole ? ' isole' : ''}` +
+      const etape = st.state === 'eteint' && !st.pollue && d.regen > 0 ? etapeVerte(st) : 0;
+      // Un site d'un acte passé, éteint, ne garde son nom que survolé, sélectionné ou au clavier : la carte en compte soixante.
+      const passe = !mode && E.acteDe(d) < s.acte && (st.state === 'eteint' || st.state === 'fait');
+      g.setAttribute('class', `site ${st.state}${etape ? ` v${etape}` : ''}${etape === ETAPES.length ? ' rendu' : ''}${passe ? ' passe' : ''}${d.garde ? ' garde' : ''}${d.sol ? ' sol' : ''}${attend ? ' attend' : ''}${st.pollue ? ' pollue' : ''}${sansApport ? ' sans-apport' : ''}${isole ? ' isole' : ''}` +
         `${menace.has(d.id) ? ' menace' : ''}${selection === d.id ? ' selection' : ''}${E.acteDe(d) > s.acte && !(mode && E.tierOuvert(s, d)) ? ' futur' : ''}`);
       const lu = `${d.nom}, ${etatLu(d, st, { sansApport, isole, attend, menace: menace.has(d.id) })}`;
       if (g.getAttribute('aria-label') !== lu) g.setAttribute('aria-label', lu);
+      // Au clavier, Tab ne passe plus par les sites des actes passés, qui n'ont plus rien à lancer : la souris les atteint encore.
+      const tab = passe ? '-1' : '0';
+      if (g.getAttribute('tabindex') !== tab) g.setAttribute('tabindex', tab);
       const presse = String(selection === d.id);
       if (g.getAttribute('aria-pressed') !== presse) g.setAttribute('aria-pressed', presse);
       g.querySelector('.halo').setAttribute('r', mode ? (16 + 2 * Math.sqrt(E.niveauDe(s, d))).toFixed(1) : 16);   // un site agrandi rayonne plus loin
       g.querySelector('.arc').setAttribute('d', st.state === 'chantier' && !attend ? arcPath(st.progress) : '');
-      const v = g.querySelector('.vegetal');
-      if (st.state === 'eteint' && !st.pollue && d.regen > 0) { v.setAttribute('r', (10 + 14 * st.regen).toFixed(1)); v.style.opacity = (0.15 + 0.6 * st.regen).toFixed(2); }
+      const v = g.querySelector('.vegetal');   // l'herbe, à chaque étape un peu plus loin du site
+      if (etape) { v.setAttribute('r', [0, 12, 15, 18][etape]); v.style.opacity = [0, 0.2, 0.32, 0.45][etape]; }
       else v.style.opacity = 0;
     }
     // Acte IV : le réseau national remplace le poste ; une fois démantelé, les lignes s'éteignent.
@@ -194,33 +220,35 @@
         if (!reseauVisible(d) || !(d.prod || d.cons)) continue;
         const st = s.sites[d.id], marche = st.state === 'actif' && E.approvisionne(s, d);
         const cls = reseauMort ? 'ligne morte' : marche ? (d.prod ? 'ligne prod' : 'ligne') : st.state === 'coupe' ? 'ligne coupee' : 'ligne morte';
-        el['ligne-' + d.id].setAttribute('class', cls + (menace.has(d.id) ? ' menace' : ''));
+        el['ligne-' + d.id].setAttribute('class', cls + (menace.has(d.id) ? ' menace' : regarde(d.id) ? ' regardee' : ' discrete'));
       }
       for (const n of D.noeuds) {
         if (!reseauVisible(n)) continue;
         const cls = reseauMort ? 'ligne morte' : n.prod ? 'ligne prod' : s.noeuds[n.id] === 'alimente' ? 'ligne' : 'ligne coupee';
-        el['ligne-' + n.id].setAttribute('class', cls + (menace.has(n.id) ? ' menace' : ''));
+        el['ligne-' + n.id].setAttribute('class', cls + (menace.has(n.id) ? ' menace' : regarde(n.id) ? ' regardee' : ' discrete'));
       }
     }
+    // Un lien d'un acte passé s'efface ; survolé ou sélectionné, un de ses bouts le ramène.
+    const vue = (acte, a, b) => (regarde(a, b) ? ' regarde' : !mode && acte < s.acte ? ' passe' : '');
     for (const l of D.liens) {
       const p = el['lien-' + l.from + '-' + l.to];
       const from = s.sites[l.from].state, to = l.to === 'hopital' ? s.hopital : s.sites[l.to].state;
       const mort = from !== 'actif' || (l.to === 'hopital' ? to !== 'alimente' : to !== 'actif');
       const enDanger = !mort && selection === l.from && E.coupuresSi(s, l.from).includes(l.to);
-      p.setAttribute('class', `lien${mort ? ' mort' : ''}${enDanger ? ' menace' : ''}`);
+      p.setAttribute('class', `lien${mort ? ' mort' : ''}${enDanger ? ' menace' : ''}${vue(1, l.from, l.to)}`);
     }
     for (const x of [...D.sites, ...D.noeuds]) {
       if (!x.besoin) continue;
       const fournit = s.sites[x.besoin.de].state === 'actif' && !(x.besoin.sauf && E.mesureFaite(s, x.besoin.sauf));
       const enDanger = fournit && selection === x.besoin.de && menace.has(x.id);
-      el['besoin-' + x.id].setAttribute('class', `lien${fournit ? '' : ' mort'}${enDanger ? ' menace' : ''}${acte2 ? '' : ' futur'}`);
+      el['besoin-' + x.id].setAttribute('class', `lien${fournit ? '' : ' mort'}${enDanger ? ' menace' : ''}${acte2 ? vue(2, x.besoin.de, x.id) : ' futur'}`);
     }
     for (const x of D.sites) {
       if (!x.desservi) continue;
       for (const h of x.desservi) {
         const vivant = s.sites[h].state === 'actif' && s.sites[x.id].state === 'actif';
         const enDanger = vivant && selection === h && menace.has(x.id);
-        el['desserte-' + x.id + '-' + h].setAttribute('class', `lien desserte${vivant ? '' : ' mort'}${enDanger ? ' menace' : ''}${acte3 ? '' : ' futur'}`);
+        el['desserte-' + x.id + '-' + h].setAttribute('class', `lien desserte${vivant ? '' : ' mort'}${enDanger ? ' menace' : ''}${acte3 ? vue(3, h, x.id) : ' futur'}`);
       }
     }
     // Acte V : une région reverdit à mesure que ses gestes sont faits et que sa terre repousse ; son ombre se lève.
