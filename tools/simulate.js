@@ -11,7 +11,7 @@
 const E = typeof require === 'function' ? require('../engine.js') : window.Engine;
 const D = E.D;
 
-const ordreActe1 = ['pub', 'credit', 'aero', 'suv', 'dc', 'ciment', 'charbon', 'autonomie', 'gaz'];
+const ordreActe1 = ['pub', 'credit', 'mode', 'jetable', 'aero', 'suv', 'dc', 'croisiere', 'golf', 'ciment', 'charbon', 'autonomie', 'gaz'];
 // Les décisions du §7, par profil, prises dès que la branche s'ouvre. Le prudent ménage le Consentement et les gens ;
 // le pressé prend ce qui rapporte tout de suite. Les deux profils de relance continue ne décident rien.
 const DECISIONS_PRUDENT = { energie: 'rationnement', dette: 'honorer', travail: 'volontariat', information: 'gerer', terre: 'retourTerre' };
