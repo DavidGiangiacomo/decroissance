@@ -8,7 +8,7 @@ let passes = 0;
 function test(nom, f) { f(); passes++; console.log(`ok  ${nom}`); }
 
 // Le bot prudent du simulateur, réduit à l'essentiel : il ne provoque jamais de coupure.
-const ORDRE = ['pub', 'credit', 'aero', 'suv', 'dc', 'ciment', 'charbon', 'autonomie', 'gaz'];
+const ORDRE = ['pub', 'credit', 'mode', 'jetable', 'aero', 'suv', 'dc', 'croisiere', 'golf', 'ciment', 'charbon', 'autonomie', 'gaz'];
 function jouer(s, sec) {
   for (let i = 0; i < sec * 10 && s.ms.fin === null; i++) {
     E.reconvertir(s);
@@ -144,18 +144,18 @@ test('l\'acte II s\'ouvre quand la carte de l\'acte I est vidée', () => {
   assert.ok(s.ms.acte2 !== null && s.chrono.some(e => e.type === 'acte' && e.n === 2));
 });
 
-test('le réseau de départ produit 2 200 MW pour 1 900 demandés, et la marge relance la croissance', () => {
+test('le réseau de départ produit 2 450 MW pour 2 230 demandés, et la marge relance la croissance', () => {
   const s = etatActe2();
   const b = E.bilan(s);
-  assert.deepStrictEqual([b.prod, b.dem, b.marge], [2200, 1900, 300]);
-  assert.ok(Math.abs(E.gRebond(s) - E.D.REBOND * 300 / 2200) < 1e-12);
+  assert.deepStrictEqual([b.prod, b.dem, b.marge], [2450, 2230, 220]);
+  assert.ok(Math.abs(E.gRebond(s) - E.D.REBOND * 220 / 2450) < 1e-12);
 });
 
 test('fermer la raffinerie arrête la centrale thermique et déleste dans l\'ordre affiché', () => {
   const s = etatActe2();
   const a = E.canEngage(s, 'raffinerie').apercu;
   assert.deepStrictEqual(a.arretes, ['thermique']);
-  assert.deepStrictEqual(a.delestes.slice(0, 3), ['acierie', 'chimie', 'commerce']);   // industrie, puis commerces
+  assert.deepStrictEqual(a.delestes.slice(0, 6), ['acierie', 'chimie', 'aluminium', 'verrerie', 'papeterie', 'commerce']);   // industrie, puis commerces
   const X0 = s.X;
   const ev = E.engage(s, 'raffinerie');
   assert.ok(types(ev).includes('arret') && types(ev).includes('delestage'));
@@ -167,15 +167,20 @@ test('fermer la raffinerie arrête la centrale thermique et déleste dans l\'ord
 
 test('sous la jauge du réseau : ce qui se lance sans délester, priver ni appeler le Conseil', () => {
   const s = etatActe2();
-  // Les productions délesteraient, la chimie priverait Orvenne d'eau tant qu'elle n'est pas filtrée.
-  assert.deepStrictEqual(E.lancablesSansDelestage(s), ['acierie', 'commerce', 'ski', 'ecrans', 'uv', 'sobriete']);
+  // Les productions délesteraient, la chimie priverait Orvenne d'eau tant qu'elle n'est pas filtrée. Le méthanier arrête
+  // les turbines, mais la marge les couvre tout juste.
+  assert.deepStrictEqual(E.lancablesSansDelestage(s), ['acierie', 'commerce', 'ski', 'ecrans', 'methanier', 'cokerie', 'aluminium', 'verrerie', 'papeterie', 'uv', 'sobriete']);
   for (const id of E.lancablesSansDelestage(s)) assert.strictEqual(E.prixLancement(s, id).ids.length, 0, `${id} : sa carte ne dit aucun prix`);
   E.engage(s, 'commerce');
-  assert.deepStrictEqual(E.lancablesSansDelestage(s), ['ski', 'ecrans', 'uv', 'sobriete'], 'la Capacité qui reste décide aussi');
+  assert.deepStrictEqual(E.lancablesSansDelestage(s), ['acierie', 'ski', 'ecrans', 'turbines', 'methanier', 'cokerie', 'aluminium', 'verrerie', 'papeterie', 'uv', 'sobriete'],
+    'la marge libérée par les commerces couvre les turbines');
+  const peuK = Object.assign(etatActe2(), { K: 200 });
+  assert.deepStrictEqual(E.lancablesSansDelestage(peuK), ['commerce', 'ski', 'ecrans', 'methanier', 'cokerie', 'verrerie', 'papeterie'], 'la Capacité qui reste décide aussi');
   const sansK = Object.assign(etatActe2(), { K: 0 });
   assert.deepStrictEqual(E.lancablesSansDelestage(sansK), []);
   const bas = Object.assign(etatActe2(), { Co: 21 });
-  assert.deepStrictEqual(E.lancablesSansDelestage(bas), ['uv'], 'près du seuil, seule une mesure sans prix reste offerte');
+  assert.deepStrictEqual(E.lancablesSansDelestage(bas), ['methanier', 'cokerie', 'aluminium', 'verrerie', 'papeterie', 'uv'],
+    'près du seuil, seuls restent offerts ce qui ne coûte pas plus d\'un point en fermant, et la mesure sans prix');
   assert.deepStrictEqual(E.lancablesSansDelestage(E.create()), [], 'à l\'acte I, rien');
 });
 
@@ -193,7 +198,7 @@ test('la chimie sans filtration UV prive Orvenne d\'eau, et pas après la filtra
 test('la sobriété baisse de 30 % la demande des villes', () => {
   const s = etatActe2();
   s.sites.sobriete.state = 'fait';
-  assert.strictEqual(E.bilan(s).dem, 1900 - 450 * (1 - E.D.SOBRIETE));
+  assert.strictEqual(E.bilan(s).dem, 2230 - 450 * (1 - E.D.SOBRIETE));
 });
 
 test('démolir vite coûte deux fois moins et va deux fois plus vite, mais pollue', () => {
@@ -330,10 +335,10 @@ test('une fermeture de l\'acte III retire sa part de l\'Empreinte qui reste', ()
 
 test('démanteler le port isole ce qu\'il dessert, et leurs chantiers demandent deux fois plus de Mains', () => {
   const s = etatActe3();
-  assert.deepStrictEqual(E.canEngage(s, 'port').apercu.isoles, ['cereales', 'elevages', 'peche']);
+  assert.deepStrictEqual(E.canEngage(s, 'port').apercu.isoles, ['cereales', 'elevages', 'peche', 'saumon']);
   const avant = E.canEngage(s, 'peche').cout.M;
   const ev = E.engage(s, 'port');
-  assert.deepStrictEqual(ev.find(e => e.type === 'isolement').ids, ['cereales', 'elevages', 'peche']);
+  assert.deepStrictEqual(ev.find(e => e.type === 'isolement').ids, ['cereales', 'elevages', 'peche', 'saumon']);
   const c = E.canEngage(s, 'peche');
   assert.ok(c.isole && c.cout.M === avant * 2);
   const M0 = s.M;
@@ -464,8 +469,8 @@ test('l\'acte III finit quand ses sites sont démantelés, et le rapport le déc
   const s = etatActe3({ M: 40000, Co: 90 });
   s.sites.ceintures.state = 'fait';
   let ev = [];
-  for (const id of ['cereales', 'elevages', 'peche', 'serres', 'entrepots', 'centrales', 'port', 'autoroute']) {
-    s.K = 900; s.Co = 90;
+  for (const id of ['cereales', 'elevages', 'peche', 'serres', 'sucrerie', 'laiterie', 'saumon', 'entrepots', 'centrales', 'fret', 'port', 'autoroute', 'canal', 'rocade']) {
+    s.K = 900; s.Co = 90; s.M = 40000;
     E.engage(s, id);
     for (let i = 0; i < E.defs[id].dur * 10 + 5 && s.sites[id].state === 'chantier'; i++) ev = ev.concat(E.tick(s, 0.1));
     for (let i = 0; i < E.D.VIVRES.releveDur * 10; i++) ev = ev.concat(E.tick(s, 0.1));
@@ -681,7 +686,7 @@ test('le réseau national est le point de non-retour : plus de Capacité, plus d
 });
 
 test('les sols se dépolluent au temps réel seul, hors ligne compris', () => {
-  const s = etatActe4();
+  const s = etatActe4({ E: 1.8e4 });   // la moitié de 18 000 : un chiffre de moins
   E.engage(s, 'pfas');
   E.relancer(s);
   for (let i = 0; i < 100; i++) E.tick(s, 0.1);
@@ -691,7 +696,7 @@ test('les sols se dépolluent au temps réel seul, hors ligne compris', () => {
   const r = E.applyOffline(s, E.defs.pfas.dur);
   assert.ok(r.sols === 1 && r.depollues.includes('pfas'));
   assert.strictEqual(s.sites.pfas.state, 'eteint');
-  assert.ok(s.E < E0 * 0.31, 'la dépollution retire sa part hors ligne');
+  assert.ok(s.E < E0 * (1 - E.defs.pfas.part) * 1.01, 'la dépollution retire sa part hors ligne');
   assert.ok(s.log.some(l => l.msg.includes('la dépollution a continué')));
   const ev = E.tick(s, 0.1);
   assert.ok(ev.some(e => e.type === 'chiffre'), 'le chiffre tombe au retour');
@@ -720,7 +725,7 @@ test('l\'Empreinte ne descend jamais sous le plancher', () => {
 test('l\'acte IV finit quand tout est gardé, démantelé et dépollué, et le rapport le décrit', () => {
   const s = etatActe4({ M: 40000 });
   let ev = [];
-  for (const id of ['decharges', 'pfas', 'nitrates']) E.engage(s, id);
+  for (const id of ['decharges', 'pfas', 'nitrates', 'terrils', 'hydrocarbures', 'boues']) E.engage(s, id);
   for (const id of ['combustibles', 'galeries', 'digues', 'reseau']) {
     E.engage(s, id);
     ev = ev.concat(jusquA(s, () => s.sites[id].state === 'eteint'));
@@ -1097,24 +1102,26 @@ test('Poursuivre : le pas avance hors ligne ; une relance ramène l\'Empreinte a
 test('l\'ordre sans Casse est celui du joueur, réparé au plus juste', () => {
   const ids = (o) => o.map(x => x.id + (x.ajoute ? '+' : '') + (x.retarde ? '↓' : '') + (x.sansVite ? '~' : '') + (x.inevitable ? '!' : ''));
   // Acte I : la centrale à charbon d'abord, sans jamais rendre l'hôpital autonome.
-  const acte1 = ['charbon', 'gaz', 'pub', 'credit', 'aero', 'suv', 'dc', 'ciment'].map(id => ({ id }));
-  assert.deepStrictEqual(ids(E.ordrePropre(1, acte1)), ['gaz', 'pub', 'credit', 'aero', 'suv', 'dc', 'ciment', 'autonomie+', 'charbon↓']);
+  const acte1 = ['charbon', 'gaz', 'pub', 'credit', 'mode', 'jetable', 'aero', 'suv', 'dc', 'croisiere', 'golf', 'ciment'].map(id => ({ id }));
+  assert.deepStrictEqual(ids(E.ordrePropre(1, acte1)), ['gaz', 'pub', 'credit', 'mode', 'jetable', 'aero', 'suv', 'dc', 'croisiere', 'golf', 'ciment', 'autonomie+', 'charbon↓']);
   // Un ordre déjà propre revient tel quel.
-  const propre1 = ['pub', 'credit', 'aero', 'suv', 'dc', 'ciment', 'charbon', 'autonomie', 'gaz'];
+  const propre1 = ['pub', 'credit', 'mode', 'jetable', 'aero', 'suv', 'dc', 'croisiere', 'golf', 'ciment', 'charbon', 'autonomie', 'gaz'];
   assert.deepStrictEqual(ids(E.ordrePropre(1, propre1.map(id => ({ id })))), propre1);
   // Acte II : la production d'abord, sans mesures. Un ordre sans Casse existe, avec les mêmes sites.
-  const acte2 = ['thermique', 'raffinerie', 'acierie', 'chimie', 'commerce', 'ski', 'ecrans'].map(id => ({ id }));
+  const acte2 = ['thermique', 'raffinerie', 'turbines', 'methanier', 'acierie', 'chimie', 'cokerie', 'aluminium', 'verrerie', 'papeterie', 'commerce', 'ski', 'ecrans'].map(id => ({ id }));
   const o2 = E.ordrePropre(2, acte2);
   assert.ok(!o2.some(x => x.inevitable), ids(o2).join(' '));
   for (const x of acte2) assert.ok(o2.some(y => y.id === x.id), x.id);
   assert.ok(o2.findIndex(x => x.id === 'uv') < o2.findIndex(x => x.id === 'chimie'), 'la filtration UV avant la chimie');
   // Démolir vite : le même site, sans la pollution.
-  assert.deepStrictEqual(ids(E.ordrePropre(2, [{ id: 'uv' }, { id: 'sobriete' }, { id: 'commerce' }, { id: 'ecrans' }, { id: 'ski' }, { id: 'chimie', vite: true }, { id: 'acierie', vite: true }, { id: 'raffinerie' }, { id: 'thermique' }])),
-    ['uv', 'sobriete', 'commerce', 'ecrans', 'ski', 'chimie~', 'acierie~', 'raffinerie', 'thermique']);
+  const vite2 = [{ id: 'uv' }, { id: 'sobriete' }, { id: 'commerce' }, { id: 'ecrans' }, { id: 'ski' }, { id: 'papeterie' }, { id: 'verrerie' }, { id: 'aluminium' },
+    { id: 'chimie', vite: true }, { id: 'acierie', vite: true }, { id: 'cokerie' }, { id: 'turbines' }, { id: 'methanier' }, { id: 'raffinerie' }, { id: 'thermique' }];
+  assert.deepStrictEqual(ids(E.ordrePropre(2, vite2)), ['uv', 'sobriete', 'commerce', 'ecrans', 'ski', 'papeterie', 'verrerie', 'aluminium', 'chimie~', 'acierie~', 'cokerie', 'turbines', 'methanier', 'raffinerie', 'thermique']);
   // Acte III : le port d'abord isolerait ce qu'il dessert ; les céréales sans les ceintures feraient une pénurie.
-  const o3 = E.ordrePropre(3, ['port', 'cereales', 'elevages', 'peche', 'autoroute', 'entrepots', 'centrales', 'serres'].map(id => ({ id })));
+  const o3 = E.ordrePropre(3, ['port', 'cereales', 'elevages', 'peche', 'saumon', 'autoroute', 'canal', 'rocade', 'fret', 'entrepots', 'centrales', 'serres', 'sucrerie', 'laiterie'].map(id => ({ id })));
   assert.ok(!o3.some(x => x.inevitable), ids(o3).join(' '));
-  assert.ok(o3.findIndex(x => x.id === 'port') > o3.findIndex(x => x.id === 'peche'), 'le port après ce qu\'il dessert');
+  for (const [h, x] of [['port', 'peche'], ['port', 'saumon'], ['rocade', 'laiterie']])
+    assert.ok(o3.findIndex(y => y.id === h) > o3.findIndex(y => y.id === x), `${h} après ${x}, qu'il dessert`);
   assert.ok(o3.some(x => x.id === 'ceintures' && x.ajoute));
 });
 
@@ -1125,10 +1132,10 @@ test('l\'inventaire reprend tout ce qui a été fait, acte par acte, avec la Cas
   assert.strictEqual(inv.actes.length, 5);
   assert.ok(inv.actes[0].identique && inv.actes[0].casse === 0, 'acte I : rien à redire');
   const a2 = inv.actes[1], a3 = inv.actes[2];
-  assert.ok(a2.casse === 3400 && a2.coupures === 3 && !a2.identique && a2.inevitables === 0);
-  assert.strictEqual(a2.propre.filter(x => !x.ajoute).length, 7, 'les sept sites de l\'acte, restes compris');
+  assert.ok(a2.casse === 3000 && a2.coupures === 3 && !a2.identique && a2.inevitables === 0);
+  assert.strictEqual(a2.propre.filter(x => !x.ajoute).length, 13, 'les treize sites de l\'acte, restes compris');
   assert.ok(a2.lignes.some(l => l.type === 'engage' && l.notes.some(n => n.quoi === 'delestage' && n.casse > 0)), 'un délestage est rangé sous le lancement qui l\'a causé');
-  assert.ok(a3.casse === s.penurieX && a3.lignes.filter(l => l.type === 'penurie').length === 2 && a3.aBras === 5);
+  assert.ok(a3.casse === s.penurieX && a3.lignes.filter(l => l.type === 'penurie').length === 5 && a3.aBras === 8);
   assert.ok(inv.actes[1].lignes.concat(a3.lignes).some(l => l.type === 'relance' && l.auto), 'les relances du Conseil y sont');
   assert.ok(inv.actes[3].propre === undefined && inv.actes[4].propre === undefined && inv.actes[4].lignes.length === 28);
   assert.ok(inv.actes[4].lignes.some(l => l.habitants));
@@ -1226,7 +1233,7 @@ test('le basculement est sans retour : les chantiers s\'arrêtent, tout le monde
 
 test('en croissance, les sites sont des générateurs : un site fermé se rouvre, un site ouvert s\'agrandit, et le prix quadruple', () => {
   const s = etatCroissance({ K: 1e4 });
-  assert.strictEqual(E.GENERATEURS.length, 30);
+  assert.strictEqual(E.GENERATEURS.length, 49);
   Object.assign(s.sites.credit, { state: 'eteint', regen: 1 });
   const T0 = E.T(s), g0 = E.gCroissance(s);
   assert.deepStrictEqual(E.peutAcheter(s, 'credit'), { ok: true, cout: 200, ouvert: true, rouvre: true });
@@ -1381,7 +1388,7 @@ test('chaque mouvement du Consentement est compté sous sa cause, et les causes 
   }
   const { s } = simuler({ profil: 'pressé', reaction: 10, dosage: 'pleine' });
   for (const c of ['equilibre', 'simultanes', 'fermetures', 'reconversions', 'formations', 'attente', 'penurie', 'coupures', 'conseil', 'habitants']) assert.ok(Math.abs(s.coCauses[c]) > 0, c);
-  assert.ok(s.coNb.fermetures === 17 && s.coNb.conseil === s.relancesAuto && s.coNb.coupures === 3 && s.coNb.habitants === E.rapport(s, 't').gestesHabitants && s.coNb.habitants > 0);
+  assert.ok(s.coNb.fermetures === 26 && s.coNb.conseil === s.relancesAuto && s.coNb.coupures === 3 && s.coNb.habitants === E.rapport(s, 't').gestesHabitants && s.coNb.habitants > 0);
   assert.ok(s.coCauses.equilibre > 50, `le retour vers 70 % rapporte beaucoup sur une partie : ${s.coCauses.equilibre}`);
   assert.ok(!('simultanes' in s.coNb) && !('equilibre' in s.coNb), 'les effets continus ne se comptent pas en nombre');
 });
@@ -1390,8 +1397,8 @@ test('le Consentement, cause par cause : les prix annoncés sont ceux que le mot
   const s = Object.assign(E.create(), { started: true, K: 900, M: 5000, Co: 60 });
   E.engage(s, 'aero');
   jusquA(s, () => s.sites.aero.state === 'eteint', 2000);
-  assert.ok(s.coCauses.fermetures === -4 && s.coNb.fermetures === 1);
-  assert.ok(s.log.some(l => l.msg.startsWith("Fermé : Aérodrome d'affaires de Valdrance.") && l.msg.endsWith('Consentement −4.')));
+  assert.ok(s.coCauses.fermetures === -3 && s.coNb.fermetures === 1);
+  assert.ok(s.log.some(l => l.msg.startsWith("Fermé : Aérodrome d'affaires de Valdrance.") && l.msg.endsWith('Consentement −3.')));
   assert.ok(s.coCauses.equilibre > 0, 'sous 70, il remonte de lui-même');
   E.reconvertir(s);
   assert.ok(s.coCauses.reconversions === -E.D.RECONV.co && s.coNb.reconversions === 1);
@@ -1439,9 +1446,9 @@ test('le rapport de session dit ce qui a fait bouger le consentement', () => {
   const { s } = simuler({ profil: 'pressé', reaction: 10 });
   const texte = E.rapportTexte(s, 'test');
   const ligne = texte.split('\n').find(l => l.startsWith('- Ce qui a fait bouger le consentement : '));
-  assert.ok(ligne && ligne.includes('formations achevées +') && ligne.includes('relances du Conseil +60,0 (4)') && ligne.includes('retour vers 70 % +'), ligne);
+  assert.ok(ligne && ligne.includes('formations achevées +') && ligne.includes('relances du Conseil +90,0 (6)') && ligne.includes('retour vers 70 % +'), ligne);
   const json = JSON.parse(texte.split('```json\n')[1].split('\n```')[0]);
-  assert.ok(json.consentementParCause.conseil === 60 && json.consentementDepuis === 0);
+  assert.ok(json.consentementParCause.conseil === 90 && json.consentementDepuis === 0);
   assert.ok(Math.abs(100 + somme(json.consentementParCause) - s.Co) < 1, 'arrondies, les causes expliquent encore le total');
   assert.strictEqual(E.fmtPoints(-0.04), '−0,0');
   assert.strictEqual(E.fmtPoints(12.34), '+12,3');
@@ -1765,9 +1772,9 @@ test('« 1 chiffre reste », l\'Amnistie dit ce qu\'elle ferme, et le rapport li
 });
 
 // ---- #9 : rendre la relance tentante ----
-test('le mur de l\'acte II : les quatre gros chantiers coûtent 30 % de Capacité en plus, et le stock les finance', () => {
+test('le mur de l\'acte II : les quatre gros chantiers coûtent de 500 à 800 de Capacité, et le stock les finance', () => {
   const K = (id) => E.defs[id].K;
-  assert.deepStrictEqual(['thermique', 'raffinerie', 'acierie', 'chimie'].map(K), [650, 590, 910, 780]);
+  assert.deepStrictEqual(['thermique', 'raffinerie', 'acierie', 'chimie'].map(K), [560, 500, 800, 680]);
   assert.ok(E.D.KCAP === 1150 && E.D.sites.every(d => d.K <= E.D.KCAP), 'aucun chantier ne coûte plus que le stock');
 });
 

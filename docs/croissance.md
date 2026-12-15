@@ -25,7 +25,7 @@ Les six points validés :
 - **Tout s'arrête.** Les chantiers en cours sont abandonnés, et tout le monde est réembauché : plus de Mains, plus personne à reconvertir. Plus rien ne se démantèle, ne se garde ni ne se rend. Il n'y a plus de relance à lancer : elle ne s'arrête plus.
 - **L'Empreinte s'emballe.** La croissance passe de +4 à +500 % par minute dès le basculement : un chiffre de plus toutes les 28 s. Chaque niveau de chaque site en ajoute.
 - **La Capacité n'a plus de plafond.** Elle vaut 30 par seconde au basculement, puis suit l'Empreinte, comme toujours : quatre fois plus à chaque chiffre gagné.
-- **Les sites sont des générateurs.** Les trente sites de la carte, des actes I à IV, s'achètent en Capacité.
+- **Les sites sont des générateurs.** Les quarante-neuf sites de la carte, des actes I à IV (trente avant la carte complète, [carte.md](carte.md)), s'achètent en Capacité.
   - Un site fermé se rouvre : il repart au niveau 1, et la terre qu'il avait rendue est reprise.
   - Un site ouvert s'agrandit d'un niveau.
   - Chaque niveau coûte quatre fois le précédent.

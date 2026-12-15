@@ -102,7 +102,17 @@ h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: v
 .site.coupe .disque { fill: #5a1f19; stroke: var(--rouge); }
 .site.coupe .halo { fill: var(--rouge); opacity: .12; }
 .site.mesure .disque { rx: 2; }
-.site .vegetal { fill: var(--vert); opacity: 0; transition: opacity 1s; }
+.site .vegetal { fill: var(--vert); opacity: 0; transition: opacity 1s, r 1s; }
+/* La végétation revient par étapes visibles (§12, #21) : v1 l'herbe, v2 les arbustes, v3 le site rendu. */
+.site .pousse { fill: var(--vert); opacity: 0; transition: opacity 1.2s; pointer-events: none; }
+.site.v2 .pousse.p1, .site.v2 .pousse.p3, .site.v2 .pousse.p5 { opacity: .8; }
+.site.v3 .pousse { opacity: .9; }
+.site.rendu .disque { fill: var(--vert-2); stroke: var(--vert); }
+.site.rendu .etiquette { fill: #9fc493; }
+/* Soixante sites : un site éteint d'un acte passé ne garde son nom que regardé. */
+.site.passe .etiquette, .site.passe .duree { opacity: 0; transition: opacity .3s; }
+.site.passe:hover .etiquette, .site.passe:focus-visible .etiquette, .site.passe.selection .etiquette,
+.site.passe:hover .duree, .site.passe:focus-visible .duree, .site.passe.selection .duree { opacity: 1; }
 .site .etiquette { fill: #cfcabf; font-size: 10.5px; pointer-events: none; }
 .site.eteint .etiquette, .site.coupe .etiquette { fill: #8d9199; }
 .site .arc { fill: none; stroke: var(--chaud-2); stroke-width: 3; stroke-linecap: round; }
@@ -118,6 +128,10 @@ h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: v
 .noeud .etiquette { fill: #cfcabf; font-size: 10.5px; }
 .lien { stroke: #7d8791; stroke-width: 1.6; stroke-dasharray: 5 4; fill: none; marker-end: url(#fleche); opacity: .85; transition: opacity .8s; }
 .lien.mort { opacity: .12; stroke-dasharray: 2 4; marker-end: none; }
+/* Les liens d'un acte passé s'effacent ; ceux du site survolé ou sélectionné reviennent en entier (#21). */
+.lien.passe { opacity: 0; }
+.lien.regarde { opacity: 1; stroke: #b9c2cb; }
+.lien.mort.regarde { opacity: .5; }
 .lien.menace { stroke: var(--rouge); stroke-dasharray: 8 3; opacity: 1; animation: menace 1s linear infinite; }
 @keyframes menace { to { stroke-dashoffset: -11; } }
 .fleche { fill: #7d8791; }
@@ -236,6 +250,11 @@ h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: v
 .ligne { stroke: #6b737d; stroke-width: 1; opacity: .45; fill: none; transition: opacity .8s, stroke .8s; }
 .ligne.prod { stroke: var(--chaud); opacity: .6; }
 .ligne.morte { opacity: .07; }
+.ligne.discrete { opacity: .16; }
+.ligne.prod.discrete { opacity: .3; }
+.ligne.morte.discrete { opacity: .05; }
+.ligne.regardee { opacity: .95; stroke-width: 1.4; }
+.ligne.morte.regardee { opacity: .3; }
 .ligne.coupee { stroke: var(--rouge); stroke-dasharray: 3 3; opacity: .8; }
 .ligne.menace { stroke: var(--rouge); opacity: 1; stroke-width: 1.6; stroke-dasharray: 6 3; animation: menace 1s linear infinite; }
 .poste rect { fill: #2a2f36; stroke: #7d8791; stroke-width: 1.2; }

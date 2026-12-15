@@ -1,5 +1,7 @@
 # Acte III — Les gens
 
+> **Carte complète ([#21](https://github.com/DavidGiangiacomo/decroissance/issues/21)).** Ce document décrit l'acte III tel qu'il a été validé. La carte complète lui a ajouté des sites et a réparti ses parts et ses coûts sur eux : voir [carte.md](carte.md). Les valeurs à jour sont dans `data.js`.
+
 Suite de l'acte II ([#14](https://github.com/DavidGiangiacomo/decroissance/issues/14)), pour [l'issue #15](https://github.com/DavidGiangiacomo/decroissance/issues/15). Contrairement à l'acte II, ce design n'a pas été validé avant d'être codé. Il part du §10 du design doc et de la liste de l'issue, puis il a été réglé au simulateur. Les choix à trancher sont regroupés en fin de page.
 
 ## L'idée

@@ -196,7 +196,7 @@ I5 est l'invariant maître, comme dans *La langue morte* : la vraie barre de pro
 
 - Compter la croissance arrêtée ne tranche rien : il faudrait fixer sur combien de minutes on la compte, et ce nombre déciderait du résultat.
 - N'appliquer I3 qu'à partir de l'acte II ne suffit pas : site par site, l'acte II et l'acte IV ne sont pas monotones non plus.
-- La moyenne par acte, elle, monte toujours : 12 par million de points à l'acte I, 17 à 23 à l'acte II, de 3 200 à 4 500 à l'acte III, de 94 000 à 144 000 à l'acte IV, de 196 à 507 millions à l'acte V. À partir de l'acte II, chaque site retire une part de ce qui reste : le coût par point monte de lui-même. Au plancher, plus rien ne se retire : le coût d'un point n'a plus de borne.
+- La moyenne par acte, elle, monte toujours : 12 par million de points à l'acte I, 23 à 30 à l'acte II, de 3 200 à 4 600 à l'acte III, de 87 000 à 182 000 à l'acte IV, de 200 à 483 millions à l'acte V (carte complète, [carte.md](carte.md)). À partir de l'acte II, chaque site retire une part de ce qui reste : le coût par point monte de lui-même. Au plancher, plus rien ne se retire : le coût d'un point n'a plus de borne.
 
 ### Vérification automatique
 
