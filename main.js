@@ -294,6 +294,7 @@
       if (d.garde || d.geste) continue;   // ni ce qui se garde (§5 : c'est la Garde), ni les gestes de l'acte V
       const c = document.createElement('div');
       c.className = 'chantier'; c.dataset.id = d.id;
+      c.tabIndex = -1; c.setAttribute('role', 'group'); c.setAttribute('aria-label', d.nom);   // le focus y revient quand son bouton disparaît
       const effet = d.part ? `−${Math.round(d.part * 100)} %` : d.E > 0 ? `−${E.fmt(d.E)}` : '0';   // une mesure ne retire rien
       const deps = E.dependants(d.id).map(nomDe);
       const reseau = E.acteDe(d) === 2 && !d.mesure, acte3 = E.acteDe(d) >= 3;
@@ -312,9 +313,10 @@
         ${E.acteDe(d) >= 4 && d.K > 0 ? '<div class="abras-note" hidden>Sans Capacité suffisante : à bras, deux fois plus de Mains.</div>' : ''}
         ${reseau || acte3 ? '<div class="apercu" hidden></div>' : ''}
         <div class="conseil-note" hidden></div>
-        <div class="action"><button class="btn engager">Engager</button>${d.rapide ? '<button class="btn vite">Démolir vite</button>' : ''}<div class="prog" hidden><i></i></div><span class="etat"></span></div>`;
-      c.querySelector('.engager').addEventListener('click', (ev) => { ev.stopPropagation(); engager(d.id); });
-      if (d.rapide) c.querySelector('.vite').addEventListener('click', (ev) => { ev.stopPropagation(); engager(d.id, { vite: true }); });
+        <div class="action"><button class="btn engager">Engager</button>${d.rapide ? '<button class="btn vite">Démolir vite</button>' : ''}<div class="prog" hidden><i></i></div><span class="etat" id="etat-${d.id}"></span></div>`;
+      for (const b of c.querySelectorAll('.action .btn')) b.setAttribute('aria-describedby', `etat-${d.id}`);
+      c.querySelector('.engager').addEventListener('click', (ev) => { ev.stopPropagation(); engagerDepuis(ev, c, d.id); });
+      if (d.rapide) c.querySelector('.vite').addEventListener('click', (ev) => { ev.stopPropagation(); engagerDepuis(ev, c, d.id, { vite: true }); });
       c.addEventListener('click', () => selectionner(d.id));
       c.addEventListener('focusin', () => choisir(d.id));   // au clavier, la carte qui a le focus montre son site (#24)
       box.appendChild(c); el['ch-' + d.id] = c;
@@ -389,9 +391,9 @@
       if (ab) ab.hidden = !(st.state === 'actif' && can.aBras);
       if (st.state === 'actif' || (st.state === 'coupe' && !d.mesure)) {
         const restes = st.state === 'coupe';
-        btn.hidden = false; prog.hidden = true; btn.disabled = !can.ok;
-        btn.textContent = restes ? 'Démanteler les restes' : d.sol ? 'Lancer la dépollution' : 'Engager';
-        if (bv) { bv.hidden = restes; bv.disabled = !E.canEngage(s, d.id, { vite: true }).ok; }
+        btn.hidden = false; prog.hidden = true; indisponible(btn, !can.ok);
+        nommer(btn, restes ? 'Démanteler les restes' : d.sol ? 'Lancer la dépollution' : 'Engager', d.nom);
+        if (bv) { bv.hidden = restes; indisponible(bv, !E.canEngage(s, d.id, { vite: true }).ok); nommer(bv, 'Démolir vite', d.nom); }
         const manque = can.ok ? '' : can.raisons.map(r => (/^Capacité/.test(r) ? r + texteAttenteK(can, can.raisons.length === 1) : r)).join(' · ');
         etat.className = 'etat' + (restes ? ' rouge' : '');
         etat.textContent = restes ? `coupé, à l'arrêt${manque ? ' · ' + manque : ''}` : st.sansApport ? `à l'arrêt, faute de ${d.besoin.quoi}${manque ? ' · ' + manque : ''}` : manque;
@@ -452,9 +454,11 @@
         <div class="duree-note">${E.fmt(d.ans)} ans, ${echelle(d.ans)}. Chaque année : ${E.fmt(d.M)} gardiens pour une garde réduite, ${E.fmt(2 * d.M)} pour une garde pleine.</div>
         <div class="dosage-note">Réduite&nbsp;: ${d.dosages.reduite}. Pleine&nbsp;: ${d.dosages.pleine}.</div>
         <div class="abras-note" hidden>Sans Capacité suffisante : à bras, deux fois plus de gardiens.</div>
-        <div class="action"><button class="btn reduite">Garder réduit</button><button class="btn pleine">Garder plein</button><div class="prog" hidden><i></i></div><span class="etat"></span></div>`;
-      c.querySelector('.reduite').addEventListener('click', (ev) => { ev.stopPropagation(); engager(d.id, { dosage: 'reduite' }); });
-      c.querySelector('.pleine').addEventListener('click', (ev) => { ev.stopPropagation(); engager(d.id, { dosage: 'pleine' }); });
+        <div class="action"><button class="btn reduite">Garder réduit</button><button class="btn pleine">Garder plein</button><div class="prog" hidden><i></i></div><span class="etat" id="etat-${d.id}"></span></div>`;
+      c.tabIndex = -1; c.setAttribute('role', 'group'); c.setAttribute('aria-label', d.nom);
+      for (const b of c.querySelectorAll('.action .btn')) b.setAttribute('aria-describedby', `etat-${d.id}`);
+      c.querySelector('.reduite').addEventListener('click', (ev) => { ev.stopPropagation(); engagerDepuis(ev, c, d.id, { dosage: 'reduite' }); });
+      c.querySelector('.pleine').addEventListener('click', (ev) => { ev.stopPropagation(); engagerDepuis(ev, c, d.id, { dosage: 'pleine' }); });
       c.addEventListener('click', () => selectionner(d.id));
       c.addEventListener('focusin', () => choisir(d.id));
       box.appendChild(c); el['garde-' + d.id] = c;
@@ -475,9 +479,9 @@
       if (st.state === 'actif') {
         const cr = E.canEngage(s, d.id, { dosage: 'reduite' }), cp = E.canEngage(s, d.id, { dosage: 'pleine' });
         br.hidden = bp.hidden = false; prog.hidden = true;
-        br.disabled = !cr.ok; bp.disabled = !cp.ok;
-        br.textContent = `Garder réduit · ${E.fmt(cr.cout ? cr.cout.M : d.M)}`;
-        bp.textContent = `Garder plein · ${E.fmt(cp.cout ? cp.cout.M : 2 * d.M)}`;
+        indisponible(br, !cr.ok); indisponible(bp, !cp.ok);
+        nommer(br, `Garder réduit · ${E.fmt(cr.cout ? cr.cout.M : d.M)}`, d.nom);
+        nommer(bp, `Garder plein · ${E.fmt(cp.cout ? cp.cout.M : 2 * d.M)}`, d.nom);
         c.querySelector('.ck').className = 'ck' + (cr.aBras ? ' manque' : '');
         ab.hidden = !cr.aBras;
         etat.className = 'etat rouge';
@@ -671,7 +675,22 @@
   function selectionner(id) { selection = selection === id ? null : id; rendreCarte(); rendreChantiers(); }
   function choisir(id) { if (selection !== id) selectionner(id); }   // sélectionne sans jamais désélectionner
 
+  // Le journal est aussi ce que dit un lecteur d'écran (#24) : chaque nouvelle ligne passe dans une zone lue poliment,
+  // qu'on ne voit pas. L'arrêt du compteur, un chiffre perdu, une coupure, un chantier fini : tout y est déjà écrit.
+  let dernierAnnonce = null;
+  function annoncer() {
+    const i = dernierAnnonce ? s.log.lastIndexOf(dernierAnnonce) : -1;
+    const nouveaux = s.log.slice(i + 1).slice(-4);   // au retour d'une absence, seulement les dernières
+    dernierAnnonce = s.log[s.log.length - 1] || null;
+    const zone = $('annonces');
+    for (const l of nouveaux) {
+      const p = document.createElement('p'); p.innerHTML = l.msg; p.textContent = p.textContent;
+      zone.appendChild(p);
+    }
+    while (zone.children.length > 6) zone.firstElementChild.remove();
+  }
   function rendreJournal() {
+    annoncer();
     const ol = $('journal'); ol.innerHTML = '';
     for (const l of s.log.slice(-9).reverse()) {
       const li = document.createElement('li'); li.className = l.kind;
@@ -1320,6 +1339,17 @@
   }
 
   // ---------- actions ----------
+  // Au clavier (#24), un bouton de chantier qui ne peut rien lancer reste atteignable : marqué indisponible plutôt que
+  // désactivé, pour que Tab passe par chaque carte et montre son site. Son nom dit aussi de quel site il s'agit.
+  function indisponible(b, non) { const v = String(!!non); if (b.getAttribute('aria-disabled') !== v) b.setAttribute('aria-disabled', v); }
+  function nommer(b, texte, nom) { if (b.textContent !== texte) b.textContent = texte; const l = `${texte}, ${nom}`; if (b.getAttribute('aria-label') !== l) b.setAttribute('aria-label', l); }
+  // Un lancement cache le bouton qui l'a fait : le focus passe à la carte, au lieu de retomber en haut de la page.
+  function engagerDepuis(ev, carte, id, opts) {
+    const b = ev.currentTarget;
+    if (b.getAttribute('aria-disabled') === 'true') return;
+    engager(id, opts);
+    if (b.hidden && (document.activeElement === b || document.activeElement === document.body)) carte.focus();
+  }
   function engager(id, opts) { const evs = E.engage(s, id, opts); if (evs.length) { traiter(evs); rendre(); sauver(); } }
   function reconvertir() { if (E.reconvertirTout(s)) { rendre(); sauver(); } }
   // Les deux fins sont sans retour : une confirmation, comme pour recommencer.
@@ -1367,7 +1397,8 @@
     document.documentElement.style.setProperty('--resserre', (8 * (10 - s.digitsMin)) + 'px');
     construireCarte(); construireChantiers(); construireGardes(); construireGestes(); construireGenerateurs();
     $('fin').hidden = true; arreterInventaire(); dernierIssue = '';
-    dernierNb = ''; rendre(); rendreJournal();
+    dernierNb = ''; dernierAnnonce = s.log[s.log.length - 1] || null; $('annonces').textContent = '';   // une partie reprise ne relit pas son journal
+    rendre(); rendreJournal();
     nivDits = null; son.init(); son.setMute(!s.son); majSon(0.1);
     $('btn-son').textContent = `son : ${s.son ? 'oui' : 'non'}`; majSousTitres();
     $('intro').hidden = true;
